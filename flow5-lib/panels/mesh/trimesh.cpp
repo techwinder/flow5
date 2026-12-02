@@ -27,6 +27,8 @@
 #include <iostream>
 #include <format>
 #include <thread>
+#include <cstdlib>
+#include <string_view>
 
 
 #include <trimesh.h>
@@ -1179,6 +1181,8 @@ int TriMesh::makeWakePanels(std::vector<Panel3> &Panel3List,
     WakePanel3.clear();
 
     nWakeColumn = 0;
+    const char *setting = std::getenv("FLOW5_SUPPRESS_ROOT_WAKE");
+    const bool suppressRootWake = setting && std::string_view(setting)=="1";
 
     double series=0.0, r=1.0;
     for(int p=0; p<nxWakePanel4; p++)
@@ -1293,6 +1297,10 @@ int TriMesh::makeWakePanels(std::vector<Panel3> &Panel3List,
                         p3wD->setUpstreamIndex(mw);
                         p3wD->setDownstreamIndex(nx<nxWakePanel4-1? mw+2 : -1);
                     }
+
+                    // On either half-wing the downstream triangle owns the inboard leg.
+                    if(suppressRootWake && p3.m_rootWakeOrigin)
+                        p3wD->m_omittedWakeEdge = p3.isLeftWingPanel() ? 0 : 2;
 
                     Tl = Tl1;
                     Tr = Tr1;

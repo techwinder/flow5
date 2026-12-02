@@ -159,6 +159,7 @@ class FL5LIB_EXPORT Panel3 : public Panel
         bool isLeftPanel() const {return m_bIsLeftPanel;}
         bool isRightPanel() const {return !m_bIsLeftPanel;}
         void setLeftPanel(bool bLeft) {m_bIsLeftPanel = bLeft;}
+        void setRootWakeOrigin(bool clipped) {m_rootWakeOrigin = clipped;}
 
         inline bool isEdgePoint(Vector3d const &PtGlobal) const;
         inline bool isPointInTriangle(Vector3d const &PtLocal) const;
@@ -259,6 +260,8 @@ class FL5LIB_EXPORT Panel3 : public Panel
         bool m_bNullTriangle;             /**< true if the area is null, i.e.  one 0-length edge, or a flat triangle */
 
         bool m_bIsLeftPanel;              /**< true if this panel is the left triangular panel of the quad quad */
+        bool m_rootWakeOrigin = false;    /**< Thin trailing panel clipped by the fuselage at its inboard corner. */
+        int m_omittedWakeEdge = -1;       /**< Oriented side of a wake triangle omitted from uniform-doublet velocity. */
 
         bool m_bFromSTL;                  /**< true of the panel is part of an STL mesh */
         int m_iOppositeIndex;             /**< In the case of a trailing edge panel, is the index of the panel on the opposite surface, -1 otherwise */

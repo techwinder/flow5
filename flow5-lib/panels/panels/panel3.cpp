@@ -1510,7 +1510,7 @@ void Panel3::doubletN4023Velocity(Vector3d const &C, bool , Vector3d &V, double 
     double PN  = PJKx*m_Normal.x + PJKy*m_Normal.y + PJKz*m_Normal.z;
     double pjk = sqrt(PJKx*PJKx + PJKy*PJKy + PJKz*PJKz);
 
-    if(bUseRFF && pjk> s_RFF*m_MaxSize)
+    if(bUseRFF && m_omittedWakeEdge<0 && pjk> s_RFF*m_MaxSize)
     {
         // use far-field formula
 
@@ -1530,6 +1530,7 @@ void Panel3::doubletN4023Velocity(Vector3d const &C, bool , Vector3d &V, double 
 
     for (int i=0; i<3; i++)
     {
+        if(i==m_omittedWakeEdge) continue;
         ax  = C.x - m_S[i].x;
         ay  = C.y - m_S[i].y;
         az  = C.z - m_S[i].z;

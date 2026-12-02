@@ -303,6 +303,7 @@ class FL5LIB_EXPORT Surface
         bool m_bIsTipRight;        /**< true if the Surface is built on the tip right wing */
         bool m_bIsCenterSurf;      /**< true if the Surface is either a left or right center surface... need to connect to body */
         bool m_bJoinRight;             /**< true if the surface's right side should be connected to the next right surface's right left side - for panel analysis only */
+        bool m_rootMidTEClipped = false;
         bool m_bClosedLeftSide;
         bool m_bClosedRightSide;
 
