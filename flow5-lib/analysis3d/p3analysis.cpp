@@ -27,6 +27,10 @@
 #include <iostream>
 #include <format>
 #include <thread>
+#include <cstdlib>
+#include <string_view>
+#include <limits>
+#include <utility>
 
 
 #include <p3analysis.h>
@@ -69,6 +73,10 @@ void P3Analysis::releasePanelArrays()
 
 void P3Analysis::setTriMesh(TriMesh const &trimesh)
 {
+    m_carryOver.clear();
+    m_carryOverRoots.clear();
+    m_refCarryOver.clear();
+    m_refCarryOverRoots.clear();
     m_pRefTriMesh = &trimesh;
     m_refPanel3 = trimesh.panels();
 
@@ -636,6 +644,8 @@ void P3Analysis::trailingWakePoint(Panel3 const*pWakePanel, Vector3d &left, Vect
 
 int P3Analysis::makeWakePanels(const Vector3d &WindDirection, bool bVortonWake)
 {
+    m_carryOver.clear();
+    m_carryOverRoots.clear();
     if(!bVortonWake)
     {
         Vector3d pt;
@@ -643,6 +653,11 @@ int P3Analysis::makeWakePanels(const Vector3d &WindDirection, bool bVortonWake)
         TriMesh::makeWakePanels(m_Panel3,
                                 m_pPolar3d->NXWakePanel4(), m_pPolar3d->wakePanelFactor(), pt.x + m_pPolar3d->wakeLength(),
                                 WindDirection, m_WakePanel3, m_nStations, true);
+        const char *setting = std::getenv("FLOW5_DW2");
+        const bool enableDW2 = !setting || std::string_view(setting)=="1";
+        if(enableDW2 && m_pPolar3d->isTriUniformMethod() &&
+           m_pPolar3d->bDirichlet() && WindDirection.isSame(Vector3d(1,0,0)) && !m_pPolar3d->bHPlane())
+            makeCarryOverWake();
     }
     else
     {
@@ -654,6 +669,135 @@ int P3Analysis::makeWakePanels(const Vector3d &WindDirection, bool bVortonWake)
     return nWakePanels();
 }
 
+namespace
+{
+constexpr double seamPlaneTolerance = 1.e-7; // metres
+constexpr double seamJoinTolerance = 1.e-5;
+constexpr double rootToMeshTolerance = 0.002;
+
+Vector3d inboardTrailingNode(Panel3 const &panel)
+{
+    return panel.isLeftWingPanel() ? panel.rightTrailingNode() : panel.leftTrailingNode();
+}
+
+// Build the strip between the straight wake edge and the conforming body seam.
+// A constant doublet sheet needs just one strength for all these triangles.
+std::vector<Panel3> carryOverPatch(std::vector<Panel3> const &panels, Vector3d const &root,
+                                   double endX, double bodyAftX)
+{
+    const int side = root.y<0 ? -1 : 1;
+    std::vector<std::pair<Vector3d,Vector3d>> segments;
+    for(auto const &panel : panels)
+    {
+        if(!panel.isFusePanel()) continue;
+        for(int i=0; i<3; ++i)
+        {
+            Vector3d a=panel.vertexAt(i), b=panel.vertexAt((i+1)%3);
+            // Visit each seam edge once, using its upper incident face.
+            if(fabs(a.z-root.z)>seamPlaneTolerance || fabs(b.z-root.z)>seamPlaneTolerance ||
+               panel.vertexAt((i+2)%3).z<=root.z+seamPlaneTolerance) continue;
+            if(a.x>b.x) std::swap(a,b);
+            if(b.x<=root.x || side*(a.y+b.y)<=0) continue;
+            if(a.x<root.x) a+=(b-a)*((root.x-a.x)/(b.x-a.x));
+            segments.emplace_back(a,b);
+        }
+    }
+
+    std::sort(segments.begin(),segments.end(),[](const auto &a,const auto &b){return a.first.x<b.first.x;});
+    if(segments.empty() || segments.front().first.distanceTo(root)>rootToMeshTolerance) return {};
+
+    Vector3d last=segments.front().first;
+    std::vector<Vector3d> contour;
+    for(auto const &[a,b] : segments)
+    {
+        if(a.distanceTo(last)>seamJoinTolerance || side*(b.y-root.y)>seamJoinTolerance) return {};
+        contour.push_back(b);
+        last=b;
+    }
+    // For a blunt base, close across its width at the base station.
+    if(fabs(last.x-bodyAftX)<1.e-4) contour.emplace_back(last.x,0,root.z);
+    else if(fabs(last.y)>seamJoinTolerance) return {};
+    if(endX<=last.x) return {};
+    contour.emplace_back(endX,0,root.z);
+
+    std::vector<Panel3> patch;
+    auto addTriangle = [&](Vector3d a, Vector3d b, Vector3d c)
+    {
+        const double normalZ=((b-a)*(c-a)).z;
+        if(fabs(normalZ)<1.e-13) return;
+        if(normalZ<0) std::swap(b,c);
+        patch.emplace_back(Node(a),Node(b),Node(c));
+    };
+    Vector3d prev=root;
+    for(auto const &point : contour)
+    {
+        if(point.distanceTo(prev)<1.e-8) continue;
+        Vector3d outer0(prev.x,root.y,root.z), outer1(point.x,root.y,root.z);
+        addTriangle(prev,outer0,outer1);
+        addTriangle(prev,outer1,point);
+        prev=point;
+    }
+    return patch;
+}
+}
+
+void P3Analysis::makeCarryOverWake()
+{
+    std::vector<Panel3 const *> leftRoots, rightRoots;
+    double bodyAftX=std::numeric_limits<double>::lowest();
+    for(auto const &panel : m_Panel3)
+    {
+        if(panel.isFusePanel())
+            for(int i=0; i<3; ++i) bodyAftX=std::max(bodyAftX,panel.vertexAt(i).x);
+        if(!panel.rootWakeOrigin() || !panel.isMidPanel() || !panel.isTrailing() ||
+           panel.iWake()<0 || panel.iWake()>=nWakePanels()) continue;
+        (panel.isLeftWingPanel() ? leftRoots : rightRoots).push_back(&panel);
+    }
+
+    for(auto const *leftPanel : leftRoots)
+    {
+        const Vector3d left=inboardTrailingNode(*leftPanel);
+        if(left.y>=0) continue;
+        const Vector3d mirror(left.x,-left.y,left.z);
+        auto match=std::find_if(rightRoots.begin(),rightRoots.end(),[&](Panel3 const *p){
+            return mirror.distanceTo(inboardTrailingNode(*p))<seamJoinTolerance;
+        });
+        if(match==rightRoots.end()) continue;
+        auto const *rightPanel=*match;
+        const Vector3d right=inboardTrailingNode(*rightPanel);
+        Vector3d outer,leftEnd,rightEnd;
+        trailingWakePoint(&m_WakePanel3.at(leftPanel->iWake()),outer,leftEnd);
+        trailingWakePoint(&m_WakePanel3.at(rightPanel->iWake()),rightEnd,outer);
+        auto leftPatch=carryOverPatch(m_Panel3,left,leftEnd.x,bodyAftX);
+        auto rightPatch=carryOverPatch(m_Panel3,right,rightEnd.x,bodyAftX);
+        if(leftPatch.empty() || rightPatch.empty())
+        {
+            traceStdLog("DW2: mirrored roots require a continuous afterbody seam on both sides.\n");
+            continue;
+        }
+
+        // Commit both sides together. An incomplete pair must not change the solution.
+        if(m_carryOver.empty()) m_carryOver.resize(m_WakePanel3.size());
+        m_carryOver.at(leftPanel->iWake())=std::move(leftPatch);
+        m_carryOver.at(rightPanel->iWake())=std::move(rightPatch);
+        m_carryOverRoots.push_back(left);
+        m_carryOverRoots.push_back(right);
+        rightRoots.erase(match);
+    }
+}
+
+int P3Analysis::gradientNeighbour(const Panel3 &panel, int edge) const
+{
+    if(panel.isFusePanel() && !m_carryOverRoots.empty())
+    {
+        const auto &a=panel.vertexAt((edge+1)%3);
+        const auto &b=panel.vertexAt((edge+2)%3);
+        for(const auto &root:m_carryOverRoots)
+            if(std::max(a.x,b.x)>root.x && root.y*(a.y+b.y)>0 &&
+               fabs(a.z-root.z)<seamPlaneTolerance && fabs(b.z-root.z)<seamPlaneTolerance) return -1;
+    }
+    return panel.neighbour(edge);
+}
 
 int P3Analysis::matSize() const
 {
@@ -668,6 +812,8 @@ void P3Analysis::savePanels()
 {
     m_refPanel3     = m_Panel3;
     m_refWakePanel3 = m_WakePanel3;
+    m_refCarryOver = m_carryOver;
+    m_refCarryOverRoots = m_carryOverRoots;
 }
 
 
@@ -675,6 +821,8 @@ void P3Analysis::restorePanels()
 {
     m_Panel3     = m_refPanel3;
     m_WakePanel3 = m_refWakePanel3;
+    m_carryOver = m_refCarryOver;
+    m_carryOverRoots = m_refCarryOverRoots;
 }
 
 
@@ -1351,6 +1499,25 @@ void P3Analysis::getDoubletInfluence(Vector3d const &C, Panel3 const &p3, Vector
         }
     }
 
+    if(p3.isWakePanel() && !m_carryOver.empty())
+    {
+        for(auto const &patch : m_carryOver.at(p3.index()))
+        {
+            if(phi)
+            {
+                double basis[3];
+                patch.doubletBasisPotential(C, patch.isPointInTriangle(C), basis, false);
+                double uniform = (basis[0]+basis[1]+basis[2])/3.0;
+                for(int i=0; i<3; ++i) phi[i] += uniform;
+            }
+            if(V)
+            {
+                Vector3d v;
+                patch.doubletN4023Velocity(C, false, v, Vortex::coreRadius(), false);
+                for(int i=0; i<3; ++i) V[i] += v/3.0;
+            }
+        }
+    }
     if(m_pPolar3d->bHPlane())
     {
         double coef = m_pPolar3d->bGroundEffect() ? 1.0 : -1.0;

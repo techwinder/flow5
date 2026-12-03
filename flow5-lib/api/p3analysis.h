@@ -129,6 +129,13 @@ class FL5LIB_EXPORT P3Analysis : public PanelAnalysis
         std::vector<Panel3> m_Panel3;               /**< the panel array for the currently loaded plane */
         std::vector<Panel3> m_refPanel3;
         std::vector<Panel3> m_WakePanel3;           /**< the wake panel array for the currently loaded plane */
+        // Each group inherits the uniform strength of its parent wake triangle.
+        std::vector<std::vector<Panel3>> m_carryOver;
+        std::vector<Vector3d> m_carryOverRoots;
+        std::vector<std::vector<Panel3>> m_refCarryOver;
+        std::vector<Vector3d> m_refCarryOverRoots;
+        int gradientNeighbour(const Panel3 &panel, int edge) const;
+        void makeCarryOverWake();
         std::vector<Panel3> m_refWakePanel3;
 
         std::vector<double> m_uRHSVertex, m_vRHSVertex, m_wRHSVertex; /** The unit doublet densities at the triangle's nodes. */
