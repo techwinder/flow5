@@ -2976,11 +2976,19 @@ void PlaneXflDlg::onPickedNode(int iNode)
 
         Panel3 p3(m_pPlane->node(pglPlaneXflView->P3Node(0)), m_pPlane->node(pglPlaneXflView->P3Node(1)), m_pPlane->node(pglPlaneXflView->P3Node(2)));
         p3.setSurfacePosition(xfl::FUSESURFACE);
-        pFuse->triMesh().addPanel(p3);
+
+        // Pick and mirror in plane coordinates, then store in fuselage coordinates.
+        const Vector3d &fusePosition = pFuse->position();
+        auto addPatch = [pFuse, &fusePosition](Panel3 patch)
+        {
+            patch.translate(-fusePosition.x, -fusePosition.y, -fusePosition.z);
+            pFuse->triMesh().addPanel(patch);
+        };
+        addPatch(p3);
         if(m_pchMakeP3Opposite->isChecked())
         {
             p3.makeXZsymmetric();
-            pFuse->triMesh().addPanel(p3);
+            addPatch(p3);
         }
 
         std::string strange;
