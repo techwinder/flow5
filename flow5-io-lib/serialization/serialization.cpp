@@ -3321,7 +3321,7 @@ bool serial::serializeSailFl5(Sail *pSail, QDataStream &ar, bool bIsStoring)
 {
     serial::serializePartFl5(pSail, ar, bIsStoring);
     bool boolean(false);
-    int n=0;
+    int n(0), k(0);
     double dble(0), d0(0), d1(0), d2(0);
 
     // 500001: new fl5 format;
@@ -3482,7 +3482,10 @@ bool serial::serializeSailFl5(Sail *pSail, QDataStream &ar, bool bIsStoring)
 
         // space allocation
         ar >> nIntSpares;
+        for(int i=0; i<nIntSpares; i++) ar >> k;
         ar >> nDbleSpares;
+        for(int i=0; i<nDbleSpares; i++) ar >> dble;
+
 
         return true;
     }
@@ -3771,7 +3774,7 @@ bool serial::serializeSailSplineFl5(SailSpline *pSail, QDataStream &ar, bool bIs
 
     int k(0), n(0);
     float xf(0), yf(0), zf(0);
-    double d0(0), d1(0), d2(0);
+    double d0(0), d1(0), d2(0), dble(0);
     Vector3d V0, V1, V2;
 
     //500001: first .fl5 format
@@ -3972,7 +3975,10 @@ bool serial::serializeSailSplineFl5(SailSpline *pSail, QDataStream &ar, bool bIs
 
         // space allocation
         ar >> nIntSpares;
+        for(int i=0; i<nIntSpares; i++) ar >> k;
         ar >> nDbleSpares;
+        for(int i=0; i<nDbleSpares; i++) ar >> dble;
+;
 
         pSail->makeSurface();
         pSail->updateStations();
@@ -5792,7 +5798,10 @@ bool serial::serializePlaneStlFl5(PlaneSTL *pPlane, QDataStream &ar, bool bIsSto
 
             // space allocation
             ar >> nIntSpares;
+            for(int i=0; i<nIntSpares; i++) ar >> k;
             ar >> nDbleSpares;
+            for(int i=0; i<nDbleSpares; i++) ar >> dble;
+
 
             if(pPlane->bAutoInertia())
                 pPlane->computeStructuralInertia();
@@ -7111,7 +7120,9 @@ bool serial::serializePlaneOppFl5(PlaneOpp *pPOpp, QDataStream &ar, bool bIsStor
             }
 
             ar >> nIntSpares;
+            for(int i=0; i<nIntSpares; i++) ar >> k;
             ar >> nDbleSpares;
+            for(int i=0; i<nDbleSpares; i++) ar >> dble;
         }
     }
     return true;
