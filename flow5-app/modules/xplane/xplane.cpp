@@ -5153,6 +5153,11 @@ void XPlane::onPlaneOppProperties()
 
 PlaneOpp* XPlane::setPlaneOpp(PlaneOpp *pPOpp)
 {
+    if(isAnalysisRunning())
+    {
+        return m_pCurPOpp;
+    }
+
     if(!m_pCurPlane || !m_pCurPlPolar)
     {
         m_pgl3dXPlaneView->resetglMesh();
