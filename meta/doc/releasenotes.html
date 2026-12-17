@@ -23,7 +23,7 @@
                 <br>
                 <br>
                 <h3>
-                    flow5 v7.59, , 2026
+                    flow5 v7.59, December, 2026
                 </h3>
                 <ul>
                     <li>General
@@ -32,12 +32,17 @@
                     </li>
                     <li>Modelling/Meshing
                         <ul>
+                            <li>merged <a href="https://github.com/techwinder/flow5/pull/134">pull request #134</a>;
+                                this PR fixes a bug in the manual build of elements between wing and translated fuselages</li>
+                            <li>merged <a href="https://github.com/techwinder/flow5/pull/135">pull request #135</a>;
+                                this PR fixes occasional mesh errors of STEP-type fuselages in thin wing builds</li>
                         </ul>
                     </li>
                     <li>Analysis
                         <ul>
+                            <li>fixed <a href="https://github.com/techwinder/flow5/issues/126">issue #126</a> which caused to use and inconsistent coordinate frame in plane T6 calculations</li>
                             <li>fixed <a href="https://github.com/techwinder/flow5/issues/127">issue #127</a> which improves the accuracy of stability derivatives
-                            in the case of the VLM by including the contribution of the induced velocty to the calculation of vortex force.
+                            in the case of the VLM by including the contribution of the induced velocity to the calculation of vortex force</li>
                         </ul>
                     </li>
                     <li>Source code and API
@@ -53,8 +58,9 @@
                     </li>
                     <li>UI
                         <ul>
-                        <li>fixed <a href="https://github.com/techwinder/flow5/issues/119">issue #119</a> which caused the arcball to be static in the 3d views.</li>
-                        <li>fixed <a href="https://github.com/techwinder/flow5/issues/122">issue #122</a> to save the user-selected application style name across sessions.</li>
+                            <li>fixed <a href="https://github.com/techwinder/flow5/issues/119">issue #119</a> which caused the arcball to be static in the 3d views</li>
+                            <li>fixed <a href="https://github.com/techwinder/flow5/issues/122">issue #122</a> to save the user-selected application style name across sessions</li>
+                            <li>fixed <a href="https://github.com/techwinder/flow5/issues/132">issue #132</a> to prevent selection of an operating point when an analysis is running</li>
                         </ul>
                     </li>
                     <li>Other
