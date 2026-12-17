@@ -832,33 +832,7 @@ void GMesherWt::meshFuseShellsThinSurfaces()
                 wingDimTags.push_back(pair);
         }
 
-        gmsh::vectorpair outDimTags;
-        std::vector<gmsh::vectorpair> outDimTagsMap;
-
-        // Fragment and embed automatically
-        // Note: remove tools does not remove the wings from the model, needs manual removal
-        gmsh::model::occ::fragment(fusedimtags, wingDimTags, outDimTags, outDimTagsMap, -1, true, true);
-
-        // Remove all dim 2 objects except the original fuse faces.
-        gmsh::vectorpair RedundantDimTags;
-        for(std::pair<int,int> dimtag : outDimTags)
-        {
-            if(dimtag.first==DIM2)
-            {
-                bool bIsFuseDimTag = false;
-                for(uint kf=0; kf<fusedimtags.size(); kf++)
-                {
-                    if(dimtag.second==fusedimtags.at(kf).second)
-                    {
-                        bIsFuseDimTag = true;
-                        break;
-                    }
-                }
-
-                if(!bIsFuseDimTag) RedundantDimTags.push_back(dimtag);
-            }
-        }
-        gmsh::model::occ::remove(RedundantDimTags, true);
+        gmesh::conformFuselageFaces(fusedimtags, wingDimTags, false);
     }
 
     gmsh::model::occ::synchronize();
@@ -951,33 +925,7 @@ void GMesherWt::meshFuseShellsThickSurfaces()
                 wingDimTags.push_back(pair);
         }
 
-        gmsh::vectorpair outDimTags;
-        std::vector<gmsh::vectorpair> outDimTagsMap;
-
-        // Fragment and embed automatically
-        // Note: remove tools does not remove the wings from the model, needs manual removal
-        gmsh::model::occ::cut(fusedimtags, wingDimTags, outDimTags, outDimTagsMap, -1, true, true);
-
-        // Remove all dim 2 objects except the original fuse faces.
-        gmsh::vectorpair RedundantDimTags;
-        for(std::pair<int,int> dimtag : outDimTags)
-        {
-            if(dimtag.first==DIM2)
-            {
-                bool bIsFuseDimTag = false;
-                for(uint kf=0; kf<fusedimtags.size(); kf++)
-                {
-                    if(dimtag.second==fusedimtags.at(kf).second)
-                    {
-                        bIsFuseDimTag = true;
-                        break;
-                    }
-                }
-
-                if(!bIsFuseDimTag) RedundantDimTags.push_back(dimtag);
-            }
-        }
-        gmsh::model::occ::remove(RedundantDimTags, true);
+        gmesh::conformFuselageFaces(fusedimtags, wingDimTags, true);
     }
 
     gmsh::model::occ::synchronize();

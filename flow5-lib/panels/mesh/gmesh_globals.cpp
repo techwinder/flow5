@@ -26,6 +26,7 @@
 
 #include <format>
 #include <filesystem>
+#include <set>
 
 
 
@@ -1327,6 +1328,37 @@ void gmesh::setAlgorithm(enumGmshAlgo algorithm)
 
 
 
+void gmesh::conformFuselageFaces(const gmsh::vectorpair &fuseFaces, const gmsh::vectorpair &wingTools, bool thickWings)
+{
+    gmsh::vectorpair result;
+    std::vector<gmsh::vectorpair> descendants;
+    if(thickWings)
+    {
+        // The difference contains only the remaining parts of the fuselage.
+        gmsh::model::occ::cut(fuseFaces, wingTools, result, descendants);
+        return;
+    }
+
+    gmsh::model::occ::fragment(fuseFaces, wingTools, result, descendants);
+
+    // Gmsh maps the fuselage inputs first, followed by the wing tools.
+    // A fragment can acquire a new tag or belong to both inputs.
+    std::set<std::pair<int, int>> retained;
+    for(std::size_t i=0; i<fuseFaces.size(); ++i)
+    {
+        const auto &faces = descendants.at(i);
+        retained.insert(faces.begin(), faces.end());
+    }
+
+    gmsh::vectorpair toolFaces;
+    for(const auto &entity : result)
+    {
+        if(entity.first==2 && !retained.count(entity)) toolFaces.push_back(entity);
+    }
+    gmsh::model::occ::remove(toolFaces, true);
+}
+
+
 void gmesh::meshFuseShellsThinSurfaces(Fuse *pFuse, const std::vector<WingXfl> &wings)
 {
     if(!pFuse) return;
@@ -1404,33 +1436,7 @@ void gmesh::meshFuseShellsThinSurfaces(Fuse *pFuse, const std::vector<WingXfl> &
                 wingDimTags.push_back(pair);
         }
 
-        gmsh::vectorpair outDimTags;
-        std::vector<gmsh::vectorpair> outDimTagsMap;
-
-        // Fragment and embed automatically
-        // Note: remove tools does not remove the wings from the model, needs manual removal
-        gmsh::model::occ::fragment(fusedimtags, wingDimTags, outDimTags, outDimTagsMap, -1, true, true);
-
-        // Remove all dim 2 objects except the original fuse faces.
-        gmsh::vectorpair RedundantDimTags;
-        for(std::pair<int,int> dimtag : outDimTags)
-        {
-            if(dimtag.first==DIM2)
-            {
-                bool bIsFuseDimTag = false;
-                for(unsigned int kf=0; kf<fusedimtags.size(); kf++)
-                {
-                    if(dimtag.second==fusedimtags.at(kf).second)
-                    {
-                        bIsFuseDimTag = true;
-                        break;
-                    }
-                }
-
-                if(!bIsFuseDimTag) RedundantDimTags.push_back(dimtag);
-            }
-        }
-        gmsh::model::occ::remove(RedundantDimTags, true);
+        gmesh::conformFuselageFaces(fusedimtags, wingDimTags, false);
     }
 
     gmsh::model::occ::synchronize();
@@ -1516,33 +1522,7 @@ void gmesh::meshFuseShellsThickSurfaces(Fuse *pFuse, const std::vector<WingXfl> 
                 wingDimTags.push_back(pair);
         }
 
-        gmsh::vectorpair outDimTags;
-        std::vector<gmsh::vectorpair> outDimTagsMap;
-
-        // Fragment and embed automatically
-        // Note: remove tools does not remove the wings from the model, needs manual removal
-        gmsh::model::occ::cut(fusedimtags, wingDimTags, outDimTags, outDimTagsMap, -1, true, true);
-
-        // Remove all dim 2 objects except the original fuse faces.
-        gmsh::vectorpair RedundantDimTags;
-        for(std::pair<int,int> dimtag : outDimTags)
-        {
-            if(dimtag.first==DIM2)
-            {
-                bool bIsFuseDimTag = false;
-                for(unsigned int kf=0; kf<fusedimtags.size(); kf++)
-                {
-                    if(dimtag.second==fusedimtags.at(kf).second)
-                    {
-                        bIsFuseDimTag = true;
-                        break;
-                    }
-                }
-
-                if(!bIsFuseDimTag) RedundantDimTags.push_back(dimtag);
-            }
-        }
-        gmsh::model::occ::remove(RedundantDimTags, true);
+        gmesh::conformFuselageFaces(fusedimtags, wingDimTags, true);
     }
 
     gmsh::model::occ::synchronize();
