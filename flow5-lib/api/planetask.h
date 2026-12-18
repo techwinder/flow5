@@ -78,6 +78,8 @@ class FL5LIB_EXPORT PlaneTask : public Task3d
 
         void run() override;
 
+        static void setCentralDerivatives(bool b) {s_bCentralDerivatives=b;}
+        static bool bCentralDerivatives() {return s_bCentralDerivatives;}
         static void setViscousLoopSettings(bool bInitVTwist, double relaxfactor, double alphaprec, int maxiters);
         static void setMaxViscIter(int n) {s_ViscMaxIter=n;}
         static void setMaxViscError(double err) {s_ViscAlphaPrecision=err;}
@@ -161,6 +163,7 @@ class FL5LIB_EXPORT PlaneTask : public Task3d
         static double s_ViscRelax;
         static double s_ViscAlphaPrecision;
         static int s_ViscMaxIter;
+        static bool s_bCentralDerivatives;
 
 };
 

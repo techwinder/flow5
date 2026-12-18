@@ -26,16 +26,13 @@
 #define _MATH_DEFINES_DEFINED
 
 
-#include <QFontMetrics>
-#include <QFont>
 #include <QLabel>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QGridLayout>
-#include <QFormLayout>
 #include <QGroupBox>
-#include <QHeaderView>
-#include <QMessageBox>
+//#include <QHeaderView>
+#include <QButtonGroup>
 
 
 #include "analysis3dsettings.h"
@@ -122,45 +119,79 @@ void Analysis3dSettings::setupLayout()
     {
         QFrame *pfrCommon = new QFrame;
         {
-            QGridLayout *pGeomLayout = new QGridLayout;
+            QVBoxLayout *pCommonLayout = new QVBoxLayout;
             {
-                QLabel *plabnRHS  = new QLabel(tr("Max. number of operating points/analysis="));
-                m_pieMaxRHS = new IntEdit;
-                m_pieMaxRHS->setToolTip(tr("<p>Defines the maximum number of operating points to be calculated in a single run."
-                                           "Intended as a safety limit to prevent excessively lengthy analyses."
-                                           "</p>"));
+                QGridLayout *pGeomLayout = new QGridLayout;
+                {
+                    QLabel *plabnRHS  = new QLabel(tr("Max. number of operating points/analysis="));
+                    m_pieMaxRHS = new IntEdit;
+                    m_pieMaxRHS->setToolTip(tr("<p>Defines the maximum number of operating points to be calculated in a single run."
+                                               "Intended as a safety limit to prevent excessively lengthy analyses."
+                                               "</p>"));
 
-                m_pchKeepOpenOnErrors  = new QCheckBox(tr("Keep analysis window opened on errors"));
+                    m_pchKeepOpenOnErrors  = new QCheckBox(tr("Keep analysis window opened on errors"));
 
-                QLabel *plabWingPanels  = new QLabel(tr("<p>Ignore wing surfaces with span width &lt;</p>"));
-                QLabel *plabLength1     = new QLabel(Units::lengthUnitQLabel());
-                m_pfeMinPanelSize = new FloatEdit;
-                m_pfeMinPanelSize->setToolTip(tr("<p>Wing surfaces with span width less than this value will be ignored "
-                                                 "in the mesh operation.<br>"
-                                                 "This is to allow the definition of duplicate sections at a given span positions.</p>"));
+                    QLabel *plabWingPanels  = new QLabel(tr("<p>Ignore wing surfaces with span width &lt;</p>"));
+                    QLabel *plabLength1     = new QLabel(Units::lengthUnitQLabel());
+                    m_pfeMinPanelSize = new FloatEdit;
+                    m_pfeMinPanelSize->setToolTip(tr("<p>Wing surfaces with span width less than this value will be ignored "
+                                                     "in the mesh operation.<br>"
+                                                     "This is to allow the definition of duplicate sections at a given span positions.</p>"));
 
-                QLabel *plabRFF = new QLabel(tr("Far field factor="));
-                m_pfeRFF = new FloatEdit;
-                m_pfeRFF->setToolTip(tr("<p>RFF is the far-field radius factor used in the evaluation of influence coefficients. "
-                                        "If the evaluation point is at a distance greater than  RFF &times; panel_size, then the "
-                                        "panel is considered to be a point source or point doublet with strength = area &times; density.<br>"
-                                        "This reduces significantly the computation times at the expense of precision. Practically, "
-                                        "the difference is in the order of 0.5% at RFF=7.<br>"
-                                        "RFF=10 is the recommended value.<br>"
-                                        "Cf. Report NASA 4023 for a more detailed explanation.</p>"));
+                    QLabel *plabRFF = new QLabel(tr("Far field factor="));
+                    m_pfeRFF = new FloatEdit;
+                    m_pfeRFF->setToolTip(tr("<p>RFF is the far-field radius factor used in the evaluation of influence coefficients. "
+                                            "If the evaluation point is at a distance greater than  RFF &times; panel_size, then the "
+                                            "panel is considered to be a point source or point doublet with strength = area &times; density.<br>"
+                                            "This reduces significantly the computation times at the expense of precision. Practically, "
+                                            "the difference is in the order of 0.5% at RFF=7.<br>"
+                                            "RFF=10 is the recommended value.<br>"
+                                            "Cf. Report NASA 4023 for a more detailed explanation.</p>"));
 
-                pGeomLayout->addWidget(m_pchKeepOpenOnErrors, 2,1,1,3);
-                pGeomLayout->addWidget(plabnRHS,              4,1, Qt::AlignRight);
-                pGeomLayout->addWidget(m_pieMaxRHS,           4,2);
-                pGeomLayout->addWidget(plabWingPanels,        5,1, Qt::AlignRight);
-                pGeomLayout->addWidget(m_pfeMinPanelSize,     5,2);
-                pGeomLayout->addWidget(plabLength1,           5,3);
-                pGeomLayout->addWidget(plabRFF,               6,1, Qt::AlignRight);
-                pGeomLayout->addWidget(m_pfeRFF,              6,2);
-                pGeomLayout->setRowStretch(                   7,1);
-                pGeomLayout->setColumnStretch(                4,1);
+                    pGeomLayout->addWidget(m_pchKeepOpenOnErrors, 2,1,1,3);
+                    pGeomLayout->addWidget(plabnRHS,              4,1, Qt::AlignRight);
+                    pGeomLayout->addWidget(m_pieMaxRHS,           4,2);
+                    pGeomLayout->addWidget(plabWingPanels,        5,1, Qt::AlignRight);
+                    pGeomLayout->addWidget(m_pfeMinPanelSize,     5,2);
+                    pGeomLayout->addWidget(plabLength1,           5,3);
+                    pGeomLayout->addWidget(plabRFF,               6,1, Qt::AlignRight);
+                    pGeomLayout->addWidget(m_pfeRFF,              6,2);
+                    pGeomLayout->setColumnStretch(                4,1);
+                }
+
+                QHBoxLayout *pDerivativesLayout = new QHBoxLayout;
+                {
+                    QLabel *plabDerivatives = new QLabel("Stability derivatives calculation:");
+                    QButtonGroup *pGroup = new QButtonGroup;
+                    {
+                        QString tip("<p>Select the finite difference method to use to calculate the stability derivatives."
+                                    "<ul>"
+                                    "   <li>Central: Potentially slightly more precise, requires roughly twice the time needed for foward derivatives.</li>"
+                                    "   <li>Forward: Faster, recommended.</li>"
+                                    "</ul>"
+                                    "The control derivatives are calculated using forward differences."
+                                    "</p>");
+
+                        m_prbCentralDerivatives = new QRadioButton("Central");
+                        m_prbForwardDerivatives = new QRadioButton("Forward");
+                        m_prbCentralDerivatives->setToolTip(tip);
+                        m_prbForwardDerivatives->setToolTip(tip);
+                        pGroup->addButton(m_prbCentralDerivatives);
+                        pGroup->addButton(m_prbForwardDerivatives);
+                    }
+                    pDerivativesLayout->addWidget(plabDerivatives);
+                    pDerivativesLayout->addWidget(m_prbCentralDerivatives);
+                    pDerivativesLayout->addWidget(m_prbForwardDerivatives);
+
+                    pDerivativesLayout->addStretch();
+                }
+
+
+                pCommonLayout->addLayout(pGeomLayout);
+                pCommonLayout->addLayout(pDerivativesLayout);
+                pCommonLayout->addStretch();
             }
-            pfrCommon->setLayout(pGeomLayout);
+            pfrCommon->setLayout(pCommonLayout);
         }
 
         QFrame *pfrLLT = new QFrame;
@@ -584,19 +615,20 @@ void Analysis3dSettings::loadSettings(QSettings &settings)
     {
         s_WindowGeometry    = settings.value("WindowGeom", s_WindowGeometry).toByteArray();
 
-        s_bKeepOpenOnErrors = settings.value("KeepOpenOnErrors",  s_bKeepOpenOnErrors).toBool();
-        s_bStabDerivatives  = settings.value("StabDerivatives",   s_bStabDerivatives).toBool();
+        s_bKeepOpenOnErrors    = settings.value("KeepOpenOnErrors",   s_bKeepOpenOnErrors).toBool();
+        s_bStabDerivatives     = settings.value("StabDerivatives",    s_bStabDerivatives).toBool();
 
         PanelAnalysis::setDoublePrecision(settings.value("DoublePrecision", true).toBool());
 
-        Task3d::setMaxNRHS(           settings.value("MaxNRHS",            Task3d::maxNRHS()).toInt());
 
         PlaneTask::setViscInitVTwist(    settings.value("ViscInitVTwist",     PlaneTask::bViscInitVTwist()).toBool());
         PlaneTask::setMaxViscIter(       settings.value("MaxViscIter",        PlaneTask::maxViscIter()).toInt());
         PlaneTask::setMaxViscError(      settings.value("MaxViscError",       PlaneTask::maxViscError()).toDouble());
+        PlaneTask::setCentralDerivatives(settings.value("CentralDerivatives", PlaneTask::bCentralDerivatives()).toBool());
 
-        Task3d::setVortonStretch(    settings.value("VortonSE",       Task3d::bVortonStretch()).toBool());
-        Task3d::setVortonRedist(settings.value("VortonRedist",   Task3d::bVortonRedist()).toBool());
+        Task3d::setMaxNRHS(              settings.value("MaxNRHS",            Task3d::maxNRHS()).toInt());
+        Task3d::setVortonStretch(        settings.value("VortonSE",           Task3d::bVortonStretch()).toBool());
+        Task3d::setVortonRedist(         settings.value("VortonRedist",       Task3d::bVortonRedist()).toBool());
 
         switch (settings.value("VortexModel", Vortex::vortexModel()).toInt())
         {
@@ -630,15 +662,15 @@ void Analysis3dSettings::saveSettings(QSettings &settings)
         settings.setValue("ViscRelaxFactor",    PlaneTask::viscRelaxFactor());
         settings.setValue("MaxViscIter",        PlaneTask::maxViscIter());
         settings.setValue("MaxViscError",       PlaneTask::maxViscError());
+        settings.setValue("CentralDerivatives", PlaneTask::bCentralDerivatives());
 
         settings.setValue("VortonSE",           Task3d::bVortonStretch());
         settings.setValue("VortonRedist",       Task3d::bVortonRedist());
-
         settings.setValue("MaxNRHS",            Task3d::maxNRHS());
 
 
         settings.setValue("VortexModel",        Vortex::vortexModel());
-        settings.setValue("CoreRadius",        Vortex::coreRadius());
+        settings.setValue("CoreRadius",         Vortex::coreRadius());
         settings.setValue("RFF",                Panel::RFF());
         settings.setValue("MinPanelSize",       WingXfl::minSurfaceLength());
     }
@@ -719,6 +751,8 @@ void Analysis3dSettings::keyPressEvent(QKeyEvent *pEvent)
 
 void Analysis3dSettings::setData()
 {
+    m_prbCentralDerivatives->setChecked(PlaneTask::bCentralDerivatives());
+    m_prbForwardDerivatives->setChecked(!PlaneTask::bCentralDerivatives());
     m_pfeLLTRelax->setValue(LLTTask::relaxationFactor());
     m_pfeLLTAlphaPrec->setValue(LLTTask::convergencePrecision());
     m_pieLLTNStation->setValue(LLTTask::nSpanStations());
@@ -767,6 +801,7 @@ void Analysis3dSettings::readData()
     LLTTask::setNSpanStations(m_pieLLTNStation->value());
     LLTTask::setRelaxationFactor(m_pfeLLTRelax->value());
 
+    PlaneTask::setCentralDerivatives(m_prbCentralDerivatives->isChecked());
 
     s_bKeepOpenOnErrors = m_pchKeepOpenOnErrors->isChecked();
 
