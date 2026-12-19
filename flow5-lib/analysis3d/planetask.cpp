@@ -67,6 +67,8 @@ bool PlaneTask::s_bViscInitTwist = false;
 double PlaneTask::s_ViscRelax = 0.5;
 double PlaneTask::s_ViscAlphaPrecision = 0.01;
 int PlaneTask::s_ViscMaxIter = 35;
+bool PlaneTask::s_bCentralDerivatives = true;
+
 
 PlaneTask::PlaneTask() : Task3d()
 {
@@ -636,6 +638,15 @@ void PlaneTask::loop()
                 m_T8Opps.push_back({true, alpha, beta, qinf});
             }
         }
+
+        if(m_bDerivatives)
+        {
+            if(s_bCentralDerivatives)
+                traceStdLog("\nCalculating derivatives using central differences\n\n");
+            else
+                traceStdLog("\nCalculating derivatives using forward differences\n\n");
+        }
+
         T123458Loop();
     }
     else if(m_pPlPolar->isType6())
@@ -2065,7 +2076,8 @@ bool PlaneTask::computeStability(PlaneOpp *pPOpp, bool bOutput)
     std::string str;
     // Compute stability and control derivatives in stability axes
     traceStdLog("             Calculating stability derivatives\n");
-    m_pPA->computeStabilityDerivatives(pPOpp->alpha(), pPOpp->QInf(), pPOpp->cog(), m_pPlPolar->bFuseMi(), pPOpp->m_SD, m_Force0, m_Moment0);
+    m_pPA->computeStabilityDerivatives(pPOpp->alpha(), pPOpp->QInf(), pPOpp->cog(), m_pPlPolar->bFuseMi(), pPOpp->m_SD,
+                                       m_Force0, m_Moment0, s_bCentralDerivatives);
     if(isCancelled()) return true;
 
     pPOpp->m_SD.resizeControlDerivatives(m_pPlPolar->nAVLCtrls());
@@ -2437,16 +2449,8 @@ void PlaneTask::computeControlDerivatives(double t7ctrl, double alphaeq, double 
         m_pPA->makeWakePanels(objects::windDirection(0,0), false);
 
         //create the RHS
-//        traceStdLog("         Making the unit RHS vectors...\n");
         std::vector<Vector3d> VField(N, V0);
-//        Vector3d Omega;
-//        m_pPA->makeUnitRHSVectors(); // could also use one RHS
-//        m_pPA->combineUnitRHS(m_pPA->m_cRHS, V0, Omega);
-
         m_pPA->makeRHS(VField, m_pPA->m_cRHS, nullptr);
-
-/*        std::string strong = "         Calculating the control derivatives\n\n";
-        traceStdLog(strong);*/
 
         //LU solve
         m_pPA->backSubRHS(m_pPA->m_cRHS);

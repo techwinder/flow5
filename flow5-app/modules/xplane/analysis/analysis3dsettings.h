@@ -125,6 +125,9 @@ class Analysis3dSettings : public QDialog
         QCheckBox *m_pchWindAxes;
         QCheckBox *m_pchStabilityAxes;
 
+        //Derivatives
+        QRadioButton *m_prbCentralDerivatives, *m_prbForwardDerivatives;
+
         LineBtn *m_plbWind, *m_plbStab;
         gl3dAxesView *m_pglAxesView;
 

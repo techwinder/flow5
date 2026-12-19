@@ -626,18 +626,16 @@ void PanelAnalysis::makeRHSVWVelocitiesBlock(int iFirst, int iLast, bool bVLM, V
 
 
 void PanelAnalysis::computeStabilityDerivatives(double alphaeq, double u0, Vector3d const &CoG, bool bFuseMi,
-                                                StabDerivatives &SD, Vector3d &Force0, Vector3d &Moment0)
+                                                StabDerivatives &SD, Vector3d &Force0, Vector3d &Moment0, bool bCentralDerivatives)
 {
     SD.reset();
-    computeTranslationDerivatives(alphaeq, u0, CoG, bFuseMi, SD, Force0, Moment0);
-    computeAngularDerivatives(alphaeq, u0, CoG, bFuseMi, SD);
+    computeTranslationDerivatives(alphaeq, u0, CoG, bFuseMi, SD, Force0, Moment0, bCentralDerivatives);
+    computeAngularDerivatives(    alphaeq, u0, CoG, bFuseMi, SD, Force0, Moment0, bCentralDerivatives);
 }
 
 
-
-
 void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vector3d const &CoG, bool bFuseMi,
-                                                  StabDerivatives &SD, Vector3d &Force0, Vector3d &Moment0)
+                                                  StabDerivatives &SD, Vector3d &Force0, Vector3d &Moment0, bool bCentralDerivatives)
 {
 #ifdef INTEL_MKL
     mkl_set_num_threads(s_MaxThreads);;
@@ -668,7 +666,7 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
         VField[i].resize(N); // uses the default constructor
     }
 
-    double deltaspeed    = 0.001;         //  m/s   for forward difference estimation
+    double deltaspeed    = 0.0001;         //  m/s   for forward difference estimation
 
     // Define the stability axes
     double cosa = cos(alphaeq*PI/180.0);
@@ -685,9 +683,12 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
     //______________________________________________________________________________
     // RHS for unit speed vectors
     // The change in wind velocity is opposite to the change in plane velocity
-    Vim = V0 - is * deltaspeed; //a positive increase in axial speed is a positive increase in wind speed
-    Vjm = V0 - js * deltaspeed; //a plane movement to the right is a wind flow to the left, i.e. negative y
-    Vkm = V0 - ks * deltaspeed; //a plane movement downwards (Z_stability>0) is a positive increase of V in geometry axes
+    if(bCentralDerivatives)
+    {
+        Vim = V0 - is * deltaspeed; //a positive increase in axial speed is a positive increase in wind speed
+        Vjm = V0 - js * deltaspeed; //a plane movement to the right is a wind flow to the left, i.e. negative y
+        Vkm = V0 - ks * deltaspeed; //a plane movement downwards (Z_stability>0) is a positive increase of V in geometry axes
+    }
     Vip = V0 + is * deltaspeed; //a positive increase in axial speed is a positive increase in wind speed
     Vjp = V0 + js * deltaspeed; //a plane movement to the right is a wind flow to the left, i.e. negative y
     Vkp = V0 + ks * deltaspeed; //a plane movement downwards (Z_stability>0) is a positive increase of V in geometry axes
@@ -700,9 +701,12 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
         VField[1][p] = Vjp;
         VField[2][p] = Vkp;
 
-        VField[3][p] = Vim;
-        VField[4][p] = Vjm;
-        VField[5][p] = Vkm;
+        if(bCentralDerivatives)
+        {
+            VField[3][p] = Vim;
+            VField[4][p] = Vjm;
+            VField[5][p] = Vkm;
+        }
         VField[6][p] = V0;
 
         if(!pPanel->isMidPanel())
@@ -710,9 +714,13 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
             Sigma[p]     = -1.0/4.0/PI * VField.at(0).at(p).dot(pPanel->normal());
             Sigma[p+  N] = -1.0/4.0/PI * VField.at(1).at(p).dot(pPanel->normal());
             Sigma[p+2*N] = -1.0/4.0/PI * VField.at(2).at(p).dot(pPanel->normal());
-            Sigma[p+3*N] = -1.0/4.0/PI * VField.at(3).at(p).dot(pPanel->normal());
-            Sigma[p+4*N] = -1.0/4.0/PI * VField.at(4).at(p).dot(pPanel->normal());
-            Sigma[p+5*N] = -1.0/4.0/PI * VField.at(5).at(p).dot(pPanel->normal());
+
+            if(bCentralDerivatives)
+            {
+                Sigma[p+3*N] = -1.0/4.0/PI * VField.at(3).at(p).dot(pPanel->normal());
+                Sigma[p+4*N] = -1.0/4.0/PI * VField.at(4).at(p).dot(pPanel->normal());
+                Sigma[p+5*N] = -1.0/4.0/PI * VField.at(5).at(p).dot(pPanel->normal());
+            }
             Sigma[p+6*N] = -1.0/4.0/PI * VField.at(6).at(p).dot(pPanel->normal());
         }
     }
@@ -722,11 +730,15 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
     combineUnitRHS(UpRHS, Vip, Omega);
     combineUnitRHS(VpRHS, Vjp, Omega);
     combineUnitRHS(WpRHS, Vkp, Omega);
-    combineUnitRHS(UmRHS, Vim, Omega);
-    combineUnitRHS(VmRHS, Vjm, Omega);
-    combineUnitRHS(WmRHS, Vkm, Omega);
 
-    // cRHS used to calculate force0 and moment0 used later as the reference for control derivatives
+    if(bCentralDerivatives)
+    {
+        combineUnitRHS(UmRHS, Vim, Omega);
+        combineUnitRHS(VmRHS, Vjm, Omega);
+        combineUnitRHS(WmRHS, Vkm, Omega);
+    }
+
+    // cRHS used to calculate force0 and moment0 used for forward derivatives
     combineUnitRHS(m_cRHS, V0, Omega);
 
     //________________________________________________
@@ -789,8 +801,12 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
     {
         mup = UpRHS.data();
         forces(mup, Sigma.data()+0*N, alpha, beta, CoG, bFuseMi, VField.at(0), Forcep, Momentp);
-        mum = UmRHS.data();
-        forces(mum, Sigma.data()+3*N, alpha, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
+
+        if(bCentralDerivatives)
+        {
+            mum = UmRHS.data();
+            forces(mum, Sigma.data()+3*N, alpha, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
+        }
     }
     else if(m_pPolar3d->isTriangleMethod())
     {
@@ -802,27 +818,41 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
         if(m_pPolar3d->isTriUniformMethod())
         {
             makeVertexDoubletDensities(UpRHS, uRHSVertex);
-            makeVertexDoubletDensities(UmRHS, pRHSVertex);
             mup = uRHSVertex.data();
-            mum = pRHSVertex.data();
+            if(bCentralDerivatives)
+            {
+                makeVertexDoubletDensities(UmRHS, pRHSVertex);
+                mum = pRHSVertex.data();
+            }
         }
         else if(m_pPolar3d->isTriLinearMethod())
         {
             mup = UpRHS.data();
-            mum = UmRHS.data();
+            if(bCentralDerivatives) mum = UmRHS.data();
         }
 
         computeOnBodyCp(u0, VField.at(0), m_uVLocal, m_Cp);
         forces(mup, Sigma.data()+0*N, alpha, beta, CoG, bFuseMi, VField.at(0), Forcep, Momentp);
 
-        computeOnBodyCp(u0, VField.at(3), m_wVLocal, m_Cp);
-        forces(mum, Sigma.data()+3*N, alpha, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
+        if(bCentralDerivatives)
+        {
+            computeOnBodyCp(u0, VField.at(3), m_wVLocal, m_Cp);
+            forces(mum, Sigma.data()+3*N, alpha, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
+        }
     }
 
-    SD.Xu = (Forcem - Forcep ).dot(is) /deltaspeed/2.0;
-    SD.Zu = (Forcem - Forcep ).dot(ks) /deltaspeed/2.0;
-    SD.Mu = (Momentm- Momentp).dot(js) /deltaspeed/2.0;
-
+    if(bCentralDerivatives)
+    {
+        SD.Xu = (Forcem - Forcep ).dot(is) /deltaspeed/2.0;
+        SD.Zu = (Forcem - Forcep ).dot(ks) /deltaspeed/2.0;
+        SD.Mu = (Momentm- Momentp).dot(js) /deltaspeed/2.0;
+    }
+    else
+    {
+        SD.Xu = (Force0 - Forcep ).dot(is) /deltaspeed;
+        SD.Zu = (Force0 - Forcep ).dot(ks) /deltaspeed;
+        SD.Mu = (Moment0- Momentp).dot(js) /deltaspeed;
+    }
 
     // y-derivatives________________________
     //    alpha = atan2(Vjm.z, Vjm.x)*180.0/PI;// =alphaeq....
@@ -831,8 +861,11 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
     {
         mup = VpRHS.data();
         forces(mup, Sigma.data()+1*N, alpha, beta, CoG, bFuseMi, VField.at(1), Forcep, Momentp);
-        mum = VmRHS.data();
-        forces(mum, Sigma.data()+4*N, alpha, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
+        if(bCentralDerivatives)
+        {
+            mum = VmRHS.data();
+            forces(mum, Sigma.data()+4*N, alpha, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
+        }
     }
     else if(m_pPolar3d->isTriangleMethod())
     {
@@ -841,25 +874,40 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
         if(m_pPolar3d->isTriUniformMethod())
         {
             makeVertexDoubletDensities(VpRHS, uRHSVertex);
-            makeVertexDoubletDensities(VmRHS, pRHSVertex);
             mup = uRHSVertex.data();
-            mum = pRHSVertex.data();
+            if(bCentralDerivatives)
+            {
+                makeVertexDoubletDensities(VmRHS, pRHSVertex);
+                mum = pRHSVertex.data();
+            }
         }
         else if(m_pPolar3d->isTriLinearMethod())
         {
             mup = VpRHS.data();
-            mum = VmRHS.data();
+            if(bCentralDerivatives) mum = VmRHS.data();
         }
 
         computeOnBodyCp(u0, VField.at(1), m_uVLocal, m_Cp);
         forces(mup, Sigma.data()+1*N, alpha, beta, CoG, bFuseMi, VField.at(1), Forcep, Momentp);
 
-        computeOnBodyCp(u0, VField.at(4), m_wVLocal, m_Cp);
-        forces(mum, Sigma.data()+4*N, alpha, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
+        if(bCentralDerivatives)
+        {
+            computeOnBodyCp(u0, VField.at(4), m_wVLocal, m_Cp);
+            forces(mum, Sigma.data()+4*N, alpha, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
+        }
     }
-    SD.Yv = (Forcem - Forcep).dot(js)   /deltaspeed/2.0;
-    SD.Lv = (Momentm - Momentp).dot(is) /deltaspeed/2.0;
-    SD.Nv = (Momentm - Momentp).dot(ks) /deltaspeed/2.0;
+    if(bCentralDerivatives)
+    {
+        SD.Yv = (Forcem - Forcep).dot(js)   /deltaspeed/2.0;
+        SD.Lv = (Momentm - Momentp).dot(is) /deltaspeed/2.0;
+        SD.Nv = (Momentm - Momentp).dot(ks) /deltaspeed/2.0;
+    }
+    else
+    {
+        SD.Yv = (Force0 - Forcep).dot(js)   /deltaspeed;
+        SD.Lv = (Moment0 - Momentp).dot(is) /deltaspeed;
+        SD.Nv = (Moment0 - Momentp).dot(ks) /deltaspeed;
+    }
 
     // z-derivatives________________________
     //    alpha = atan2(Vkm.z, Vkm.x)* 180.0/PI;
@@ -868,8 +916,11 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
     {
         mup = WpRHS.data();
         forces(mup, Sigma.data()+2*N, alpha, beta, CoG, bFuseMi, VField.at(2), Forcep, Momentp);
-        mum = WmRHS.data();
-        forces(mum, Sigma.data()+5*N, alpha, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
+        if(bCentralDerivatives)
+        {
+            mum = WmRHS.data();
+            forces(mum, Sigma.data()+5*N, alpha, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
+        }
     }
     else if(m_pPolar3d->isTriangleMethod())
     {
@@ -877,29 +928,45 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
         if(m_pPolar3d->isTriUniformMethod())
         {
             makeVertexDoubletDensities(WpRHS, uRHSVertex);
-            makeVertexDoubletDensities(WmRHS, pRHSVertex);
             mup = uRHSVertex.data();
-            mum = pRHSVertex.data();
+            if(bCentralDerivatives)
+            {
+                mum = pRHSVertex.data();
+                makeVertexDoubletDensities(WmRHS, pRHSVertex);
+            }
         }
         else if(m_pPolar3d->isTriLinearMethod())
         {
             mup = WpRHS.data();
-            mum = WmRHS.data();
+            if(bCentralDerivatives) mum = WmRHS.data();
         }
 
         computeOnBodyCp(u0, VField.at(2), m_uVLocal, m_Cp);
         forces(mup, Sigma.data()+2*N, alpha, beta, CoG, bFuseMi, VField.at(2), Forcep, Momentp);
 
-        computeOnBodyCp(u0, VField.at(5), m_wVLocal, m_Cp);
-        forces(mum, Sigma.data()+5*N, alpha, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
+        if(bCentralDerivatives)
+        {
+            computeOnBodyCp(u0, VField.at(5), m_wVLocal, m_Cp);
+            forces(mum, Sigma.data()+5*N, alpha, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
+        }
     }
-    SD.Xw = (Forcem - Forcep).dot(is)   /deltaspeed/2.0;
-    SD.Zw = (Forcem - Forcep).dot(ks)   /deltaspeed/2.0;
-    SD.Mw = (Momentm - Momentp).dot(js) /deltaspeed/2.0;
+
+    if(bCentralDerivatives)
+    {
+        SD.Xw = (Forcem - Forcep).dot(is)   /deltaspeed/2.0;
+        SD.Zw = (Forcem - Forcep).dot(ks)   /deltaspeed/2.0;
+        SD.Mw = (Momentm - Momentp).dot(js) /deltaspeed/2.0;
+    }
+    else
+    {
+        SD.Xw = (Force0 - Forcep).dot(is)   /deltaspeed;
+        SD.Zw = (Force0 - Forcep).dot(ks)   /deltaspeed;
+        SD.Mw = (Moment0 - Momentp).dot(js) /deltaspeed;
+    }
 }
 
 
-void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3d const &CoG, bool bFuseMi, StabDerivatives &SD)
+void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3d const &CoG, bool bFuseMi, StabDerivatives &SD, Vector3d &Force0, Vector3d &Moment0, bool bCentralDerivatives)
 {
 #ifdef INTEL_MKL
     mkl_set_num_threads(s_MaxThreads);
@@ -929,7 +996,7 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
         std::fill(VField[i].begin(), VField[i].end(), Vector3d());
     }
 
-    double rotationrate = 0.01;         //  rad/s for difference estimation
+    double rotationrate = 0.0001;         //  rad/s for difference estimation
 
     // Define the stability axes
     double cosa = cos(alphaeq*PI/180);
@@ -969,9 +1036,12 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
         VField[1][p] = Rjsp;
         VField[2][p] = Rksp;
 
-        VField[3][p] = Rism;
-        VField[4][p] = Rjsm;
-        VField[5][p] = Rksm;
+        if(bCentralDerivatives)
+        {
+            VField[3][p] = Rism;
+            VField[4][p] = Rjsm;
+            VField[5][p] = Rksm;
+        }
 
         if(!pPanel->isMidPanel())
         {
@@ -979,18 +1049,24 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
             Sigma[p+1*N] = -1.0/4.0/PI * Rjsp.dot(pPanel->normal());
             Sigma[p+2*N] = -1.0/4.0/PI * Rksp.dot(pPanel->normal());
 
-            Sigma[p+3*N] = -1.0/4.0/PI * Rism.dot(pPanel->normal());
-            Sigma[p+4*N] = -1.0/4.0/PI * Rjsm.dot(pPanel->normal());
-            Sigma[p+5*N] = -1.0/4.0/PI * Rksm.dot(pPanel->normal());
+            if(bCentralDerivatives)
+            {
+                Sigma[p+3*N] = -1.0/4.0/PI * Rism.dot(pPanel->normal());
+                Sigma[p+4*N] = -1.0/4.0/PI * Rjsm.dot(pPanel->normal());
+                Sigma[p+5*N] = -1.0/4.0/PI * Rksm.dot(pPanel->normal());
+            }
         }
     }
 
     combineUnitRHS(UpRHS, V0, is*rotationrate);
     combineUnitRHS(VpRHS, V0, js*rotationrate);
     combineUnitRHS(WpRHS, V0, ks*rotationrate);
-    combineUnitRHS(UmRHS, V0, is*(-rotationrate));
-    combineUnitRHS(VmRHS, V0, js*(-rotationrate));
-    combineUnitRHS(WmRHS, V0, ks*(-rotationrate));
+    if(bCentralDerivatives)
+    {
+        combineUnitRHS(UmRHS, V0, is*(-rotationrate));
+        combineUnitRHS(VmRHS, V0, js*(-rotationrate));
+        combineUnitRHS(WmRHS, V0, ks*(-rotationrate));
+    }
 
     //________________________________________________
     // 1st ORDER STABILITY DERIVATIVES
@@ -1010,8 +1086,12 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
     {
         mup = UpRHS.data();
         forces(mup, Sigma.data()+0*N, alphaeq, beta, CoG, bFuseMi, VField.at(0), Forcep, Momentp);
-        mum = UmRHS.data();
-        forces(mum, Sigma.data()+3*N, alphaeq, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
+
+        if(bCentralDerivatives)
+        {
+            mum = UmRHS.data();
+            forces(mum, Sigma.data()+3*N, alphaeq, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
+        }
     }
     else if(m_pPolar3d->isTriangleMethod())
     {
@@ -1023,31 +1103,51 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
         if(m_pPolar3d->isTriUniformMethod())
         {
             makeVertexDoubletDensities(UpRHS, uRHSVertex);
-            makeVertexDoubletDensities(UmRHS, pRHSVertex);
             mup = uRHSVertex.data();
-            mum = pRHSVertex.data();
+            if(bCentralDerivatives)
+            {
+                makeVertexDoubletDensities(UmRHS, pRHSVertex);
+                mum = pRHSVertex.data();
+            }
         }
         else if(m_pPolar3d->isTriLinearMethod())
         {
             mup = UpRHS.data();
-            mum = UmRHS.data();
+            if(bCentralDerivatives) mum = UmRHS.data();
         }
+
         computeOnBodyCp(u0, VField.at(0), m_uVLocal, m_Cp);
         forces(mup, Sigma.data()+0*N, alphaeq, beta, CoG, bFuseMi, VField.at(0), Forcep, Momentp);
-        computeOnBodyCp(u0, VField.at(3), m_wVLocal, m_Cp);
-        forces(mum, Sigma.data()+3*N, alphaeq, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
+
+        if(bCentralDerivatives)
+        {
+            computeOnBodyCp(u0, VField.at(3), m_wVLocal, m_Cp);
+            forces(mum, Sigma.data()+3*N, alphaeq, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
+        }
     }
-    SD.Yp = (Forcep -Forcem ).dot(js) /rotationrate/2.0;
-    SD.Lp = (Momentp-Momentm).dot(is) /rotationrate/2.0;
-    SD.Np = (Momentp-Momentm).dot(ks) /rotationrate/2.0;
+    if(bCentralDerivatives)
+    {
+        SD.Yp = (Forcep -Forcem ).dot(js) /rotationrate/2.0;
+        SD.Lp = (Momentp-Momentm).dot(is) /rotationrate/2.0;
+        SD.Np = (Momentp-Momentm).dot(ks) /rotationrate/2.0;
+    }
+    else
+    {
+        SD.Yp = (Forcep -Force0 ).dot(js) /rotationrate;
+        SD.Lp = (Momentp-Moment0).dot(is) /rotationrate;
+        SD.Np = (Momentp-Moment0).dot(ks) /rotationrate;
+    }
 
     // q-derivatives
     if(m_pPolar3d->isQuadMethod())
     {
         mup = VpRHS.data();
         forces(mup, Sigma.data()+1*N, alphaeq, beta, CoG, bFuseMi, VField.at(1), Forcep, Momentp);
-        mum = VmRHS.data();
-        forces(mum, Sigma.data()+4*N, alphaeq, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
+        if(bCentralDerivatives)
+        {
+            mum = VmRHS.data();
+            forces(mum, Sigma.data()+4*N, alphaeq, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
+        }
     }
     else if(m_pPolar3d->isTriangleMethod())
     {
@@ -1056,31 +1156,51 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
         if(m_pPolar3d->isTriUniformMethod())
         {
             makeVertexDoubletDensities(VpRHS, uRHSVertex);
-            makeVertexDoubletDensities(VmRHS, pRHSVertex);
             mup = uRHSVertex.data();
-            mum = pRHSVertex.data();
+            if(bCentralDerivatives)
+            {
+                makeVertexDoubletDensities(VmRHS, pRHSVertex);
+                mum = pRHSVertex.data();
+            }
         }
         else if(m_pPolar3d->isTriLinearMethod())
         {
             mup = VpRHS.data();
-            mum = VmRHS.data();
+            if(bCentralDerivatives) mum = VmRHS.data();
         }
         computeOnBodyCp(u0, VField.at(1), m_uVLocal, m_Cp);
         forces(mup, Sigma.data()+1*N, alphaeq, beta, CoG, bFuseMi, VField.at(1), Forcep, Momentp);
-        computeOnBodyCp(u0, VField.at(4), m_wVLocal, m_Cp);
-        forces(mum, Sigma.data()+4*N, alphaeq, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
+        if(bCentralDerivatives)
+        {
+            computeOnBodyCp(u0, VField.at(4), m_wVLocal, m_Cp);
+            forces(mum, Sigma.data()+4*N, alphaeq, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
+        }
     }
-    SD.Xq = (Forcep -Forcem ).dot(is) /rotationrate/2.0;
-    SD.Zq = (Forcep -Forcem ).dot(ks) /rotationrate/2.0;
-    SD.Mq = (Momentp-Momentm).dot(js) /rotationrate/2.0;
+
+    if(bCentralDerivatives)
+    {
+        SD.Xq = (Forcep -Forcem ).dot(is) /rotationrate/2.0;
+        SD.Zq = (Forcep -Forcem ).dot(ks) /rotationrate/2.0;
+        SD.Mq = (Momentp-Momentm).dot(js) /rotationrate/2.0;
+    }
+    else
+    {
+        SD.Xq = (Forcep -Force0 ).dot(is) /rotationrate;
+        SD.Zq = (Forcep -Force0 ).dot(ks) /rotationrate;
+        SD.Mq = (Momentp-Moment0).dot(js) /rotationrate;
+    }
 
     // r-derivatives
     if(m_pPolar3d->isQuadMethod())
     {
         mup = WpRHS.data();
         forces(mup, Sigma.data()+2*N, alphaeq, beta, CoG, bFuseMi, VField.at(2), Forcep, Momentp);
-        mum = WmRHS.data();
-        forces(mum, Sigma.data()+5*N, alphaeq, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
+
+        if(bCentralDerivatives)
+        {
+            mum = WmRHS.data();
+            forces(mum, Sigma.data()+5*N, alphaeq, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
+        }
     }
     else if(m_pPolar3d->isTriangleMethod())
     {
@@ -1089,24 +1209,40 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
         if(m_pPolar3d->isTriUniformMethod())
         {
             makeVertexDoubletDensities(WpRHS, uRHSVertex);
-            makeVertexDoubletDensities(WmRHS, pRHSVertex);
             mup = uRHSVertex.data();
-            mum = pRHSVertex.data();
+            if(bCentralDerivatives)
+            {
+                mum = pRHSVertex.data();
+                makeVertexDoubletDensities(WmRHS, pRHSVertex);
+            }
         }
         else if(m_pPolar3d->isTriLinearMethod())
         {
             mup = WpRHS.data();
-            mum = WmRHS.data();
+            if(bCentralDerivatives) mum = WmRHS.data();
         }
+
         computeOnBodyCp(u0, VField.at(2), m_uVLocal, m_Cp);
         forces(mup, Sigma.data()+2*N, alphaeq, beta, CoG, bFuseMi, VField.at(2), Forcep, Momentp);
-        computeOnBodyCp(u0, VField.at(5), m_wVLocal, m_Cp);
-        forces(mum, Sigma.data()+5*N, alphaeq, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
-    }
 
-    SD.Yr = (Forcep -Forcem ).dot(js) /rotationrate/2.0;
-    SD.Lr = (Momentp-Momentm).dot(is) /rotationrate/2.0;
-    SD.Nr = (Momentp-Momentm).dot(ks) /rotationrate/2.0;
+        if(bCentralDerivatives)
+        {
+            computeOnBodyCp(u0, VField.at(5), m_wVLocal, m_Cp);
+            forces(mum, Sigma.data()+5*N, alphaeq, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
+        }
+    }
+    if(bCentralDerivatives)
+    {
+        SD.Yr = (Forcep -Forcem ).dot(js) /rotationrate/2.0;
+        SD.Lr = (Momentp-Momentm).dot(is) /rotationrate/2.0;
+        SD.Nr = (Momentp-Momentm).dot(ks) /rotationrate/2.0;
+    }
+    else
+    {
+        SD.Yr = (Forcep -Force0 ).dot(js) /rotationrate;
+        SD.Lr = (Momentp-Moment0).dot(is) /rotationrate;
+        SD.Nr = (Momentp-Moment0).dot(ks) /rotationrate;
+    }
 }
 
 
