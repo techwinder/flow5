@@ -1114,7 +1114,20 @@ void P4Analysis::forces(double const *Mu4, double const *Sigma4, double alpha, d
     std::vector<Vector3d> VInduced(nPanels());
     if(m_pPolar3d->isVLM())
     {
-        // Compute induced velocities
+        // Compute the induced velocity vectors at the control points since the flow tangential
+        // condition is enforced at these locations.
+        //
+        // In Mark Drela's "Flight Vehicle Aerodynamics" eq. 6.42 to 6.45, the velocities are calculated
+        // instead at the vortex locations. However the numerical flow has no reason to be tangential
+        // to the panel at these positions.
+        // The component of the velocity vector normal to the panel induces an additional spurious force
+        // by application of the Kutta-Joukowsi formula.
+        // In the case of the calculation of a p-derivative this additional force is non-negligible
+        // on horizontal wings and induces a force essentially aligned in the x-direction.
+        // This force in turns creates a yawing moment.
+        // This effect explains the difference of estimations of Cnp between AVL and flow5.
+        // If the velocity vector is evaluated at the vortex locations instead, the Cnp values
+        // calculated by AVL and flow5 are near identical.
         VLMinducedVelocity(Mu4, VInduced);
     }
 
@@ -1133,6 +1146,12 @@ void P4Analysis::forces(double const *Mu4, double const *Sigma4, double alpha, d
         else
         {
             Velocity += VInduced.at(i4);
+
+            // use velocity at vortex position to match AVL's Cnp
+//            Vector3d V_induced;
+//            getVelocityVector(p4.vortexPosition(), Mu4, nullptr, V_induced, Vortex::coreRadius(), false);
+//            getVelocityVector(p4.ctrlPt(true), Mu4, nullptr, V_induced, Vortex::coreRadius(), false);
+//            Velocity += V_induced;
 
             // sanity check: normal component should be 0 within single precision
             // std::cout << std::format("P4_{:3d}: Vn={:11g}  |V|={:11g}", p4.index(), Velocity.dot(p4.normal()), Velocity.norm()) << std::endl;

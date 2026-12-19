@@ -22,8 +22,8 @@
 
 *****************************************************************************/
 
-
-#define _MATH_DEFINES_DEFINED
+// Prevent duplicate warnings due to math macros defined both by OCC and Qt under Windows
+//#define _MATH_DEFINES_DEFINED
 
 
 #include "gl_xfl.h"

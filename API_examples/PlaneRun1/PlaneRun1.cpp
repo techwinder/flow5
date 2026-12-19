@@ -83,7 +83,7 @@ int main()
     // [Optional: set user units] Used when importing or exporting data
     // Will be used here to the export polar in selected units
     // Select the custom units
-    Units::setLengthUnit(Units::MM); // millimetre
+    Units::setLengthUnit(Units::MM); // millimetres
     Units::setMassUnit(Units::G); // gram
     //  set conversion factors and update variable names
     globals::updateUnits();
@@ -201,13 +201,16 @@ int main()
         // Set the inertia properties
         // All units must be provided in I.S. standard, i.e. meters and kg
         Inertia &inertia = pPlaneXfl->inertia();
-        // not bothering with conversion factors, entering directly in IS unit i.e. kg
-        inertia.appendPointMass(0.30, {-0.35,0,0},  "Nose lead");
-        inertia.appendPointMass(0.20, {-0.25,0,0},  "Battery and receiver");
-        inertia.appendPointMass(0.10, {-0.05,0,0},  "Two servos");
-        inertia.appendPointMass(0.35, {-0.20,0,0},  "Fuse fore");
-        inertia.appendPointMass(0.50, { 0.30,0,0},  "Fuse mid");
-        inertia.appendPointMass(0.20, { 0.65,0,0},  "Fuse aft");
+        {
+            // Entering the masse in the custom unit, i.e. grams and millimeters
+            // and using the conversion factors
+            inertia.appendPointMass(300.0/Units::kgtoUnit(), {-350.0/Units::mtoUnit(),0,0},  "Nose lead");
+            inertia.appendPointMass(200.0/Units::kgtoUnit(), {-250.0/Units::mtoUnit(),0,0},  "Battery and receiver");
+            inertia.appendPointMass(100.0/Units::kgtoUnit(), { -50.0/Units::mtoUnit(),0,0},  "Two servos");
+            inertia.appendPointMass(350.0/Units::kgtoUnit(), {-200.0/Units::mtoUnit(),0,0},  "Fuse fore");
+            inertia.appendPointMass(500.0/Units::kgtoUnit(), { 300.0/Units::mtoUnit(),0,0},  "Fuse mid");
+            inertia.appendPointMass(200.0/Units::kgtoUnit(), { 650.0/Units::mtoUnit(),0,0},  "Fuse aft");
+        }
 
         // Define the main wing
         {
@@ -217,12 +220,13 @@ int main()
 
             // Get a ref to the wing's inertia properties
             Inertia &inertia = mainwing.inertia();
-            inertia.setStructuralMass(0.55);
-            inertia.appendPointMass({0.03, {0.13,  0.15, 0.03}, "Right flap servo" });
-            inertia.appendPointMass({0.03, {0.13, -0.15, 0.03}, "Left flap servo" });
-            inertia.appendPointMass({0.03, {0.13,  0.95, 0.08}, "Right aileron servo" });
-            inertia.appendPointMass({0.03, {0.13, -0.95, 0.08}, "Left aileron servo" });
-
+            {
+                inertia.setStructuralMass(0.55);
+                inertia.appendPointMass({30.0/Units::kgtoUnit(), {130.0/Units::mtoUnit(),  150.0/Units::mtoUnit(), 30.0/Units::mtoUnit()}, "Right flap servo" });
+                inertia.appendPointMass({30.0/Units::kgtoUnit(), {130.0/Units::mtoUnit(), -150.0/Units::mtoUnit(), 30.0/Units::mtoUnit()}, "Left flap servo" });
+                inertia.appendPointMass({30.0/Units::kgtoUnit(), {130.0/Units::mtoUnit(),  950.0/Units::mtoUnit(), 80.0/Units::mtoUnit()}, "Right aileron servo" });
+                inertia.appendPointMass({30.0/Units::kgtoUnit(), {130.0/Units::mtoUnit(), -950.0/Units::mtoUnit(), 80.0/Units::mtoUnit()}, "Left aileron servo" });
+            }
 
             // position the main wing
             pPlaneXfl->setWingPosition(&mainwing, {0,0,0});
@@ -233,6 +237,7 @@ int main()
             mainwing.insertSection(1);
 
             // Edit the geometry
+            // From now on, entering the values in IS units and degrees directly for simplicity.
             for(int isec=0; isec<mainwing.nSections(); isec++)
             {
                 // Get a reference to the wing section for ease of access
@@ -247,27 +252,33 @@ int main()
 
             //root section
             WingSection &sec0 = mainwing.rootSection(); // or mainwing.section(0);
-            sec0.setDihedral(3.5);
-            sec0.setChord(0.25);
-            sec0.setNY(13);
-            sec0.setYDistType(xfl::UNIFORM);
+            {
+                sec0.setDihedral(3.5); // degrees
+                sec0.setChord(0.25);   // meters
+                sec0.setNY(13);
+                sec0.setYDistType(xfl::UNIFORM);
+            }
 
             // mid section
             WingSection &sec1 = mainwing.section(1);
-            sec1.setXOffset(0.03); // the offset in the X direction
-            sec1.setDihedral(7.5);
-            sec1.setYPosition(0.75);
-            sec1.setChord(0.200);
-            sec1.setTwist(-2.5); // degrees
-            sec1.setNY(19);
-            sec1.setYDistType(xfl::INV_EXP); // moderate panel concentration at wing tip
+            {
+                sec1.setXOffset(0.03);    // the offset in the X direction, meters
+                sec1.setDihedral(7.5);    // degrees
+                sec1.setYPosition(0.75);  // meters
+                sec1.setChord(0.200);     // meters
+                sec1.setTwist(-2.5);      // degrees
+                sec1.setNY(19);
+                sec1.setYDistType(xfl::INV_EXP); // moderate panel concentration at wing tip
+            }
 
             // tip section
             WingSection &sec2 = mainwing.tipSection(); // or mainwing.section(2);
-            sec2.setYPosition(1.47);
-            sec2.setXOffset(0.065); // the offset in the X direction
-            sec2.setChord(0.13);
-            sec2.setTwist(-3.5); // degrees
+            {
+                sec2.setYPosition(1.47); // meters
+                sec2.setXOffset(0.065);  // the offset in the X direction, meters
+                sec2.setChord(0.13);     // meters
+                sec2.setTwist(-3.5);     // degrees
+            }
         }
 
         // Define the elevator
@@ -329,11 +340,15 @@ int main()
             }
 
             WingSection &rootsection = fin.rootSection();
-            rootsection.setChord(0.19);
+            {
+                rootsection.setChord(0.19);
+            }
 
             WingSection &tipsection = fin.tipSection();
-            tipsection.setYPosition(0.17);
-            tipsection.setChord(0.09);
+            {
+                tipsection.setYPosition(0.17);
+                tipsection.setChord(0.09);
+            }
         }
 
         // Assemble the plane and build the triangular mesh
@@ -389,7 +404,7 @@ int main()
 
                 // Flaps are numbered from left to right
                 // Set their deflection, + is down, unit is degrees
-                // Note: arrays is C are indexed starting at 0
+                // Note: arrays in C are indexed starting at 0
                 mainwingctrls.setValue(0, +5);
                 mainwingctrls.setValue(1, +5);
                 mainwingctrls.setValue(2, +5);
@@ -414,6 +429,7 @@ int main()
         PlanePolarNameMaker maker;
         std::string polarname = PlanePolarNameMaker::makeName(pPlaneXfl, pPlPolar);
         pPlPolar->setName(polarname);
+
         // Store the pointer to ensure that the object is not lost
         // This should be done after the polar has been given a name
         // since objects are referenced by their name and are stored

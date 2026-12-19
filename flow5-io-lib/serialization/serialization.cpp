@@ -3321,7 +3321,7 @@ bool serial::serializeSailFl5(Sail *pSail, QDataStream &ar, bool bIsStoring)
 {
     serial::serializePartFl5(pSail, ar, bIsStoring);
     bool boolean(false);
-    int n=0;
+    int n(0), k(0);
     double dble(0), d0(0), d1(0), d2(0);
 
     // 500001: new fl5 format;
@@ -3482,7 +3482,10 @@ bool serial::serializeSailFl5(Sail *pSail, QDataStream &ar, bool bIsStoring)
 
         // space allocation
         ar >> nIntSpares;
+        for(int i=0; i<nIntSpares; i++) ar >> k;
         ar >> nDbleSpares;
+        for(int i=0; i<nDbleSpares; i++) ar >> dble;
+
 
         return true;
     }
@@ -3771,7 +3774,7 @@ bool serial::serializeSailSplineFl5(SailSpline *pSail, QDataStream &ar, bool bIs
 
     int k(0), n(0);
     float xf(0), yf(0), zf(0);
-    double d0(0), d1(0), d2(0);
+    double d0(0), d1(0), d2(0), dble(0);
     Vector3d V0, V1, V2;
 
     //500001: first .fl5 format
@@ -3972,7 +3975,10 @@ bool serial::serializeSailSplineFl5(SailSpline *pSail, QDataStream &ar, bool bIs
 
         // space allocation
         ar >> nIntSpares;
+        for(int i=0; i<nIntSpares; i++) ar >> k;
         ar >> nDbleSpares;
+        for(int i=0; i<nDbleSpares; i++) ar >> dble;
+;
 
         pSail->makeSurface();
         pSail->updateStations();
@@ -5792,7 +5798,10 @@ bool serial::serializePlaneStlFl5(PlaneSTL *pPlane, QDataStream &ar, bool bIsSto
 
             // space allocation
             ar >> nIntSpares;
+            for(int i=0; i<nIntSpares; i++) ar >> k;
             ar >> nDbleSpares;
+            for(int i=0; i<nDbleSpares; i++) ar >> dble;
+
 
             if(pPlane->bAutoInertia())
                 pPlane->computeStructuralInertia();
@@ -6731,8 +6740,9 @@ bool serial::serializePlaneOppFl5(PlaneOpp *pPOpp, QDataStream &ar, bool bIsStor
     // 500014: beta 18: added multiple control matrices
     // 500015: beta 18: Modified the format of AeroForces serialization
     // 500016: v7.21: Addded free surface effect
-    // 500017: DW2 mesh recipe and panel ordering in the two reserved words
-    int ArchiveFormat = pPOpp->m_DW2==PlaneOpp::NoDW2 ? 500016 : 500017;
+    // 500017: first DW2 build stored two raw words in place of the spare counts
+    // 500018: DW2 mode and panel layout in the counted integer block
+    int ArchiveFormat = pPOpp->m_DW2==PlaneOpp::NoDW2 ? 500016 : 500018;
 
     if(bIsStoring)
     {
@@ -6868,10 +6878,14 @@ bool serial::serializePlaneOppFl5(PlaneOpp *pPOpp, QDataStream &ar, bool bIsStor
             serial::serializeVortexFl5(pPOpp->vortexNeg()[iv], ar, bIsStoring);
         }
 
-        ar << int(pPOpp->m_DW2) << pPOpp->m_DW2Layout;
+        if(ArchiveFormat==500018) ar << 2 << int(pPOpp->m_DW2) << pPOpp->m_DW2Layout;
+        else ar << 0;
+        ar << 0; // no spare doubles
     }
     else
     {
+        pPOpp->m_DW2 = PlaneOpp::NoDW2;
+        pPOpp->m_DW2Layout = 0;
         ar >> ArchiveFormat;
         if (ArchiveFormat<500001 || ArchiveFormat>500030) return false;
 
@@ -7110,13 +7124,22 @@ bool serial::serializePlaneOppFl5(PlaneOpp *pPOpp, QDataStream &ar, bool bIsStor
                 }
             }
 
-            if(ArchiveFormat>=500017)
+            const bool legacyDW2 = ArchiveFormat==500017;
+            if(legacyDW2) nIntSpares = 2;
+            else ar >> nIntSpares;
+
+            if(legacyDW2 || ArchiveFormat==500018)
             {
+                if(nIntSpares<2) return false;
                 ar >> n >> pPOpp->m_DW2Layout;
                 if(n<PlaneOpp::NoDW2 || n>PlaneOpp::AutoFit) return false;
                 pPOpp->m_DW2=PlaneOpp::DW2Mode(n);
+                nIntSpares -= 2;
             }
-            else ar >> nIntSpares >> nDbleSpares;
+            for(int i=0; i<nIntSpares && ar.status()==QDataStream::Ok; i++) ar >> k;
+            if(!legacyDW2) ar >> nDbleSpares;
+            for(int i=0; i<nDbleSpares && ar.status()==QDataStream::Ok; i++) ar >> dble;
+            if(nIntSpares<0 || nDbleSpares<0 || ar.status()!=QDataStream::Ok) return false;
         }
     }
     return true;

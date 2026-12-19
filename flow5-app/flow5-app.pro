@@ -164,11 +164,12 @@ win32-msvc {
 #    LIBS += -LD:/bin/build/OCCT/win64/vc14/bin
 
 #---------------- OTHER WIN LIBS -------------------
-    DEFINES += _UNICODE WIN64 QT_DLL QT_WIDGETS_LIB
+#    DEFINES += _UNICODE WIN64 QT_DLL QT_WIDGETS_LIB
     LIBS += -lopengl32
 
     #hide the console
-    LIBS += -lKernel32 -lUser32
+    LIBS += -lUser32
+#    LIBS += -lKernel32
 }
 
 
