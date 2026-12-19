@@ -91,7 +91,6 @@ class StreamLineCtrls : public QWidget
 
     private slots:
         void onCalcStreamlines();
-        void onStreamStyle();
         void onFloatOffset();
         void onSliderOffset();
 
@@ -104,9 +103,6 @@ class StreamLineCtrls : public QWidget
 
         IntEdit *m_pieNXPoint;
         FloatEdit *m_pfeMaxLength, *m_pfeL0, *m_pfeXFactor;
-
-        LineBtn *m_plbStreamLines;
-        QCheckBox *m_pchUseWingColour;
 
         QSlider *m_pslXOffset, *m_pslZOffset;
         ExponentialSlider *m_pslYOffset;

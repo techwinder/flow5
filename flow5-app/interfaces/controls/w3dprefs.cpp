@@ -196,7 +196,6 @@ void W3dPrefs::readData()
     s_bShowRefLength   = m_pchShowRefLength->isChecked();
     s_bSaveViewPoints  = m_pchSaveViewPoints->isChecked();
 
-//    Fuse::setOccTessellator(m_prbOcc->isChecked());
     s_iChordwiseRes = m_pieChordwiseRes->value();
     s_iBodyAxialRes = m_pieBodyAxialRes->value();
     s_iBodyHoopRes  = m_pieBodyHoopRes->value();
@@ -439,24 +438,24 @@ void W3dPrefs::setupLayout()
                 QLabel *plabVtnRadius   = new QLabel(tr("Radius:"));
                 QLabel *plabVtnViewport = new QLabel(tr("% viewport width"));
 
-                m_plbHighlight    = new LineBtn(this);
-                m_plbSelect       = new LineBtn(this);
+                m_plbHighlight     = new LineBtn(this);
+                m_plbSelect        = new LineBtn(this);
 
-                m_plbAxis         = new LineBtn(this);
-                m_plbStab         = new LineBtn(this);
-                m_plbWind         = new LineBtn(this);
-                m_plbOutline      = new LineBtn(this);
-                m_plbTrans        = new LineBtn(this);
-                m_plbLift         = new LineBtn(this);
-                m_plbInducedDrag  = new LineBtn(this);
-                m_plbViscousDrag  = new LineBtn(this);
-                m_plbVelocity     = new LineBtn(this);
-                m_plbFlowLines    = new LineBtn(this);
-                m_plbStreamLines  = new LineBtn(this);
+                m_plbAxis          = new LineBtn(this);
+                m_plbStab          = new LineBtn(this);
+                m_plbWind          = new LineBtn(this);
+                m_plbOutline       = new LineBtn(this);
+                m_plbTrans         = new LineBtn(this);
+                m_plbLift          = new LineBtn(this);
+                m_plbInducedDrag   = new LineBtn(this);
+                m_plbViscousDrag   = new LineBtn(this);
+                m_plbVelocity      = new LineBtn(this);
+                m_plbFlowLines     = new LineBtn(this);
+                m_plbStreamLines   = new LineBtn(this);
 
                 m_pchUseWingColour = new QCheckBox(tr("Use wing colour"));
 
-                m_pcbMassColor    = new ColorBtn;
+                m_pcbMassColor     = new ColorBtn;
 
                 m_pchBackPanelClr  = new QCheckBox(tr("Use background color for mesh panels"));
                 m_plbMeshOutline   = new LineBtn(this);
@@ -468,7 +467,7 @@ void W3dPrefs::setupLayout()
                 m_pcbMomentColor   = new ColorBtn;
 
                 m_pfeVortonRadius  = new FloatEdit;
-                m_pcbVortonColor = new ColorBtn;
+                m_pcbVortonColor   = new ColorBtn;
 
                 m_plbHighlight->setBackground(true);
                 m_plbSelect->setBackground(true);

@@ -244,19 +244,7 @@ void FlowCtrls::setupLayout()
                     pGroupsLayout->addStretch();
                 }
 
-                 QHBoxLayout *pStyleLayout = new QHBoxLayout;
-                {
-                    QLabel *plabStyle = new QLabel(tr("Flow lines style:"));
-                    m_plbFlowLines = new LineBtn(this);
-                    m_plbFlowLines->setBackground(true);
-
-                    pStyleLayout->addWidget(plabStyle);
-                    pStyleLayout->addWidget(m_plbFlowLines);
-                    pStyleLayout->addStretch();
-                }
-
                 pParticlesLayout->addLayout(pGroupsLayout);
-                pParticlesLayout->addLayout(pStyleLayout);
             }
             pgbParticles->setLayout(pParticlesLayout);
         }
@@ -293,7 +281,6 @@ void FlowCtrls::connectSignals()
     connect(m_prbRK1,              SIGNAL(clicked()),              SLOT(onFlowUpdate()));
     connect(m_prbRK2,              SIGNAL(clicked()),              SLOT(onFlowUpdate()));
     connect(m_prbRK4,              SIGNAL(clicked()),              SLOT(onFlowUpdate()));
-    connect(m_plbFlowLines,        SIGNAL(clickedLB(LineStyle)),   SLOT(onFlowLineStyle()));
 }
 
 
@@ -308,7 +295,6 @@ void FlowCtrls::initWidget()
     m_pfeDt->setValue(s_Flowdt);
 
     updateFlowInfo();
-    m_plbFlowLines->setTheStyle(W3dPrefs::s_FlowStyle);
     m_prbRK1->setChecked(s_ODE==EULER);
     m_prbRK2->setChecked(s_ODE==RK2);
     m_prbRK4->setChecked(s_ODE==RK4);
@@ -402,17 +388,6 @@ void FlowCtrls::onFlowRestart()
     onFlowUpdate();
     if      (MainFrame::xflApp()==xfl::XPLANE) m_pgl3dXPlaneView->restartFlow();
     else if (MainFrame::xflApp()==xfl::XSAIL)  m_pgl3dXSailView->restartFlow();
-}
-
-
-void FlowCtrls::onFlowLineStyle()
-{
-    LineMenu lm(nullptr, false);
-    lm.initMenu(W3dPrefs::s_FlowStyle);
-    lm.exec(QCursor::pos());
-
-    W3dPrefs::s_FlowStyle = lm.theStyle();
-    m_plbFlowLines->setTheStyle(W3dPrefs::s_FlowStyle);
 }
 
 
