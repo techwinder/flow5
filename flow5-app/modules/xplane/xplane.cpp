@@ -5212,12 +5212,18 @@ PlaneOpp* XPlane::setPlaneOpp(PlaneOpp *pPOpp)
         m_pPOpp3dCtrls->m_pStab3dCtrls->stopAnimate();
 
 
-    if(m_pCurPlane)
-        m_pCurPlane->restoreMesh();
-
+    m_pCurPlane->restoreMesh();
     PlaneXfl * pPlaneXfl = dynamic_cast<PlaneXfl*>(m_pCurPlane);
     if(pPlaneXfl)
     {
+        if(!P3Analysis::restoreOppMesh(*pPlaneXfl,*m_pCurPlPolar,*pPOpp))
+        {
+            m_pCurPOpp=nullptr;
+            m_pgl3dXPlaneView->resetglMesh();
+            m_pgl3dXPlaneView->resetglPOpp();
+            displayMessage(tr("Cannot reproduce the saved DW2 mesh. Recalculate this operating point."),true,true,5000);
+            return nullptr;
+        }
         switch(m_pCurPlPolar->type())
         {
             case xfl::T1POLAR:
@@ -6311,7 +6317,7 @@ void XPlane::onMeshInfo()
             {
                 Fuse const*pFuse = pPlaneXfl->fuseAt(ifuse);
                 strange = QString::fromStdString(pFuse->name());
-                strong = QString::asprintf("= %4d triangles\n", pFuse->nPanel3());
+                strong = QString::asprintf("= %4d triangles\n", pPlaneXfl->analysisPanelCount(*pFuse));
                 log += "    " + strange + strong;
             }
         }
@@ -6612,7 +6618,7 @@ void XPlane::updateVisiblePanels(Plane *pPlane, PlanePolar const*pWPolar)
                     if(pPart && pPart->isVisible())
                     {
                         int n0 = pPart->firstPanel3Index();
-                        int n3 = pPart->nPanel3();
+                        int n3 = pPlaneXfl->analysisPanelCount(*pPart);
                         for(int i3=n0; i3<std::min(n0+n3, pPlane->nPanel3()); i3++) //bound in case the polar has the ignore fuse panel options
                         {
                             Panel3 const &p3 = pPlane->triMesh().panelAt(i3);

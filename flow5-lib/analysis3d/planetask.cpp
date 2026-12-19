@@ -241,10 +241,27 @@ bool PlaneTask::initializeTask()
     {
         traceStdLog("Initializing the triangle analysis\n");
 
-        traceStdLog("Checking element sizes\n");
         std::vector<int> criticals;
         std::vector<double> sizes;
-        m_pPlane->triMesh().checkElementSize(Vortex::coreRadius(), criticals, sizes);
+        if(pPlaneXfl && P3Analysis::dw2Enabled(*m_pPlPolar))
+        {
+            std::string log;
+            auto fitted=P3Analysis::fitAfterbody(*pPlaneXfl,*m_pPlPolar,log);
+            if(fitted)
+            {
+                fitted->triMesh().checkElementSize(Vortex::coreRadius(),criticals,sizes);
+                if(criticals.empty())
+                {
+                    m_FittedPlane=std::move(fitted);
+                    m_pPlane=pPlaneXfl=m_FittedPlane.get();
+                }
+                else log="DW2 inactive: fitted panels too small for the vortex core. Keeping the original mesh.\n";
+            }
+            if(!log.empty()) traceStdLog(log);
+        }
+
+        traceStdLog("Checking element sizes\n");
+        if(!m_FittedPlane) m_pPlane->triMesh().checkElementSize(Vortex::coreRadius(),criticals,sizes);
         if(criticals.size()>0)
         {
             strange = "The element size is incompatible with the vortex core size.\n"
@@ -462,6 +479,7 @@ void PlaneTask::allocatePlaneResultArrays()
 
  void PlaneTask::setObjects(Plane *pPlane, PlanePolar *pPlPolar)
 {
+    m_FittedPlane.reset();
     m_pPlane = pPlane;
     m_pPlPolar = pPlPolar;
     m_pPolar3d = m_pPlPolar;
@@ -1817,6 +1835,12 @@ PlaneOpp *PlaneTask::createPlaneOpp(double ctrl, double alpha, double beta, doub
     PlaneOpp *pPOpp = new PlaneOpp(m_pPlane, m_pPlPolar, nPanel4, nPanel3);
     if(!pPOpp) return nullptr;
 
+    if(m_pP3A && !m_pP3A->m_carryOverRoots.empty())
+    {
+        pPOpp->m_DW2=m_FittedPlane ? PlaneOpp::AutoFit : PlaneOpp::Conforming;
+        pPOpp->m_DW2Layout=P3Analysis::panelLayout(m_pPlane->refTriMesh());
+    }
+
     pPOpp->setTheStyle(m_pPlPolar->theStyle());
     pPOpp->setVisible(true);
 
@@ -3147,6 +3171,16 @@ void PlaneTask::getVelocityVector(Vector3d const &C, double coreradius, bool bMu
 
 bool PlaneTask::setLinearSolution()
 {
+    if(m_pP3A && !m_pP3A->m_ErrorLog.empty())
+    {
+        traceStdLog(m_pP3A->m_ErrorLog);
+        m_pP3A->m_ErrorLog.clear();
+    }
+    if(m_FittedPlane && m_pP3A->m_carryOverRoots.empty())
+    {
+        traceStdLog("DW2: the operating geometry no longer matches the fitted mesh.\n");
+        return false;
+    }
     std::string strange;
 
     auto start = std::chrono::system_clock::now();

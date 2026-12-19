@@ -6731,7 +6731,8 @@ bool serial::serializePlaneOppFl5(PlaneOpp *pPOpp, QDataStream &ar, bool bIsStor
     // 500014: beta 18: added multiple control matrices
     // 500015: beta 18: Modified the format of AeroForces serialization
     // 500016: v7.21: Addded free surface effect
-    int ArchiveFormat = 500016;
+    // 500017: DW2 mesh recipe and panel ordering in the two reserved words
+    int ArchiveFormat = pPOpp->m_DW2==PlaneOpp::NoDW2 ? 500016 : 500017;
 
     if(bIsStoring)
     {
@@ -6867,8 +6868,7 @@ bool serial::serializePlaneOppFl5(PlaneOpp *pPOpp, QDataStream &ar, bool bIsStor
             serial::serializeVortexFl5(pPOpp->vortexNeg()[iv], ar, bIsStoring);
         }
 
-        ar << 0;
-        ar << 0;
+        ar << int(pPOpp->m_DW2) << pPOpp->m_DW2Layout;
     }
     else
     {
@@ -7110,8 +7110,13 @@ bool serial::serializePlaneOppFl5(PlaneOpp *pPOpp, QDataStream &ar, bool bIsStor
                 }
             }
 
-            ar >> nIntSpares;
-            ar >> nDbleSpares;
+            if(ArchiveFormat>=500017)
+            {
+                ar >> n >> pPOpp->m_DW2Layout;
+                if(n<PlaneOpp::NoDW2 || n>PlaneOpp::AutoFit) return false;
+                pPOpp->m_DW2=PlaneOpp::DW2Mode(n);
+            }
+            else ar >> nIntSpares >> nDbleSpares;
         }
     }
     return true;

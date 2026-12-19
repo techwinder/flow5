@@ -34,6 +34,10 @@
 
 
 #include <p3analysis.h>
+#include <fuse.h>
+#include <planeopp.h>
+#include <planepolar.h>
+#include <planexfl.h>
 
 #include <mathelem.h>
 #include <matrix.h>
@@ -642,6 +646,14 @@ void P3Analysis::trailingWakePoint(Panel3 const*pWakePanel, Vector3d &left, Vect
 }
 
 
+bool P3Analysis::dw2Enabled(Polar3d const &polar)
+{
+    const char *setting = std::getenv("FLOW5_DW2");
+    return (!setting || std::string_view(setting)=="1") && polar.isTriUniformMethod() &&
+           polar.bDirichlet() && !polar.bVortonWake() && !polar.bHPlane();
+}
+
+
 int P3Analysis::makeWakePanels(const Vector3d &WindDirection, bool bVortonWake)
 {
     m_carryOver.clear();
@@ -653,10 +665,7 @@ int P3Analysis::makeWakePanels(const Vector3d &WindDirection, bool bVortonWake)
         TriMesh::makeWakePanels(m_Panel3,
                                 m_pPolar3d->NXWakePanel4(), m_pPolar3d->wakePanelFactor(), pt.x + m_pPolar3d->wakeLength(),
                                 WindDirection, m_WakePanel3, m_nStations, true);
-        const char *setting = std::getenv("FLOW5_DW2");
-        const bool enableDW2 = !setting || std::string_view(setting)=="1";
-        if(enableDW2 && m_pPolar3d->isTriUniformMethod() &&
-           m_pPolar3d->bDirichlet() && WindDirection.isSame(Vector3d(1,0,0)) && !m_pPolar3d->bHPlane())
+        if(dw2Enabled(*m_pPolar3d) && WindDirection.isSame(Vector3d(1,0,0)))
             makeCarryOverWake();
     }
     else
@@ -741,6 +750,130 @@ std::vector<Panel3> carryOverPatch(std::vector<Panel3> const &panels, Vector3d c
 }
 }
 
+// Fit an unambiguous pair on an analysis copy. The project retains its editable
+// fuselage and the original panel numbering used by pre-DW2 operating points.
+std::unique_ptr<PlaneXfl> P3Analysis::fitAfterbody(PlaneXfl const &plane, PlanePolar const &polar, std::string &log)
+{
+    if(!plane.hasFuse() || !polar.bThinSurfaces()) return {};
+    if(polar.isType6() || fabs(polar.phi())>AOAPRECISION)
+    {
+        log="DW2: automatic fitting requires a fixed, horizontal root plane.\n";
+        return {};
+    }
+
+    std::vector<Vector3d> roots;
+    for(auto const &p : plane.refTriMesh().panels())
+        if(p.rootWakeOrigin() && p.isMidPanel() && p.isTrailing()) roots.push_back(inboardTrailingNode(p));
+    if(roots.empty()) return {};
+    if(plane.fuseCount()!=1 || roots.size()!=2 || roots[0].y*roots[1].y>=0 ||
+       Vector3d(roots[0].x,-roots[0].y,roots[0].z).distanceTo(roots[1])>=seamJoinTolerance)
+    {
+        log="DW2: automatic fitting requires one fuselage and one mirrored root pair.\n";
+        return {};
+    }
+
+    auto conforms = [&](TriMesh const &mesh)
+    {
+        Vector3d aft;
+        mesh.getLastTrailingPoint(aft);
+        double bodyAft=-std::numeric_limits<double>::max();
+        for(auto const &p : mesh.panels())
+            if(p.isFusePanel())
+                for(int i=0; i<3; ++i) bodyAft=std::max(bodyAft,p.vertexAt(i).x);
+        for(auto const &root : roots)
+            if(carryOverPatch(mesh.panels(),root,aft.x+polar.wakeLength(),bodyAft).empty()) return false;
+        return true;
+    };
+    if(conforms(plane.refTriMesh())) return {};
+
+    auto const *body=plane.fuseAt(0);
+    TriMesh fitted;
+    log="DW2 inactive: cannot fit a continuous afterbody seam. Keeping the original mesh.\n";
+    if(!body->triMesh().splitAfterbody(roots.front()-body->position(),fitted)) return {};
+
+    auto copy=std::make_unique<PlaneXfl>(plane);
+    copy->fuse(0)->setTriMesh(fitted);
+    copy->makePlane(false,false,true);
+    if(!conforms(copy->refTriMesh())) return {};
+    log=std::format("DW2: fitted afterbody, {} -> {} fuselage panels.\n",body->nPanel3(),fitted.nPanels());
+    return copy;
+}
+
+
+// Panel order matters even when two meshes have the same number of elements.
+unsigned int P3Analysis::panelLayout(TriMesh const &mesh)
+{
+    unsigned int code=2166136261u;
+    for(auto const &p : mesh.panels())
+        for(int i=0; i<3; ++i) code=(code ^ unsigned(p.nodeIndex(i)))*16777619u;
+    return code;
+}
+
+
+bool P3Analysis::restoreOppMesh(PlaneXfl &plane, PlanePolar const &polar, PlaneOpp const &opp)
+{
+    if(opp.m_DW2==PlaneOpp::NoDW2) return true;
+    std::unique_ptr<PlaneXfl> fitted;
+    if(opp.m_DW2==PlaneOpp::AutoFit)
+    {
+        std::string log;
+        fitted=fitAfterbody(plane,polar,log);
+        if(!fitted) return false;
+    }
+    auto const &mesh=fitted ? fitted->refTriMesh() : plane.refTriMesh();
+    if(mesh.nPanels()!=opp.nPanel3() || panelLayout(mesh)!=opp.m_DW2Layout) return false;
+    plane.triMesh()=mesh;
+    return true;
+}
+
+
+// The view has already rotated the surface mesh into wind axes. Rebuild the
+// saved fixed wake in body axes and rotate it with the airplane, not the wind.
+bool P3Analysis::setOppWake(TriMesh const &mesh, PlanePolar const &polar, PlaneOpp const &opp)
+{
+    m_ErrorLog.clear();
+    initializeAnalysis(&polar,0);
+    setTriMesh(mesh);
+    setVortons(opp.vortons());
+    if(polar.bVortonWake())
+    {
+        makeWakePanels(Vector3d(1,0,0),true);
+        return true;
+    }
+
+    // Replay the recorded model regardless of the current environment.
+    bool const dw2=opp.m_DW2!=PlaneOpp::NoDW2;
+    Vector3d origin, y(0,1,0), z(0,0,1), aft;
+    mesh.getLastTrailingPoint(aft);
+    if(dw2)
+    {
+        if(mesh.nPanels()!=opp.nPanel3() || panelLayout(mesh)!=opp.m_DW2Layout) return false;
+        aft.x=-std::numeric_limits<double>::max();
+        for(auto &p : m_Panel3)
+        {
+            p.rotate(origin,y,-opp.alpha());
+            p.rotate(origin,z,-opp.beta());
+            for(int i=0; i<3; ++i) aft.x=std::max(aft.x,p.vertexAt(i).x);
+        }
+    }
+    TriMesh::makeWakePanels(m_Panel3,polar.NXWakePanel4(),polar.wakePanelFactor(),
+                            aft.x+polar.wakeLength(),Vector3d(1,0,0),m_WakePanel3,m_nStations,true);
+    if(!dw2) return true;
+
+    makeCarryOverWake();
+    auto rotate = [&](Panel3 &p)
+    {
+        p.rotate(origin,z,opp.beta());
+        p.rotate(origin,y,opp.alpha());
+    };
+    for(auto &p : m_Panel3) rotate(p);
+    for(auto &p : m_WakePanel3) rotate(p);
+    for(auto &group : m_carryOver)
+        for(auto &p : group) rotate(p);
+    return !m_carryOverRoots.empty();
+}
+
+
 void P3Analysis::makeCarryOverWake()
 {
     std::vector<Panel3 const *> leftRoots, rightRoots;
@@ -776,6 +909,7 @@ void P3Analysis::makeCarryOverWake()
             continue;
         }
 
+        traceStdLog(std::format("DW2 active: {} left, {} right wake triangles.\n", leftPatch.size(), rightPatch.size()));
         // Commit both sides together. An incomplete pair must not change the solution.
         if(m_carryOver.empty()) m_carryOver.resize(m_WakePanel3.size());
         m_carryOver.at(leftPanel->iWake())=std::move(leftPatch);
