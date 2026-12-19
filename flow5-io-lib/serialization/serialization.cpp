@@ -6740,7 +6740,9 @@ bool serial::serializePlaneOppFl5(PlaneOpp *pPOpp, QDataStream &ar, bool bIsStor
     // 500014: beta 18: added multiple control matrices
     // 500015: beta 18: Modified the format of AeroForces serialization
     // 500016: v7.21: Addded free surface effect
-    int ArchiveFormat = 500016;
+    // 500017: first DW2 build stored two raw words in place of the spare counts
+    // 500018: DW2 mode and panel layout in the counted integer block
+    int ArchiveFormat = pPOpp->m_DW2==PlaneOpp::NoDW2 ? 500016 : 500018;
 
     if(bIsStoring)
     {
@@ -6876,11 +6878,14 @@ bool serial::serializePlaneOppFl5(PlaneOpp *pPOpp, QDataStream &ar, bool bIsStor
             serial::serializeVortexFl5(pPOpp->vortexNeg()[iv], ar, bIsStoring);
         }
 
-        ar << 0;
-        ar << 0;
+        if(ArchiveFormat==500018) ar << 2 << int(pPOpp->m_DW2) << pPOpp->m_DW2Layout;
+        else ar << 0;
+        ar << 0; // no spare doubles
     }
     else
     {
+        pPOpp->m_DW2 = PlaneOpp::NoDW2;
+        pPOpp->m_DW2Layout = 0;
         ar >> ArchiveFormat;
         if (ArchiveFormat<500001 || ArchiveFormat>500030) return false;
 
@@ -7119,10 +7124,22 @@ bool serial::serializePlaneOppFl5(PlaneOpp *pPOpp, QDataStream &ar, bool bIsStor
                 }
             }
 
-            ar >> nIntSpares;
-            for(int i=0; i<nIntSpares; i++) ar >> k;
-            ar >> nDbleSpares;
-            for(int i=0; i<nDbleSpares; i++) ar >> dble;
+            const bool legacyDW2 = ArchiveFormat==500017;
+            if(legacyDW2) nIntSpares = 2;
+            else ar >> nIntSpares;
+
+            if(legacyDW2 || ArchiveFormat==500018)
+            {
+                if(nIntSpares<2) return false;
+                ar >> n >> pPOpp->m_DW2Layout;
+                if(n<PlaneOpp::NoDW2 || n>PlaneOpp::AutoFit) return false;
+                pPOpp->m_DW2=PlaneOpp::DW2Mode(n);
+                nIntSpares -= 2;
+            }
+            for(int i=0; i<nIntSpares && ar.status()==QDataStream::Ok; i++) ar >> k;
+            if(!legacyDW2) ar >> nDbleSpares;
+            for(int i=0; i<nDbleSpares && ar.status()==QDataStream::Ok; i++) ar >> dble;
+            if(nIntSpares<0 || nDbleSpares<0 || ar.status()!=QDataStream::Ok) return false;
         }
     }
     return true;
