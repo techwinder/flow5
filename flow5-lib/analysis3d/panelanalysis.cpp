@@ -666,7 +666,7 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
         VField[i].resize(N); // uses the default constructor
     }
 
-    double deltaspeed    = 0.0001;         //  m/s   for forward difference estimation
+    double deltaspeed    = 0.001;         //  m/s   for forward difference estimation
 
     // Define the stability axes
     double cosa = cos(alphaeq*PI/180.0);
@@ -709,6 +709,9 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
         }
         VField[6][p] = V0;
 
+        // Unnecessary:
+        // Sources have no effect in the calculation of far-field forces
+        // and are unused in the calculation of the on-body doublet derivatives
         if(!pPanel->isMidPanel())
         {
             Sigma[p]     = -1.0/4.0/PI * VField.at(0).at(p).dot(pPanel->normal());
@@ -760,7 +763,7 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
     if(m_pPolar3d->isQuadMethod())
     {
         mup = m_cRHS.data();
-        forces(mup, Sigma.data()+6*N, alpha, beta, CoG, bFuseMi, VField.at(6), Force0, Moment0);
+        forces(mup, Sigma.data()+6*N, u0, alpha, beta, CoG, bFuseMi, VField.at(6), Force0, Moment0);
     }
     else if(m_pPolar3d->isTriangleMethod())
     {
@@ -781,7 +784,7 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
         }
 
         computeOnBodyCp(u0, VInf, m_uVLocal, m_Cp);
-        forces(mup, Sigma.data()+6*N, alpha, beta, CoG, bFuseMi, VField.at(6), Force0, Moment0);
+        forces(mup, Sigma.data()+6*N, u0, alpha, beta, CoG, bFuseMi, VField.at(6), Force0, Moment0);
     }
 
     //________________________________________________
@@ -800,12 +803,12 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
     if(m_pPolar3d->isQuadMethod())
     {
         mup = UpRHS.data();
-        forces(mup, Sigma.data()+0*N, alpha, beta, CoG, bFuseMi, VField.at(0), Forcep, Momentp);
+        forces(mup, Sigma.data()+0*N, u0, alpha, beta, CoG, bFuseMi, VField.at(0), Forcep, Momentp);
 
         if(bCentralDerivatives)
         {
             mum = UmRHS.data();
-            forces(mum, Sigma.data()+3*N, alpha, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
+            forces(mum, Sigma.data()+3*N, u0, alpha, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
         }
     }
     else if(m_pPolar3d->isTriangleMethod())
@@ -832,12 +835,12 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
         }
 
         computeOnBodyCp(u0, VField.at(0), m_uVLocal, m_Cp);
-        forces(mup, Sigma.data()+0*N, alpha, beta, CoG, bFuseMi, VField.at(0), Forcep, Momentp);
+        forces(mup, Sigma.data()+0*N, u0, alpha, beta, CoG, bFuseMi, VField.at(0), Forcep, Momentp);
 
         if(bCentralDerivatives)
         {
             computeOnBodyCp(u0, VField.at(3), m_wVLocal, m_Cp);
-            forces(mum, Sigma.data()+3*N, alpha, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
+            forces(mum, Sigma.data()+3*N, u0, alpha, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
         }
     }
 
@@ -860,11 +863,11 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
     if(m_pPolar3d->isQuadMethod())
     {
         mup = VpRHS.data();
-        forces(mup, Sigma.data()+1*N, alpha, beta, CoG, bFuseMi, VField.at(1), Forcep, Momentp);
+        forces(mup, Sigma.data()+1*N, u0, alpha, beta, CoG, bFuseMi, VField.at(1), Forcep, Momentp);
         if(bCentralDerivatives)
         {
             mum = VmRHS.data();
-            forces(mum, Sigma.data()+4*N, alpha, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
+            forces(mum, Sigma.data()+4*N, u0, alpha, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
         }
     }
     else if(m_pPolar3d->isTriangleMethod())
@@ -888,12 +891,12 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
         }
 
         computeOnBodyCp(u0, VField.at(1), m_uVLocal, m_Cp);
-        forces(mup, Sigma.data()+1*N, alpha, beta, CoG, bFuseMi, VField.at(1), Forcep, Momentp);
+        forces(mup, Sigma.data()+1*N, u0, alpha, beta, CoG, bFuseMi, VField.at(1), Forcep, Momentp);
 
         if(bCentralDerivatives)
         {
             computeOnBodyCp(u0, VField.at(4), m_wVLocal, m_Cp);
-            forces(mum, Sigma.data()+4*N, alpha, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
+            forces(mum, Sigma.data()+4*N, u0, alpha, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
         }
     }
     if(bCentralDerivatives)
@@ -915,11 +918,11 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
     if(m_pPolar3d->isQuadMethod())
     {
         mup = WpRHS.data();
-        forces(mup, Sigma.data()+2*N, alpha, beta, CoG, bFuseMi, VField.at(2), Forcep, Momentp);
+        forces(mup, Sigma.data()+2*N, u0, alpha, beta, CoG, bFuseMi, VField.at(2), Forcep, Momentp);
         if(bCentralDerivatives)
         {
             mum = WmRHS.data();
-            forces(mum, Sigma.data()+5*N, alpha, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
+            forces(mum, Sigma.data()+5*N, u0, alpha, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
         }
     }
     else if(m_pPolar3d->isTriangleMethod())
@@ -942,12 +945,12 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
         }
 
         computeOnBodyCp(u0, VField.at(2), m_uVLocal, m_Cp);
-        forces(mup, Sigma.data()+2*N, alpha, beta, CoG, bFuseMi, VField.at(2), Forcep, Momentp);
+        forces(mup, Sigma.data()+2*N, u0, alpha, beta, CoG, bFuseMi, VField.at(2), Forcep, Momentp);
 
         if(bCentralDerivatives)
         {
             computeOnBodyCp(u0, VField.at(5), m_wVLocal, m_Cp);
-            forces(mum, Sigma.data()+5*N, alpha, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
+            forces(mum, Sigma.data()+5*N, u0, alpha, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
         }
     }
 
@@ -1043,6 +1046,9 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
             VField[5][p] = Rksm;
         }
 
+        // Unnecessary:
+        // Sources have no effect in the calculation of far-field forces
+        // and are unused in the calculation of the on-body doublet derivatives
         if(!pPanel->isMidPanel())
         {
             Sigma[p+0*N] = -1.0/4.0/PI * Risp.dot(pPanel->normal());
@@ -1085,12 +1091,12 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
     if(m_pPolar3d->isQuadMethod())
     {
         mup = UpRHS.data();
-        forces(mup, Sigma.data()+0*N, alphaeq, beta, CoG, bFuseMi, VField.at(0), Forcep, Momentp);
+        forces(mup, Sigma.data()+0*N, u0, alphaeq, beta, CoG, bFuseMi, VField.at(0), Forcep, Momentp);
 
         if(bCentralDerivatives)
         {
             mum = UmRHS.data();
-            forces(mum, Sigma.data()+3*N, alphaeq, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
+            forces(mum, Sigma.data()+3*N, u0, alphaeq, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
         }
     }
     else if(m_pPolar3d->isTriangleMethod())
@@ -1117,12 +1123,12 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
         }
 
         computeOnBodyCp(u0, VField.at(0), m_uVLocal, m_Cp);
-        forces(mup, Sigma.data()+0*N, alphaeq, beta, CoG, bFuseMi, VField.at(0), Forcep, Momentp);
+        forces(mup, Sigma.data()+0*N, u0, alphaeq, beta, CoG, bFuseMi, VField.at(0), Forcep, Momentp);
 
         if(bCentralDerivatives)
         {
             computeOnBodyCp(u0, VField.at(3), m_wVLocal, m_Cp);
-            forces(mum, Sigma.data()+3*N, alphaeq, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
+            forces(mum, Sigma.data()+3*N, u0, alphaeq, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
         }
     }
     if(bCentralDerivatives)
@@ -1142,11 +1148,11 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
     if(m_pPolar3d->isQuadMethod())
     {
         mup = VpRHS.data();
-        forces(mup, Sigma.data()+1*N, alphaeq, beta, CoG, bFuseMi, VField.at(1), Forcep, Momentp);
+        forces(mup, Sigma.data()+1*N, u0, alphaeq, beta, CoG, bFuseMi, VField.at(1), Forcep, Momentp);
         if(bCentralDerivatives)
         {
             mum = VmRHS.data();
-            forces(mum, Sigma.data()+4*N, alphaeq, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
+            forces(mum, Sigma.data()+4*N, u0, alphaeq, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
         }
     }
     else if(m_pPolar3d->isTriangleMethod())
@@ -1169,11 +1175,11 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
             if(bCentralDerivatives) mum = VmRHS.data();
         }
         computeOnBodyCp(u0, VField.at(1), m_uVLocal, m_Cp);
-        forces(mup, Sigma.data()+1*N, alphaeq, beta, CoG, bFuseMi, VField.at(1), Forcep, Momentp);
+        forces(mup, Sigma.data()+1*N, u0, alphaeq, beta, CoG, bFuseMi, VField.at(1), Forcep, Momentp);
         if(bCentralDerivatives)
         {
             computeOnBodyCp(u0, VField.at(4), m_wVLocal, m_Cp);
-            forces(mum, Sigma.data()+4*N, alphaeq, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
+            forces(mum, Sigma.data()+4*N, u0, alphaeq, beta, CoG, bFuseMi, VField.at(4), Forcem, Momentm);
         }
     }
 
@@ -1194,12 +1200,12 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
     if(m_pPolar3d->isQuadMethod())
     {
         mup = WpRHS.data();
-        forces(mup, Sigma.data()+2*N, alphaeq, beta, CoG, bFuseMi, VField.at(2), Forcep, Momentp);
+        forces(mup, Sigma.data()+2*N, u0, alphaeq, beta, CoG, bFuseMi, VField.at(2), Forcep, Momentp);
 
         if(bCentralDerivatives)
         {
             mum = WmRHS.data();
-            forces(mum, Sigma.data()+5*N, alphaeq, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
+            forces(mum, Sigma.data()+5*N, u0, alphaeq, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
         }
     }
     else if(m_pPolar3d->isTriangleMethod())
@@ -1223,12 +1229,12 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
         }
 
         computeOnBodyCp(u0, VField.at(2), m_uVLocal, m_Cp);
-        forces(mup, Sigma.data()+2*N, alphaeq, beta, CoG, bFuseMi, VField.at(2), Forcep, Momentp);
+        forces(mup, Sigma.data()+2*N, u0, alphaeq, beta, CoG, bFuseMi, VField.at(2), Forcep, Momentp);
 
         if(bCentralDerivatives)
         {
             computeOnBodyCp(u0, VField.at(5), m_wVLocal, m_Cp);
-            forces(mum, Sigma.data()+5*N, alphaeq, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
+            forces(mum, Sigma.data()+5*N, u0, alphaeq, beta, CoG, bFuseMi, VField.at(5), Forcem, Momentm);
         }
     }
     if(bCentralDerivatives)

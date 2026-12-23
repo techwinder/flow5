@@ -856,13 +856,13 @@ void P3Analysis::trefftzDrag(int nPanel3, double QInf, double alpha, double beta
 * Calculates the moments by a near field method, i.e. direct summation on the panels.
 * The downwash is evaluated far downstream (i.e. where the inluence of the bounded vortices is negligible)
 */
-void P3Analysis::forces(double const *Mu3, double const *Sigma3, double alpha, double beta, Vector3d const &CoG, bool bFuseMi,
+void P3Analysis::forces(double const *Mu3, double const *Sigma3, double u0, double alpha, double beta, Vector3d const &CoG, bool bFuseMi,
                         std::vector<Vector3d> const &VInf, Vector3d &Force, Vector3d &Moment) const
 {
     if(!m_pPolar3d) return;
 
     double Cp=0.0, viscousDrag=0.0;
-    double QInf=1.0;
+
     Vector3d left, mid, right;
     Vector3d WindDirection, WindNormal, PanelLeverArm, Wg;
     Vector3d Velocity, stripforce, viscousMoment, PanelForce;
@@ -951,9 +951,9 @@ void P3Analysis::forces(double const *Mu3, double const *Sigma3, double alpha, d
         if(!p3.isFusePanel() || bFuseMi)
         {
             Velocity = VInf.at(i3);
-            QInf = Velocity.norm();
+
             Cp = (m_Cp[3*i3]+m_Cp[3*i3+1]+m_Cp[3*i3+2])/3.0;
-            PanelForce = p3.normal() * (-Cp) * p3.area() *1/2.*QInf*QInf;      // Newtons/rho
+            PanelForce = p3.normal() * (-Cp) * p3.area() *1/2.*u0*u0;      // Newtons/rho
             PanelLeverArm = p3.CoG() - CoG;
             Moment += PanelLeverArm * PanelForce;                     // N.m/rho
         }
@@ -1240,7 +1240,7 @@ bool P3Analysis::computeTrimmedConditions(double mass, Vector3d const &CoG, doub
 
     Vector3d Force, Moment;
     std::vector<Vector3d> VField(nPanels(), VInf);
-    forces(m_Mu.data(), m_Sigma.data(), alphaeq, 0.0, CoG, bFuseMi, VField, Force, Moment);
+    forces(m_Mu.data(), m_Sigma.data(), u0, alphaeq, 0.0, CoG, bFuseMi, VField, Force, Moment);
 
     double Lift   = Force.dot(WindNormal);        //N/rho ; bank effect not included
 //    VerticalCl = Lift*2.0/m_pWPolar->referenceArea() * cos(phi)/m_pWPolar->density();

@@ -97,9 +97,9 @@ void P4Analysis::makeLocalVelocities(std::vector<double> const &uRHS, const std:
 
     for (int i4=0; i4<nPanels(); i4++)
     {
-        getDoubletDerivative(i4, uRHS.data(), Cp, uVLocal[i4], WindDirection);
-        getDoubletDerivative(i4, vRHS.data(), Cp, vVLocal[i4], WindDirection);
-        getDoubletDerivative(i4, wRHS.data(), Cp, wVLocal[i4], WindDirection);
+        getDoubletDerivative(i4, uRHS.data(), Cp, uVLocal[i4], WindDirection, WindDirection.norm());
+        getDoubletDerivative(i4, vRHS.data(), Cp, vVLocal[i4], WindDirection, WindDirection.norm());
+        getDoubletDerivative(i4, wRHS.data(), Cp, wVLocal[i4], WindDirection, WindDirection.norm());
         if(isCancelled()) return;
     }
 }
@@ -997,7 +997,7 @@ void P4Analysis::VLMGetVortexInfluence(Panel4 const &p4, Vector3d const &C, doub
 * @param Force the resulting force vector
 * @param Moment the resulting moment vector
 */
-void P4Analysis::forces(double const *Mu4, double const *Sigma4, double alpha, double beta, Vector3d const &CoG, bool ,
+void P4Analysis::forces(double const *Mu4, double const *Sigma4, double u0, double alpha, double beta, Vector3d const &CoG, bool ,
                         std::vector<Vector3d> const &VInf, Vector3d &Force, Vector3d &Moment) const
 {
     if(!m_pPolar3d) return;
@@ -1134,13 +1134,14 @@ void P4Analysis::forces(double const *Mu4, double const *Sigma4, double alpha, d
     for(int i4=0; i4<nPanels(); i4++)
     {
         Panel4 const &p4 = m_Panel4.at(i4);
+
         Velocity = VInf.at(i4);
         QInf = Velocity.norm();
 
         if(!m_pPolar3d->isVLM())
         {
-            getDoubletDerivative(i4, Mu4, Cp, VLocal,  Velocity);
-            PanelForce = p4.normal() * (-Cp) * p4.area() *1/2.*QInf*QInf;      // Newtons/rho
+            getDoubletDerivative(i4, Mu4, Cp, VLocal, Velocity, u0);
+            PanelForce = p4.normal() * (-Cp) * p4.area() *1./2.*QInf*QInf;      // Newtons/rho
             PanelLeverArm = p4.CoG() - CoG;
         }
         else
@@ -1179,7 +1180,7 @@ void P4Analysis::forces(double const *Mu4, double const *Sigma4, double alpha, d
 }
 
 
-void P4Analysis::getDoubletDerivative(int p, double const *Mu, double &Cp, Vector3d &VLocal, Vector3d const &VInf) const
+void P4Analysis::getDoubletDerivative(int p, double const *Mu, double &Cp, Vector3d &VLocal, Vector3d const &VInf, double VFreeStream) const
 {
     double DELQ=0, DELP=0;
     double mu0=0, mu1=0, mu2=0, x0=0, x1=0, x2=0;
@@ -1358,8 +1359,7 @@ void P4Analysis::getDoubletDerivative(int p, double const *Mu, double &Cp, Vecto
     VTot.z = 0.0;
 
     double Speed2 = VTot.x*VTot.x + VTot.y*VTot.y;
-    double QInf = VInf.norm();
-    Cp  = 1.0-Speed2/QInf/QInf;
+    Cp  = 1.0-Speed2/VFreeStream/VFreeStream;
 }
 
 /**
@@ -2039,7 +2039,7 @@ bool P4Analysis::computeTrimmedConditions(double mass, Vector3d const &CoG, doub
 
     //extra drag is useless when calculating lifting velocity
     Vector3d Force, Moment;
-    forces(m_Mu.data(), m_Sigma.data(), alphaeq, 0.0, CoG, bFuseMi, tmpVField, Force, Moment);
+    forces(m_Mu.data(), m_Sigma.data(), u0, alphaeq, 0.0, CoG, bFuseMi, tmpVField, Force, Moment);
 
 
 //    phi = m_pPolar3d->phi() *PI/180.0;
