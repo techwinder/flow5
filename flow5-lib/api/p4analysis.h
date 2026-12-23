@@ -95,7 +95,7 @@ class FL5LIB_EXPORT P4Analysis : public PanelAnalysis
 
         void VLMinducedVelocity(double const *gamma, std::vector<Vector3d> &VInduced) const;
 
-        void forces(double const *Mu, double const *Sigma, double alpha, double beta, Vector3d const&CoG, bool bFuseMi, const std::vector<Vector3d> &VInf, Vector3d &Force, Vector3d &Moment) const override;
+        void forces(double const *Mu, double const *Sigma, double const *Cp, double u0, double alpha, double beta, Vector3d const&CoG, bool bFuseMi, const std::vector<Vector3d> &VInf, Vector3d &Force, Vector3d &Moment) const override;
 
         void makeMu(int qrhs) override;
 
@@ -112,7 +112,7 @@ class FL5LIB_EXPORT P4Analysis : public PanelAnalysis
 
         void velocityVectorBlock(int iBlock, Vector3d const &C,
                                  Vector3d *VT, const VelBlockData &data) const;
-        void getDoubletDerivative(int p, const double *Mu, double &Cp, Vector3d &VTotl, const Vector3d &VInf) const;
+        void getDoubletDerivative(int p, const double *Mu, double &Cp, Vector3d &VTotl, const Vector3d &VInf, double VFreeStream) const;
 
         Vector3d trailingWakePoint(const Panel4 *pWakePanel) const;
         Vector3d midWakePoint(const Panel4 *pWakePanel) const;
@@ -152,6 +152,8 @@ class FL5LIB_EXPORT P4Analysis : public PanelAnalysis
         void setQuadMesh(QuadMesh const &quadmesh);
 
         void testResults(double alpha, double beta, double QInf) const override;
+        void testNeumann(int index, const double *mu, const double *sigma, Vector3d const &V0, Vector3d const &Omega) const override;
+        void testNeumann(const double *mu, const double *sigma, Vector3d const &V0, Vector3d const &Omega) const override;
 
     private:
         // Quad analysis mesh variables

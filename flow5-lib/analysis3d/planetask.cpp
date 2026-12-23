@@ -2458,6 +2458,8 @@ void PlaneTask::computeControlDerivatives(double t7ctrl, double alphaeq, double 
         // make node vertex array
         // only needed for triuniform method to align with TriLinAnalysis
         std::vector<double> cRHSVertex;
+        std::vector<double> UCp;
+
         double *muc = nullptr;
         Vector3d CoG = m_pPlPolar->CoGCtrl(t7ctrl);
         Vector3d VInf = objects::windDirection(alphaeq, 0.0) * u0;
@@ -2465,7 +2467,7 @@ void PlaneTask::computeControlDerivatives(double t7ctrl, double alphaeq, double 
         if(m_pPlPolar->isQuadMethod())
         {
             muc = m_pPA->m_cRHS.data();
-            m_pPA->forces(muc, sigma, alphaeq, 0.0, CoG, m_pPlPolar->bFuseMi(), VField, Force, Moment);
+            m_pPA->forces(muc, sigma, UCp.data(), u0, alphaeq, 0.0, CoG, m_pPlPolar->bFuseMi(), VField, Force, Moment);
         }
         else if(m_pPlPolar->isTriangleMethod())
         {
@@ -2484,7 +2486,7 @@ void PlaneTask::computeControlDerivatives(double t7ctrl, double alphaeq, double 
 
             std::fill(VField.begin(), VField.end(), VInf);
             m_pPA->computeOnBodyCp(u0, VField, m_pPA->m_uVLocal, m_pPA->m_Cp);
-            m_pPA->forces(muc, sigma, alphaeq, 0.0, CoG, m_pPlPolar->bFuseMi(), VField, Force, Moment);
+            m_pPA->forces(muc, sigma, UCp.data(), u0, alphaeq, 0.0, CoG, m_pPlPolar->bFuseMi(), VField, Force, Moment);
         }
 
         // make the forward difference with nominal results

@@ -88,7 +88,7 @@ class FL5LIB_EXPORT P3Analysis : public PanelAnalysis
         void combineLocalVelocities(double alpha, double beta, std::vector<Vector3d> &VLocal) const override;
 
 
-        void forces(const double *Mu3, const double *Sigma3, double alpha, double beta, const Vector3d &CoG, bool bFuseMi, std::vector<Vector3d> const &VInf, Vector3d &Force, Vector3d &Moment) const override;
+        void forces(double const *Mu, double const *Sigma, double const *Cp, double u0, double alpha, double beta, Vector3d const&CoG, bool bFuseMi, const std::vector<Vector3d> &VInf, Vector3d &Force, Vector3d &Moment) const override;
         void inducedForce(int nPanel3, double QInf, double alpha, double beta, int pos3, Vector3d &ForceBodyAxes, SpanDistribs &distribFF) const override;
         void trefftzDrag(int nPanel3, double QInf, double alpha, double beta, int pos3, Vector3d &Drag, SpanDistribs &distribFF) const override;
 
@@ -122,6 +122,8 @@ class FL5LIB_EXPORT P3Analysis : public PanelAnalysis
         void trailingWakePoint(const Panel3 *pWakePanel, Vector3d &left, Vector3d &right) const;
         void trailingWakePanels(const Panel3 *pWakePanel, Panel3 &p3WU, Panel3 &p3WD) const;
 
+        void testNeumann(int index, const double *mu, const double *sigma, Vector3d const &V0, Vector3d const &Omega) const override;
+        void testNeumann(const double *mu, const double *sigma, Vector3d const &V0, Vector3d const &Omega) const override;
 
 
     protected:
