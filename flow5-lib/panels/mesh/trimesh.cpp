@@ -295,7 +295,7 @@ void TriMesh::checkPanels(std::string &logmsg,
             {
                 minanglelist.push_back(p3.index());
                 count++;
-                strong = std::format("   Panel {:4d} has min angle %5.1f", p3.index(), p3.minAngle());
+                strong = std::format("   Panel {:4d} has min angle {:5.1f}", p3.index(), p3.minAngle());
                 strong += DEGstr + "\n";
                 log += strong;
             }
@@ -303,13 +303,13 @@ void TriMesh::checkPanels(std::string &logmsg,
 
         if(!minanglelist.size())
         {
-            strong = std::format("   No panel found with vertex angle less than %.2f", minangle);
+            strong = std::format("   No panel found with vertex angle less than {:.2f}", minangle);
             strong += DEGstr + "\n\n";
             log += strong + "\n\n";
         }
         else
         {
-            strong = std::format("   Found {:d} panels with a vertex angle less than %.2f", count, minangle);
+            strong = std::format("   Found {:d} panels with a vertex angle less than {:.2f}", count, minangle);
             strong += DEGstr;
             log += strong + "\n\n";
         }
@@ -377,7 +377,7 @@ void TriMesh::checkPanels(std::string &logmsg,
         }
         else
         {
-            strong = std::format("   Found {:d} panels with edge length less than %.g ", count, minsize*Units::mtoUnit());
+            strong = std::format("   Found {:d} panels with edge length less than {:g} ", count, minsize*Units::mtoUnit());
             log += strong + Units::lengthUnitLabel() + "\n\n";
         }
     }

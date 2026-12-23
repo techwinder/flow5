@@ -80,7 +80,6 @@ class FlowCtrls : public QWidget
         void connectSignals();
 
     private slots:
-        void onFlowLineStyle();
         void onFlowRestart();
         void onFlowUpdate();
 
@@ -105,7 +104,6 @@ class FlowCtrls : public QWidget
 
         QRadioButton *m_prbRK1, *m_prbRK2, *m_prbRK4;
 
-        LineBtn *m_plbFlowLines;
         QStack<int> m_stackInterval;
 
 

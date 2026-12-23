@@ -397,15 +397,15 @@ void testPanelNF1(bool bPositive)
 
     std::cout << std::format("1/r:      /            GQ            MC               NF") << std::endl;
     for(int i=0; i<3; i++)
-        std::cout << std::format("    I1[{:d}] %15.7g  %15.7g  %15.7g", i, G1[i], MC1[i], NF1[i]) << std::endl;
+        std::cout << std::format("    I1[{:d}] {:15.7g}  {:15.7g}  {:15.7g}", i, G1[i], MC1[i], NF1[i]) << std::endl;
 
     std::cout << std::format("1/r³:") << std::endl;
     for(int i=0; i<6; i++)
-        std::cout << std::format("    I3[{:d}] %15.7g  %15.7g  %15.7g", i, G3[i], MC3[i], NF3[i]) << std::endl;
+        std::cout << std::format("    I3[{:d}] {:15.7g}  {:15.7g}  {:15.7g}", i, G3[i], MC3[i], NF3[i]) << std::endl;
 
     std::cout << std::format("1/r⁵:") << std::endl;
     for(int i=0; i<6; i++)
-        std::cout << std::format("    I5[{:d}] %15.7g  %15.7g  %15.7g", i, G5[i], MC5[i], NF5[i]) << std::endl;
+        std::cout << std::format("    I5[{:d}] {:15.7g}  {:15.7g}  {:15.7g}", i, G5[i], MC5[i], NF5[i]) << std::endl;
     std::cout << std::format(" ") << std::endl;
 }
 
@@ -442,15 +442,15 @@ void testPanel5()
 
     std::cout << std::format("1/r:      /            GQ            MC               NF") << std::endl;
     for(int i=0; i<3; i++)
-        std::cout << std::format("    I1[{:d}] %15.7g  %15.7g  %15.7g", i, G1[i], MC1[i], NF1[i]) << std::endl;
+        std::cout << std::format("    I1[{:d}] {:15.7g}  {:15.7g}  {:15.7g}", i, G1[i], MC1[i], NF1[i]) << std::endl;
 
     std::cout << std::format("1/r³:     /            GQ              MC                 NF") << std::endl;
     for(int i=0; i<6; i++)
-        std::cout << std::format("    I3[{:d}] %15.7g  %15.7g  %15.7g", i, G3[i], MC3[i], NF3[i]) << std::endl;
+        std::cout << std::format("    I3[{:d}] {:15.7g}  {:15.7g}  {:15.7g}", i, G3[i], MC3[i], NF3[i]) << std::endl;
 
     std::cout << std::format("1/r⁵:     /            GQ              MC                 NF") << std::endl;
     for(int i=0; i<6; i++)
-        std::cout << std::format("    I5[{:d}] %15.7g  %15.7g  %15.7g", i, G5[i], MC5[i], NF5[i]) << std::endl;
+        std::cout << std::format("    I5[{:d}] {:15.7g}  {:15.7g}  {:15.7g}", i, G5[i], MC5[i], NF5[i]) << std::endl;
     std::cout << std::format(" ") << std::endl;
     std::cout << std::format(" ") << std::endl;
 }

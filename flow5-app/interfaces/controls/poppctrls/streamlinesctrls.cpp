@@ -77,10 +77,10 @@ void StreamLineCtrls::setupLayout()
         {
             QGridLayout *pLengthLayout = new QGridLayout;
             {
-                QString tip = "<p>Adjust the total number of segments, the initial segment length "
+                QString tip = tr("<p>Adjust the total number of segments, the initial segment length "
                               "and the geometric progression factor to get the desired streamline length. "
                               "Note that if necessary, the 1st segment's length will be adjusted so that "
-                              "the streamline's length does not exceed the polar's total wake length.</p>";
+                              "the streamline's length does not exceed the polar's total wake length.</p>");
                 pfrStatic->setAutoFillBackground(true);
                 pfrStatic->setToolTip(tip);
                 m_pieNXPoint = new IntEdit(s_NX);
@@ -93,22 +93,22 @@ void StreamLineCtrls::setupLayout()
                 m_pfeMaxLength->setToolTip(tip);
                 m_pfeMaxLength->setEnabled(false);
 
-                QLabel *pLab4 = new QLabel(tr("Streamwise segments:"));
-                QLabel *pLab5 = new QLabel(tr("1<sup>st</sup> segment:"));
-                QLabel *pLab6 = new QLabel(tr("Progression factor:"));
-                QLabel *pLab7 = new QLabel(tr("Total length:"));
+                QLabel *plab4 = new QLabel(tr("Streamwise segments:"));
+                QLabel *plab5 = new QLabel(tr("1<sup>st</sup> segment:"));
+                QLabel *plab6 = new QLabel(tr("Progression factor:"));
+                QLabel *plab7 = new QLabel(tr("Total length:"));
 
                 m_plabLengthUnit0 = new QLabel("parsecs");
                 m_plabLengthUnit1 = new QLabel("miles");
 
-                pLengthLayout->addWidget(pLab4,             2,1, Qt::AlignVCenter |Qt::AlignRight);
+                pLengthLayout->addWidget(plab4,             2,1, Qt::AlignRight);
                 pLengthLayout->addWidget(m_pieNXPoint,      2,2);
-                pLengthLayout->addWidget(pLab5,             3,1, Qt::AlignVCenter |Qt::AlignRight);
+                pLengthLayout->addWidget(plab5,             3,1, Qt::AlignRight);
                 pLengthLayout->addWidget(m_pfeL0,           3,2);
                 pLengthLayout->addWidget(m_plabLengthUnit0, 3,3);
-                pLengthLayout->addWidget(pLab6,             4,1, Qt::AlignVCenter |Qt::AlignRight);
+                pLengthLayout->addWidget(plab6,             4,1, Qt::AlignRight);
                 pLengthLayout->addWidget(m_pfeXFactor,      4,2);
-                pLengthLayout->addWidget(pLab7,             5,1, Qt::AlignVCenter |Qt::AlignRight);
+                pLengthLayout->addWidget(plab7,             5,1, Qt::AlignRight);
                 pLengthLayout->addWidget(m_pfeMaxLength,    5,2);
                 pLengthLayout->addWidget(m_plabLengthUnit1, 5,3);
 
@@ -116,18 +116,6 @@ void StreamLineCtrls::setupLayout()
                 pLengthLayout->setColumnStretch(3,1);
             }
             pfrStatic->setLayout(pLengthLayout);
-        }
-
-        QHBoxLayout *pStreamStyleLayout = new QHBoxLayout;
-        {
-            QLabel *pLabStream = new QLabel(tr("Style"));
-            m_plbStreamLines   = new LineBtn(this);
-            m_pchUseWingColour = new QCheckBox(tr("Use wing or sail colour"));
-
-            pStreamStyleLayout->addWidget(pLabStream);
-            pStreamStyleLayout->addWidget(m_plbStreamLines);
-            pStreamStyleLayout->addWidget(m_pchUseWingColour);
-            pStreamStyleLayout->addStretch();
         }
 
         QGroupBox *pStartBox = new QGroupBox(tr("Start streamlines at"));
@@ -152,9 +140,9 @@ void StreamLineCtrls::setupLayout()
                 }
                 QGridLayout *pOffsetLayout = new QGridLayout;
                 {
-                    QLabel *pLabXOffset = new QLabel("<p>&Delta;X=</p>");
-                    QLabel *pLabYOffset = new QLabel("<p>&Delta;Y=</p>");
-                    QLabel *pLabZOffset = new QLabel("<p>&Delta;Z=</p>");
+                    QLabel *plabXOffset = new QLabel("<p>&Delta;X=</p>");
+                    QLabel *plabYOffset = new QLabel("<p>&Delta;Y=</p>");
+                    QLabel *plabZOffset = new QLabel("<p>&Delta;Z=</p>");
 
                     QString tip5 = tr("<p>Defines the offset from the trailing edge of the streamline's starting point. "
                                       "Numerical issues occur if the offset is zero in both X and Z directions "
@@ -187,15 +175,15 @@ void StreamLineCtrls::setupLayout()
                     m_pfeYOffset = new FloatEdit(s_YOffset);
                     m_pfeZOffset = new FloatEdit(s_ZOffset);
 
-                    pOffsetLayout->addWidget(pLabXOffset,        1,1, Qt::AlignRight);
+                    pOffsetLayout->addWidget(plabXOffset,        1,1, Qt::AlignRight);
                     pOffsetLayout->addWidget(m_pslXOffset,       1,2);
                     pOffsetLayout->addWidget(m_pfeXOffset,       1,3);
                     pOffsetLayout->addWidget(m_plabLengthUnit2,  1,4);
-                    pOffsetLayout->addWidget(pLabYOffset,        2,1, Qt::AlignRight);
+                    pOffsetLayout->addWidget(plabYOffset,        2,1, Qt::AlignRight);
                     pOffsetLayout->addWidget(m_pslYOffset,       2,2);
                     pOffsetLayout->addWidget(m_pfeYOffset,       2,3);
                     pOffsetLayout->addWidget(m_plabLengthUnit3,  2,4);
-                    pOffsetLayout->addWidget(pLabZOffset,        3,1, Qt::AlignRight);
+                    pOffsetLayout->addWidget(plabZOffset,        3,1, Qt::AlignRight);
                     pOffsetLayout->addWidget(m_pslZOffset,       3,2);
                     pOffsetLayout->addWidget(m_pfeZOffset,       3,3);
                     pOffsetLayout->addWidget(m_plabLengthUnit4,  3,4);
@@ -206,17 +194,15 @@ void StreamLineCtrls::setupLayout()
                 {
                     QLabel *plabNStreamLines = new QLabel(tr("Nbr. of streamlines:"));
                     QLabel *plabDeltaL       = new QLabel(tr("Increment:"));
-                    plabNStreamLines->setAlignment(Qt::AlignVCenter |Qt::AlignRight);
-                    plabDeltaL->setAlignment(Qt::AlignVCenter |Qt::AlignRight);
 
                     m_pieNStreamLines = new IntEdit(s_NStreamLines);
                     m_pieNStreamLines->setToolTip(tr("<p>Defines the number of strealines to be drawn along the Y or Z line</p>"));
                     m_pfeDeltaPos     = new FloatEdit(s_DeltaL*Units::mtoUnit());
                     m_pfeDeltaPos->setToolTip(tr("<p>Defines the distance between the starting points of two adjacent streamlines along the Y or Z directions</p>"));
 
-                    pLinesLayout->addWidget(plabNStreamLines,   4,1);
+                    pLinesLayout->addWidget(plabNStreamLines,   4,1, Qt::AlignRight);
                     pLinesLayout->addWidget(m_pieNStreamLines,  4,2);
-                    pLinesLayout->addWidget(plabDeltaL,         5,1);
+                    pLinesLayout->addWidget(plabDeltaL,         5,1, Qt::AlignRight);
                     pLinesLayout->addWidget(m_pfeDeltaPos,      5,2);
                     pLinesLayout->addWidget(m_plabLengthUnit5,  5,3);
                     pLinesLayout->setColumnStretch(3,1);
@@ -233,7 +219,6 @@ void StreamLineCtrls::setupLayout()
 
         pStreamlineLayout->addWidget(pfrStatic);
         pStreamlineLayout->addWidget(pStartBox);
-        pStreamlineLayout->addLayout(pStreamStyleLayout);
         pStreamlineLayout->addStretch();
 
         pStreamlineLayout->addWidget(m_ppbUpdateStreamLines);
@@ -246,7 +231,6 @@ void StreamLineCtrls::setupLayout()
 
 void StreamLineCtrls::connectSignals()
 {
-    //streamlines
     connect(m_ppbUpdateStreamLines, SIGNAL(clicked()),             SLOT(onCalcStreamlines()));
 
     connect(m_prbTE,                SIGNAL(clicked(bool)),         SLOT(onCalcStreamlines()));
@@ -265,9 +249,6 @@ void StreamLineCtrls::connectSignals()
     connect(m_pfeZOffset,           SIGNAL(floatChanged(float)),   SLOT(onFloatOffset()));
     connect(m_pfeDeltaPos,          SIGNAL(floatChanged(float)),   SLOT(onCalcStreamlines()));
     connect(m_pieNStreamLines,      SIGNAL(intChanged(int)),       SLOT(onCalcStreamlines()));
-
-    connect(m_pchUseWingColour,     SIGNAL(clicked(bool)),         SLOT(onCalcStreamlines()));
-    connect(m_plbStreamLines,       SIGNAL(clickedLB(LineStyle)),  SLOT(onStreamStyle()));
 }
 
 
@@ -286,8 +267,6 @@ void StreamLineCtrls::initWidget()
     m_pslXOffset->setValue(s_XOffset);
     m_pslYOffset->setValue(s_YOffset);
     m_pslZOffset->setValue(s_ZOffset);
-    m_plbStreamLines->setTheStyle(W3dPrefs::s_StreamStyle);
-    m_pchUseWingColour->setChecked(W3dPrefs::s_bUseWingColour);
 
     m_pieNStreamLines->setValue(s_NStreamLines);
     m_pfeDeltaPos->setValue(s_DeltaL*Units::mtoUnit());
@@ -348,7 +327,6 @@ void StreamLineCtrls::saveSettings(QSettings &settings)
 {
     settings.beginGroup("StreamLinesCtrl");
     {
-        // streamlines
         settings.setValue("Position",       s_pos);
         settings.setValue("NX",             s_NX);
         settings.setValue("L0",             s_L0);
@@ -360,17 +338,6 @@ void StreamLineCtrls::saveSettings(QSettings &settings)
     settings.endGroup();
 }
 
-
-void StreamLineCtrls::onStreamStyle()
-{
-    LineMenu lm(nullptr, false);
-    lm.initMenu(W3dPrefs::s_StreamStyle);
-    lm.exec(QCursor::pos());
-
-    W3dPrefs::s_StreamStyle = lm.theStyle();
-    m_plbStreamLines->setTheStyle(W3dPrefs::s_StreamStyle);
-    emit update3dStreamlines();
-}
 
 
 void StreamLineCtrls::readStreamParams()
@@ -392,8 +359,6 @@ void StreamLineCtrls::readStreamParams()
 
     m_pieNStreamLines->setEnabled(s_pos==Y_LINE || s_pos==Z_LINE);
     m_pfeDeltaPos->setEnabled(    s_pos==Y_LINE || s_pos==Z_LINE);
-
-    W3dPrefs::s_bUseWingColour = m_pchUseWingColour->isChecked();
 }
 
 
@@ -458,7 +423,6 @@ void StreamLineCtrls::enableStreamControls()
     m_pslZOffset->setEnabled(s_pos!=TRAILINGEDGE);
     m_pieNStreamLines->setEnabled(s_pos!=TRAILINGEDGE);
     m_pfeDeltaPos->setEnabled(s_pos!=TRAILINGEDGE);
-    m_pchUseWingColour->setEnabled(s_pos==TRAILINGEDGE);
 }
 
 

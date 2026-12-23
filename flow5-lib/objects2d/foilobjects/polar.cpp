@@ -149,8 +149,8 @@ void Polar::exportToString(std::string &outstring, bool bDataOnly, bool bCSV) co
         }
         for(unsigned int j=0; j<m_Alpha.size(); j++)
         {
-            if(!bCSV) strong=std::format(" {:7.3f} %8.0f  {:7.4f}  {:8.5f}  {:8.5f}  {:7.4f}", m_Alpha[j], m_Re[j], m_Cl[j], m_Cd[j], m_Cdp[j], m_Cm[j]);
-            else      strong=std::format(" {:7.3f} %8.0f  {:7.4f}  {:8.5f}  {:8.5f}  {:7.4f}", m_Alpha[j], m_Re[j], m_Cl[j], m_Cd[j], m_Cdp[j], m_Cm[j]);
+            if(!bCSV) strong=std::format(" {:7.3f} {:8.0f}  {:7.4f}  {:8.5f}  {:8.5f}  {:7.4f}", m_Alpha[j], m_Re[j], m_Cl[j], m_Cd[j], m_Cdp[j], m_Cm[j]);
+            else      strong=std::format(" {:7.3f} {:8.0f}  {:7.4f}  {:8.5f}  {:8.5f}  {:7.4f}", m_Alpha[j], m_Re[j], m_Cl[j], m_Cd[j], m_Cdp[j], m_Cm[j]);
             out << strong;
             if(m_XTrTop[j]<990.0)
             {
