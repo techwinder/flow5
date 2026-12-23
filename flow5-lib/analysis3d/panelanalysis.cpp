@@ -989,7 +989,7 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
         std::fill(VField[i].begin(), VField[i].end(), Vector3d());
     }
 
-    double rotationrate = 0.001;         //  rad/s for difference estimation
+    double rotationrate = 0.0001;         //  rad/s for difference estimation
 
     // Define the stability axes
     double cosa = cos(alphaeq*PI/180.0);
