@@ -856,12 +856,12 @@ void P3Analysis::trefftzDrag(int nPanel3, double QInf, double alpha, double beta
 * Calculates the moments by a near field method, i.e. direct summation on the panels.
 * The downwash is evaluated far downstream (i.e. where the inluence of the bounded vortices is negligible)
 */
-void P3Analysis::forces(double const *Mu3, double const *Sigma3, double u0, double alpha, double beta, Vector3d const &CoG, bool bFuseMi,
+void P3Analysis::forces(double const *Mu, double const *Sigma, double const *Cp, double u0, double alpha, double beta, Vector3d const &CoG, bool bFuseMi,
                         std::vector<Vector3d> const &VInf, Vector3d &Force, Vector3d &Moment) const
 {
     if(!m_pPolar3d) return;
 
-    double Cp=0.0, viscousDrag=0.0;
+    double viscousDrag=0.0;
 
     Vector3d left, mid, right;
     Vector3d WindDirection, WindNormal, PanelLeverArm, Wg;
@@ -875,8 +875,6 @@ void P3Analysis::forces(double const *Mu3, double const *Sigma3, double u0, doub
     Moment.set(0.0, 0.0, 0.0);
     viscousDrag = 0.0;
     viscousMoment.set(0.0,0.0,0.0);
-
-//    int m=0;
 
     for(int i3=0; i3<nPanels(); i3++)
     {
@@ -893,11 +891,10 @@ void P3Analysis::forces(double const *Mu3, double const *Sigma3, double u0, doub
                 mid = (left + right)/2.0;
 
                 //    s_PointDbg.push_back(C);
-                getVelocityVector(mid, Mu3, Sigma3, Wg, 0.00001, true, true);
+                getVelocityVector(mid, Mu, Sigma, Wg, 0.00001, true, true);
 
                 int idxM = p3.index();
-                double GammaStrip = -(Mu3[3*idxM+1] + Mu3[3*idxM+2])/2.0 *4.0*PI;
-                //qDebug("m={:3d}  {:13.5f}  {:13.5f}  {:13.5f}  {:13.5f}", m, GammaStrip, Wg.x, Wg.y, Wg.z);
+                double GammaStrip = -(Mu[3*idxM+1] + Mu[3*idxM+2])/2.0 *4.0*PI;
 
                 Wg += VInf.at(i3);
 
@@ -905,8 +902,6 @@ void P3Analysis::forces(double const *Mu3, double const *Sigma3, double u0, doub
                 stripforce  =  Wg * vortex;
                 stripforce *= GammaStrip * m_pPolar3d->density();     // N
                 Force += stripforce;
-
- //               m++;
             }
         }
         else if(p3.isTrailing() && p3.isBotPanel())
@@ -923,13 +918,13 @@ void P3Analysis::forces(double const *Mu3, double const *Sigma3, double u0, doub
             mid = (left + right)/2.0;
 
             /** @todo used to be bWakeOnly=false up to beta07 */
-            getVelocityVector(mid, Mu3, Sigma3, Wg, Vortex::coreRadius(), true, true);
+            getVelocityVector(mid, Mu, Sigma, Wg, Vortex::coreRadius(), true, true);
 
             Wg += VInf.at(i3);
 
             // the trailing nodes have indexes 1 & 2
-            double gU = (Mu3[3*idxU+1] + Mu3[3*idxU+2])/2.0;
-            double gB = (Mu3[3*idxB+1] + Mu3[3*idxB+2])/2.0;
+            double gU = (Mu[3*idxU+1] + Mu[3*idxU+2])/2.0;
+            double gB = (Mu[3*idxB+1] + Mu[3*idxB+2])/2.0;
             double GammaStrip = (-gU + gB) *4.0*PI;
 
             Vector3d vortex = p3.trailingVortex()*(-1.0);
@@ -937,7 +932,6 @@ void P3Analysis::forces(double const *Mu3, double const *Sigma3, double u0, doub
             stripforce *= GammaStrip * m_pPolar3d->density();     // N
 
             Force += stripforce;
-//            m++;
         }
     }
 
@@ -951,9 +945,8 @@ void P3Analysis::forces(double const *Mu3, double const *Sigma3, double u0, doub
         if(!p3.isFusePanel() || bFuseMi)
         {
             Velocity = VInf.at(i3);
-
-            Cp = (m_Cp[3*i3]+m_Cp[3*i3+1]+m_Cp[3*i3+2])/3.0;
-            PanelForce = p3.normal() * (-Cp) * p3.area() *1/2.*u0*u0;      // Newtons/rho
+            double Cp3 = (Cp[3*i3]+Cp[3*i3+1]+Cp[3*i3+2])/3.0;
+            PanelForce = p3.normal() * (-Cp3) * p3.area() *1/2.*u0*u0;      // Newtons/rho
             PanelLeverArm = p3.CoG() - CoG;
             Moment += PanelLeverArm * PanelForce;                     // N.m/rho
         }
@@ -966,7 +959,7 @@ void P3Analysis::forces(double const *Mu3, double const *Sigma3, double u0, doub
     }
 
     // add fuse drag and extra drag
-/*    double frictiondrag = m_pPolar3d->extraDragTotal();
+    /*    double frictiondrag = m_pPolar3d->extraDragTotal();
     if(m_pPlane->fuse(0) && pWPolar->isFuseDragIncluded())
     {
         Re = m_pPlane->fuse(0)->length() * m_QInfMin / m_pPolar3d->viscosity();
@@ -1238,9 +1231,12 @@ bool P3Analysis::computeTrimmedConditions(double mass, Vector3d const &CoG, doub
     //extra drag is unused when calculating lifting velocity
 //displayArray(m_Mu);
 
+
     Vector3d Force, Moment;
     std::vector<Vector3d> VField(nPanels(), VInf);
-    forces(m_Mu.data(), m_Sigma.data(), u0, alphaeq, 0.0, CoG, bFuseMi, VField, Force, Moment);
+    std::vector<double> UCp(nPanels());
+
+    forces(m_Mu.data(), m_Sigma.data(), UCp.data(), u0, alphaeq, 0.0, CoG, bFuseMi, VField, Force, Moment);
 
     double Lift   = Force.dot(WindNormal);        //N/rho ; bank effect not included
 //    VerticalCl = Lift*2.0/m_pWPolar->referenceArea() * cos(phi)/m_pWPolar->density();

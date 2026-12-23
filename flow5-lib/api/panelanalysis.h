@@ -90,7 +90,7 @@ class FL5LIB_EXPORT PanelAnalysis
         virtual void combineLocalVelocities(double alpha, double beta, std::vector<Vector3d> &VLocal) const = 0;
         virtual void computeOnBodyCp(double VFreeStream, std::vector<Vector3d> const &VInf, std::vector<Vector3d> const &VLocal, std::vector<double>&Cp) const = 0;
         virtual bool computeTrimmedConditions(double mass, Vector3d const &CoG, double &alphaeq, double &u0, bool bFuseMi) = 0;
-        virtual void forces(double const *Mu, double const *Sigma, double u0, double alpha, double beta, Vector3d const &CoG, bool bFuseMi, std::vector<Vector3d> const &VInf, Vector3d &Force, Vector3d &Moment) const = 0;
+        virtual void forces(double const *Mu, double const *Sigma, double const *Cp, double u0, double alpha, double beta, Vector3d const&CoG, bool bFuseMi, const std::vector<Vector3d> &VInf, Vector3d &Force, Vector3d &Moment) const = 0;
         virtual void inducedForce(int nPanel3, double QInf, double alpha, double beta, int pos, Vector3d &ForceBodyAxes, SpanDistribs &SpanResFF) const = 0;
         virtual void trefftzDrag(int nPanel3, double QInf, double alpha, double beta, int pos, Vector3d &Drag, SpanDistribs &SpanResFF) const = 0;
         virtual int  nPanels() const = 0;
@@ -136,6 +136,7 @@ class FL5LIB_EXPORT PanelAnalysis
 
 
         virtual void testResults(double alpha, double beta, double QInf) const = 0;
+        virtual void testNeumann(double const *mu, double const *sigma, Vector3d const &V0, Vector3d const &Omega) {(void)mu; (void)sigma; (void)V0; (void)Omega;}
 
         static void setMaxThreadCount(int maxthreads) {s_MaxThreads=maxthreads;}
         static void setDoublePrecision(bool bDouble) {s_bDoublePrecision=bDouble;}

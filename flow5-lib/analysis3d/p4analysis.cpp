@@ -997,13 +997,13 @@ void P4Analysis::VLMGetVortexInfluence(Panel4 const &p4, Vector3d const &C, doub
 * @param Force the resulting force vector
 * @param Moment the resulting moment vector
 */
-void P4Analysis::forces(double const *Mu4, double const *Sigma4, double u0, double alpha, double beta, Vector3d const &CoG, bool ,
+void P4Analysis::forces(double const *Mu, double const *Sigma, double const *Cp, double u0,
+                        double alpha, double beta, Vector3d const &CoG, bool ,
                         std::vector<Vector3d> const &VInf, Vector3d &Force, Vector3d &Moment) const
 {
     if(!m_pPolar3d) return;
 
-    double Cp(0.0), viscousDrag(0.0);
-    double QInf(0.0);
+    double viscousDrag(0.0);
     Vector3d  C, WindDirection, WindNormal, PanelLeverArm, Wg, vortex;
     Vector3d Velocity, viscousMoment, PanelForce;
 
@@ -1011,13 +1011,12 @@ void P4Analysis::forces(double const *Mu4, double const *Sigma4, double u0, doub
     WindNormal = objects::windNormal(alpha, beta);
     WindDirection = objects::windDirection(alpha, beta);
 
-
     Force.set( 0.0, 0.0, 0.0);
     Moment.set(0.0, 0.0, 0.0);
     viscousDrag = 0.0;
     viscousMoment.set(0.0,0.0,0.0);
 
-//    int m=0;
+    // far-field forces
     for(int i4=0; i4<nPanels(); i4++)
     {
         Panel4 const &p4 = m_Panel4[i4];
@@ -1027,14 +1026,14 @@ void P4Analysis::forces(double const *Mu4, double const *Sigma4, double u0, doub
             if(p4.isTrailing() && (p4.isBotPanel()||p4.isMidPanel()))
             {
                 // get the last quad of the wake column
-//                assert(p4.m_iWake>=0 && p4.m_iWake<m_WakePanel4.size());
-//                Panel4 const *p4W = m_WakePanel4.data() + p4.m_iWake;
-//                C = trailingWakePoint(p4W);
+                //                assert(p4.m_iWake>=0 && p4.m_iWake<m_WakePanel4.size());
+                //                Panel4 const *p4W = m_WakePanel4.data() + p4.m_iWake;
+                //                C = trailingWakePoint(p4W);
                 // modified in 7.01 beta09 to use vortex lines rather than wake panels
                 C = (p4.TA() + p4.TB())/2.0;
                 C.x = m_pPolar3d->TrefftzDistance()/2.0;
-//                getVelocityVector(C, m_Panel4, m_WakePanel4, Mu4, Sigma4, Wg, 0.00001, true);
-                getFarFieldVelocity(C, m_Panel4, Mu4, Wg, Vortex::coreRadius());
+                //                getVelocityVector(C, m_Panel4, m_WakePanel4, Mu4, Sigma4, Wg, 0.00001, true);
+                getFarFieldVelocity(C, m_Panel4, Mu, Wg, Vortex::coreRadius());
                 Wg *=  4.0*PI;
                 Wg *= 1.0/2.0;
 
@@ -1045,14 +1044,14 @@ void P4Analysis::forces(double const *Mu4, double const *Sigma4, double u0, doub
                 if(!p4.isMidPanel())
                 {
                     // the trailing nodes have indexes 1 & 2
-                    double gU = Mu4[idxU];
-                    double gB = Mu4[idxB];
+                    double gU = Mu[idxU];
+                    double gB = Mu[idxB];
                     GammaStrip = -(gU - gB) *4.0*PI;
                     vortex = p4.trailingVortex() * (-1.0);
                 }
                 else
                 {
-                    GammaStrip = -Mu4[idxB] *4.0*PI;
+                    GammaStrip = -Mu[idxB] *4.0*PI;
                     vortex = p4.trailingVortex();
                 }
 
@@ -1062,8 +1061,6 @@ void P4Analysis::forces(double const *Mu4, double const *Sigma4, double u0, doub
                 stripforce *= GammaStrip;      // N/rho
 
                 Force += stripforce;
-
-//                m++;
             }
         }
         else if (m_pPolar3d->isVLM())
@@ -1077,18 +1074,18 @@ void P4Analysis::forces(double const *Mu4, double const *Sigma4, double u0, doub
 
                 vortex = p4.trailingVortex();
 
-                getVelocityVector(C, Mu4, Sigma4, Wg, Vortex::coreRadius(), true);
+                getVelocityVector(C, Mu, Sigma, Wg, Vortex::coreRadius(), true);
 
                 // The trailing point sees both the upstream and downstream parts of the trailing vortices
                 // Hence it sees twice the downwash.
                 // So divide by 2 to account for this.
                 Wg *= 1.0/2.0;
 
-//                Wg += VInf.at(i4);
+                //                Wg += VInf.at(i4);
 
                 //induced drag
                 Vector3d dF = Wg * vortex;
-                dF *= Mu4[i4];           // N/rho
+                dF *= Mu[i4];           // N/rho
                 Force += dF;    // N/rho
             }
 
@@ -1100,7 +1097,7 @@ void P4Analysis::forces(double const *Mu4, double const *Sigma4, double u0, doub
                 vortex = p4.trailingVortex();
 
                 Vector3d dF = Wg * vortex;
-                dF *= Mu4[i4];           // N/rho
+                dF *= Mu[i4];           // N/rho
                 Force += dF;    // N/rho
 
             }
@@ -1128,20 +1125,19 @@ void P4Analysis::forces(double const *Mu4, double const *Sigma4, double u0, doub
         // This effect explains the difference of estimations of Cnp between AVL and flow5.
         // If the velocity vector is evaluated at the vortex locations instead, the Cnp values
         // calculated by AVL and flow5 are near identical.
-        VLMinducedVelocity(Mu4, VInduced);
+        VLMinducedVelocity(Mu, VInduced);
     }
 
     for(int i4=0; i4<nPanels(); i4++)
     {
         Panel4 const &p4 = m_Panel4.at(i4);
-
         Velocity = VInf.at(i4);
-        QInf = Velocity.norm();
+
 
         if(!m_pPolar3d->isVLM())
         {
-            getDoubletDerivative(i4, Mu4, Cp, VLocal, Velocity, u0);
-            PanelForce = p4.normal() * (-Cp) * p4.area() *1./2.*QInf*QInf;      // Newtons/rho
+            //            getDoubletDerivative(i4, Mu4, Cp4, VLocal,  Velocity);
+            PanelForce = p4.normal() * (-Cp[i4]) * p4.area() *1./2.*u0*u0;      // Newtons/rho
             PanelLeverArm = p4.CoG() - CoG;
         }
         else
@@ -1149,20 +1145,20 @@ void P4Analysis::forces(double const *Mu4, double const *Sigma4, double u0, doub
             Velocity += VInduced.at(i4);
 
             // use velocity at vortex position to match AVL's Cnp
-//            Vector3d V_induced;
-//            getVelocityVector(p4.vortexPosition(), Mu4, nullptr, V_induced, Vortex::coreRadius(), false);
-//            getVelocityVector(p4.ctrlPt(true), Mu4, nullptr, V_induced, Vortex::coreRadius(), false);
-//            Velocity += V_induced;
+            //            Vector3d V_induced;
+            //            getVelocityVector(p4.vortexPosition(), Mu4, nullptr, V_induced, Vortex::coreRadius(), false);
+            //            getVelocityVector(p4.ctrlPt(true), Mu4, nullptr, V_induced, Vortex::coreRadius(), false);
+            //            Velocity += V_induced;
 
             // sanity check: normal component should be 0 within single precision
             // std::cout << std::format("P4_{:3d}: Vn={:11g}  |V|={:11g}", p4.index(), Velocity.dot(p4.normal()), Velocity.norm()) << std::endl;
 
             ForcePt = p4.vortexPosition();
-            PanelForce  = Velocity * (p4.trailingVortex()*Mu4[i4]);   // Newtons/rho
+            PanelForce  = Velocity * (p4.trailingVortex()*Mu[i4]);   // Newtons/rho
 
             if(m_pPolar3d->isVLM() && m_pPolar3d->isVLM2() && !p4.isLeading())
             {
-                PanelForce -= Velocity * (p4.trailingVortex()*Mu4[i4+1]);   // Newtons/rho
+                PanelForce -= Velocity * (p4.trailingVortex()*Mu[i4+1]);   // Newtons/rho
             }
             PanelLeverArm = ForcePt - CoG;
         }
@@ -2039,7 +2035,8 @@ bool P4Analysis::computeTrimmedConditions(double mass, Vector3d const &CoG, doub
 
     //extra drag is useless when calculating lifting velocity
     Vector3d Force, Moment;
-    forces(m_Mu.data(), m_Sigma.data(), u0, alphaeq, 0.0, CoG, bFuseMi, tmpVField, Force, Moment);
+    std::vector<double> Cp(nPanels());
+    forces(m_Mu.data(), m_Sigma.data(), Cp.data(), u0, alphaeq, 0.0, CoG, bFuseMi, tmpVField, Force, Moment);
 
 
 //    phi = m_pPolar3d->phi() *PI/180.0;
@@ -2219,6 +2216,63 @@ void P4Analysis::testResults(double alpha, double beta, double QInf) const
         Vel += VInf;
         std::cout << std::format(" {:13g}  {:13g}", d, Vel.dot(p4.normal()))<< EOLstr;
     }
+}
+
+
+void P4Analysis::testNeumann(int i4, double const *mu, double const *sigma, Vector3d const &V0, Vector3d const &Omega)
+{
+    Vector3d Vinduced;
+    Vector3d VInf, Vel;
+    Vector3d CoG =  m_pPolar3d->CoG();
+
+    Panel4 const &p4 = m_Panel4.at(i4);
+    Vector3d pt = p4.ctrlPt(m_pPolar3d->isVLM());
+    Vector3d CGM = (pt-CoG);
+    VInf =  V0 + CGM * Omega;
+
+    std::cout << "        z        Vn \n";
+
+    Vector3d L = (p4.LA()+p4.LB())/2.0;
+    Vector3d T = (p4.TA()+p4.TB())/2.0;
+
+    double Z=0.001;
+    int n = 50;
+    for(int id=0; id<n; id++)
+    {
+        double tau = double(id)/double(n-1);
+        // double d   = -Z + 2.0*tau*Z;
+        //        Vector3d C = p4.ctrlPt(true)+ p4.normal() * d;
+        //        Vector3d C = p4.CoG()+ p4.normal() * d;
+        //        Vector3d C = p4.vortexPosition()+ p4.normal() * d;
+        Vector3d C = L * (1.0-tau) + T * tau;
+
+        getVelocityVector(C, mu, sigma, Vel, 0.02, false, false);
+        Vel += VInf;
+        std::cout << std::format(" {:13g}  {:13g}", tau, Vel.dot(p4.normal()))<< EOLstr;
+    }
+
+    std::cout << "__________________\n" << std::endl;
+}
+
+
+void P4Analysis::testNeumann(double const *mu, double const *sigma, Vector3d const &V0, Vector3d const &Omega)
+{
+    Vector3d Vinduced;
+    Vector3d VPanel;
+    Vector3d CoG =  m_pPolar3d->CoG();
+
+    for(int i4=0; i4<nPanels(); i4++)
+    {
+        Panel4 const &p4 = m_Panel4.at(i4);
+        Vector3d pt = p4.ctrlPt(m_pPolar3d->isVLM());
+
+        getVelocityVector(pt, mu, sigma, Vinduced, Vortex::coreRadius(), false, true);
+        Vector3d CGM = (pt-CoG);
+        VPanel  =  V0 + CGM * Omega;
+        VPanel += Vinduced;
+        std::cout << std::format("Vn[{:3d}] = {:17.9e}\n", i4, VPanel.dot(p4.normal()));
+    }
+    std::cout << "__________________\n" << std::endl;
 }
 
 

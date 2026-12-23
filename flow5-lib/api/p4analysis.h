@@ -95,7 +95,7 @@ class FL5LIB_EXPORT P4Analysis : public PanelAnalysis
 
         void VLMinducedVelocity(double const *gamma, std::vector<Vector3d> &VInduced) const;
 
-        void forces(double const *Mu, double const *Sigma, double u0, double alpha, double beta, Vector3d const&CoG, bool bFuseMi, const std::vector<Vector3d> &VInf, Vector3d &Force, Vector3d &Moment) const override;
+        void forces(double const *Mu, double const *Sigma, double const *Cp, double u0, double alpha, double beta, Vector3d const&CoG, bool bFuseMi, const std::vector<Vector3d> &VInf, Vector3d &Force, Vector3d &Moment) const override;
 
         void makeMu(int qrhs) override;
 
@@ -152,6 +152,8 @@ class FL5LIB_EXPORT P4Analysis : public PanelAnalysis
         void setQuadMesh(QuadMesh const &quadmesh);
 
         void testResults(double alpha, double beta, double QInf) const override;
+        void testNeumann(int i4, const double *mu, const double *sigma, Vector3d const &V0, Vector3d const &Omega);
+        void testNeumann(const double *mu, const double *sigma, Vector3d const &V0, Vector3d const &Omega) override;
 
     private:
         // Quad analysis mesh variables
