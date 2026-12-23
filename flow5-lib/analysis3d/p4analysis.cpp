@@ -1556,7 +1556,6 @@ void P4Analysis::trefftzDrag(int nPanels, double QInf, double alpha, double beta
                 stripforce.set(0,0,0);
                 assert(p4.isMidPanel());
                 int pp = i4;
-                SpanResFF.m_Gamma[m] = 0.0;
 
                 getVelocityVector(C, Mu4, Sigma4, Wg, Vortex::coreRadius(), true, bMultiThreaded);
 
@@ -1614,7 +1613,6 @@ void P4Analysis::trefftzDrag(int nPanels, double QInf, double alpha, double beta
 
 
                 int pp = i4;
-                SpanResFF.m_Gamma[m] = 0.0;
                 do
                 {
                     // VLM1 horseshoe vortices: the spanwise bound vortices do not cancel each other.
