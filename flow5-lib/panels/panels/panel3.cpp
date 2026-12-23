@@ -208,7 +208,6 @@ void Panel3::setFrame()
 
     m_SignedArea = ((m_Sl[1].x-m_Sl[0].x)*(m_Sl[2].y-m_Sl[0].y) - (m_Sl[2].x-m_Sl[0].x)*(m_Sl[1].y-m_Sl[0].y)) / 2.0;
     assert(m_SignedArea>0.0); // positive orientations only
-//    if(m_SignedArea<0.0 || !m_bPositiveOrientation)  qDebug(" index={:3d}   %1d  {:g}", m_index, m_bPositiveOrientation, m_SignedArea);
 
     // calculate the integrals of x.b_i(x,y) and y.b_i(x,y) - needed later for distant field approximation
     GQTriangle gq(5); // x.basis functions are second order

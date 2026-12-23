@@ -125,7 +125,7 @@ void QuadMesh::checkPanels(std::string &logmsg, bool bMinAngle, bool bMinArea, b
             {
                 minanglelist.push_back(i4);
                 count++;
-                strong = std::format("   Panel {:4d} has min angle %5.1f",i4, minangle);
+                strong = std::format("   Panel {:4d} has min angle {:5.1f}",i4, minangle);
                 strong += DEGstr + "\n";
                 log += strong;
             }

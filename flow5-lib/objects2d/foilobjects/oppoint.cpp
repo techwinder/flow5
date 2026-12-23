@@ -199,7 +199,7 @@ void OpPoint::exportOpp(std::string &out, const std::string &Version, bool bCSV,
 
 std::string OpPoint::fullName() const
 {
-    std::string name = m_FoilName + std::format("-Re={:g}-", m_Reynolds) + ALPHAstr +  std::format("=%.2f", m_Alpha) + DEGstr;
+    std::string name = m_FoilName + std::format("-Re={:g}-", m_Reynolds) + ALPHAstr +  std::format("={:.2f}", m_Alpha) + DEGstr;
     return name;
 }
 

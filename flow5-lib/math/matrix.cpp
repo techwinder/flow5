@@ -670,7 +670,7 @@ void matrix::display_vec(double *vec, int n, std::string &list)
 {
     list.clear();
     for(int i=0; i<n; i++)
-        list += std::format("\t%17.9glg", vec[i]);
+        list += std::format("\t{:17.9g}lg", vec[i]);
 }
 
 
@@ -691,7 +691,7 @@ void matrix::display_mat(double const *mat, int rows, int cols, std::string &lis
         strong=" ";
         for(int j=0; j<cols; j++)
         {
-            str = std::format(" %17g ", mat[i*cols+j]);
+            str = std::format(" {:17g} ", mat[i*cols+j]);
             strong += str;
         }
 //        std::string str = strong;
@@ -711,7 +711,7 @@ void matrix::display_mat(float const*mat, int rows, int cols, std::string &list)
         strong=" ";
         for(int j=0; j<cols; j++)
         {
-            str = std::format(" %17g ", mat[i*cols+j]);
+            str = std::format(" {:17g} ", mat[i*cols+j]);
             strong += str;
         }
 
@@ -743,7 +743,7 @@ void matrix::display_vec(float *vec, int n, bool bHorizontal, std::string &list)
     if(!bHorizontal)
     {
         for(int i=0; i<n; i++)
-            list += std::format("\t%17g", double(vec[i]));
+            list += std::format("\t{:17g}", double(vec[i]));
     }
     else
     {
@@ -1298,7 +1298,7 @@ void listArray(double *array, int size, std::string &list)
 {
     list.clear();
     for(int i=0; i<size; i++)
-        list += std::format("\t%17g", array[i]);
+        list += std::format("\t{:17g}", array[i]);
 }
 
 
@@ -1306,7 +1306,7 @@ void matrix::listArray(const std::vector<double> &array, std::string &list)
 {
     list.clear();
     for(unsigned int i=0; i<array.size(); i++)
-        list += std::format("\t%17g", array.at(i));
+        list += std::format("\t{:17g}", array.at(i));
 }
 
 
@@ -1316,7 +1316,7 @@ void matrix::listArrays(std::vector<double> const &array1, std::vector<double> c
     int maxsize = std::min(int(array1.size()), int(array2.size()));
     for(int i=0; i<maxsize; i++)
     {
-        list += std::format("\t%17g  \t%17g  ", array1.at(i), array2.at(i));
+        list += std::format("\t{:17g}  \t{:17g}  ", array1.at(i), array2.at(i));
     }
 }
 
@@ -1328,7 +1328,7 @@ void matrix::listArrays(std::vector<double> const &array1, std::vector<double> c
     maxsize = std::min(maxsize, int(array3.size()));
     for(int i=0; i<maxsize; i++)
     {
-        list += std::format("\t%17g  \t%17g  \t%17g", array1.at(i), array2.at(i), array3.at(i));
+        list += std::format("\t{:17g}  \t{:17g}  \t{:17g}", array1.at(i), array2.at(i), array3.at(i));
     }
 }
 
@@ -1338,7 +1338,7 @@ void matrix::listArrays(const std::vector<float> &array1, const std::vector<floa
     list.clear();
     for(unsigned int i=0; i<array1.size(); i++)
     {
-        list += std::format("\t%17g  \t%17g  ", double(array1.at(i)), double(array2.at(i)));
+        list += std::format("\t{:17g}  \t{:17g}  ", double(array1.at(i)), double(array2.at(i)));
     }
 }
 

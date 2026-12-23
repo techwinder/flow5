@@ -278,19 +278,19 @@ void BoatPolar::getProperties(std::string &props, xfl::enumTextFileType filetype
     strong = "Analysis variables:";
     PolarProps += strong + "\n";
 
-    strong = "V_boat:  "+ std::format("%5.1f, %5.1f", m_VBtMin*Units::mstoUnit(), m_VBtMax*Units::mstoUnit());
+    strong = "V_boat:  "+ std::format("{:5.1f}, {:5.1f}", m_VBtMin*Units::mstoUnit(), m_VBtMax*Units::mstoUnit());
     PolarProps += frontspacer + strong + speedlab+ "\n";
 
-    strong = "TWS_inf: "+std::format("%5.1f, %5.1f", m_TWSMin*Units::mstoUnit(), m_TWSMax*Units::mstoUnit());
+    strong = "TWS_inf: "+std::format("{:5.1f}, {:5.1f}", m_TWSMin*Units::mstoUnit(), m_TWSMax*Units::mstoUnit());
     PolarProps += frontspacer + strong + speedlab+ "\n";
 
-    strong = "TWA:     "+std::format("%5.1f, %5.1f", m_TWAMin, m_TWAMax);
+    strong = "TWA:     "+std::format("{:5.1f}, {:5.1f}", m_TWAMin, m_TWAMax);
     PolarProps += frontspacer + strong + DEGstr + EOLstr;
 
-    strong = "Phi:     "+std::format("%5.1f, %5.1f", m_PhiMin, m_PhiMax);
+    strong = "Phi:     "+std::format("{:5.1f}, {:5.1f}", m_PhiMin, m_PhiMax);
     PolarProps += frontspacer + strong + DEGstr + EOLstr;
 
-    strong = "Ry:      "+std::format("%5.1f, %5.1f", m_RyMin, m_RyMax);
+    strong = "Ry:      "+std::format("{:5.1f}, {:5.1f}", m_RyMin, m_RyMax);
     PolarProps += frontspacer + strong + DEGstr + EOLstr;
 
     for(unsigned int is=0; is<m_SailAngleMin.size();is++)
@@ -299,7 +299,7 @@ void BoatPolar::getProperties(std::string &props, xfl::enumTextFileType filetype
         if(!pBoat) break;
         Sail *pSail = pBoat->sail(is);
         if(!pSail) break;
-        strong = " = "+std::format("%5.1f, %5.1f", m_SailAngleMin[is], m_SailAngleMax[is]);
+        strong = " = "+std::format("{:5.1f}, {:5.1f}", m_SailAngleMin[is], m_SailAngleMax[is]);
         PolarProps += frontspacer+ pSail->name() + strong + " "+ DEGstr + EOLstr;
     }
 

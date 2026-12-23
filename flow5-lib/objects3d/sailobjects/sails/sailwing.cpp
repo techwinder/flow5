@@ -685,7 +685,7 @@ void SailWing::computeChords()
         }
     }
 
-    //    for(int i=0; i<m_SpanResFF.m_StripArea.size(); i++) qDebug(" {:3d} %15.7f", i, m_SpanResFF.m_StripArea.at(i));
+    //    for(int i=0; i<m_SpanResFF.m_StripArea.size(); i++) qDebug(" {:3d} {:15.7f}", i, m_SpanResFF.m_StripArea.at(i));
     // prepare results arrays
     m_SpanResFF.resizeResults(m_NStation);
 

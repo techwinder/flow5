@@ -1103,14 +1103,14 @@ void PlanePolar::getProperties(std::string &props, Plane const *pPlane) const
     }
     else if(isFixedaoaPolar())
     {
-        strong  = ALPHAstr + " =" + std::format(" %.2f", alphaSpec());
+        strong  = ALPHAstr + " =" + std::format(" {:7.2f}", alphaSpec());
         PolarProps += strong +DEGstr+ EOLstr;
     }
     else if(isBetaPolar())
     {
         strong  = ALPHAstr + " =" + std::format(" {:7.2f}", alphaSpec());
         PolarProps += strong +DEGstr+ EOLstr;
-        strong  = "V" + INFstr + "   =" + std::format(" %9.2g", velocity()*speedunit);
+        strong  = "V" + INFstr + "   =" + std::format(" {:9.2g}", velocity()*speedunit);
         PolarProps += strong + speedlab+ EOLstr;
     }
 

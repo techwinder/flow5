@@ -897,7 +897,7 @@ void P3Analysis::forces(double const *Mu3, double const *Sigma3, double alpha, d
 
                 int idxM = p3.index();
                 double GammaStrip = -(Mu3[3*idxM+1] + Mu3[3*idxM+2])/2.0 *4.0*PI;
-                //qDebug("m={:3d}  %13.5f  %13.5f  %13.5f  %13.5f", m, GammaStrip, Wg.x, Wg.y, Wg.z);
+                //qDebug("m={:3d}  {:13.5f}  {:13.5f}  {:13.5f}  {:13.5f}", m, GammaStrip, Wg.x, Wg.y, Wg.z);
 
                 Wg += VInf.at(i3);
 
@@ -1249,7 +1249,7 @@ bool P3Analysis::computeTrimmedConditions(double mass, Vector3d const &CoG, doub
         u0 = -100.0;
         std::string strong;
         strong = "        Found a negative lift for " + ALPHAstr;
-        strong = std::format("=%.5f", alphaeq) + DEGstr;
+        strong = std::format("={:.5f}", alphaeq) + DEGstr;
         strong = ".... skipping the angle...\n";
         m_bWarning = true;
         traceStdLog("\n"+strong);
