@@ -136,7 +136,8 @@ class FL5LIB_EXPORT PanelAnalysis
 
 
         virtual void testResults(double alpha, double beta, double QInf) const = 0;
-        virtual void testNeumann(double const *mu, double const *sigma, Vector3d const &V0, Vector3d const &Omega) {(void)mu; (void)sigma; (void)V0; (void)Omega;}
+        virtual void testNeumann(int index, const double *mu, const double *sigma, Vector3d const &V0, Vector3d const &Omega) const = 0;
+        virtual void testNeumann(double const *mu, double const *sigma, Vector3d const &V0, Vector3d const &Omega) const = 0;
 
         static void setMaxThreadCount(int maxthreads) {s_MaxThreads=maxthreads;}
         static void setDoublePrecision(bool bDouble) {s_bDoublePrecision=bDouble;}

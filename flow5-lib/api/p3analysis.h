@@ -122,6 +122,8 @@ class FL5LIB_EXPORT P3Analysis : public PanelAnalysis
         void trailingWakePoint(const Panel3 *pWakePanel, Vector3d &left, Vector3d &right) const;
         void trailingWakePanels(const Panel3 *pWakePanel, Panel3 &p3WU, Panel3 &p3WD) const;
 
+        void testNeumann(int index, const double *mu, const double *sigma, Vector3d const &V0, Vector3d const &Omega) const override;
+        void testNeumann(const double *mu, const double *sigma, Vector3d const &V0, Vector3d const &Omega) const override;
 
 
     protected:

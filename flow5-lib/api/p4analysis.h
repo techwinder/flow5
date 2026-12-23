@@ -152,8 +152,8 @@ class FL5LIB_EXPORT P4Analysis : public PanelAnalysis
         void setQuadMesh(QuadMesh const &quadmesh);
 
         void testResults(double alpha, double beta, double QInf) const override;
-        void testNeumann(int i4, const double *mu, const double *sigma, Vector3d const &V0, Vector3d const &Omega);
-        void testNeumann(const double *mu, const double *sigma, Vector3d const &V0, Vector3d const &Omega) override;
+        void testNeumann(int index, const double *mu, const double *sigma, Vector3d const &V0, Vector3d const &Omega) const override;
+        void testNeumann(const double *mu, const double *sigma, Vector3d const &V0, Vector3d const &Omega) const override;
 
     private:
         // Quad analysis mesh variables

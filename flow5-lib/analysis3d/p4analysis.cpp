@@ -2219,13 +2219,13 @@ void P4Analysis::testResults(double alpha, double beta, double QInf) const
 }
 
 
-void P4Analysis::testNeumann(int i4, double const *mu, double const *sigma, Vector3d const &V0, Vector3d const &Omega)
+void P4Analysis::testNeumann(int index, double const *mu, double const *sigma, Vector3d const &V0, Vector3d const &Omega) const
 {
     Vector3d Vinduced;
     Vector3d VInf, Vel;
     Vector3d CoG =  m_pPolar3d->CoG();
 
-    Panel4 const &p4 = m_Panel4.at(i4);
+    Panel4 const &p4 = m_Panel4.at(index);
     Vector3d pt = p4.ctrlPt(m_pPolar3d->isVLM());
     Vector3d CGM = (pt-CoG);
     VInf =  V0 + CGM * Omega;
@@ -2255,7 +2255,7 @@ void P4Analysis::testNeumann(int i4, double const *mu, double const *sigma, Vect
 }
 
 
-void P4Analysis::testNeumann(double const *mu, double const *sigma, Vector3d const &V0, Vector3d const &Omega)
+void P4Analysis::testNeumann(double const *mu, double const *sigma, Vector3d const &V0, Vector3d const &Omega) const
 {
     Vector3d Vinduced;
     Vector3d VPanel;

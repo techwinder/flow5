@@ -1401,5 +1401,56 @@ void P3Analysis::combineLocalVelocities(double alpha, double beta, std::vector<V
 }
 
 
+void P3Analysis::testNeumann(int index, double const *mu, double const *sigma, Vector3d const &V0, Vector3d const &Omega) const
+{
+    if(index<0 || index>=nPanels()) return;
+
+    Vector3d VInf, Vel;
+    Vector3d CoG =  m_pPolar3d->CoG();
+
+    Panel3 const &p3 = m_Panel3.at(index);
+    Vector3d const pt = p3.CoG();
+    Vector3d CGM = (pt-CoG);
+    VInf =  V0 + CGM * Omega;
+
+    std::cout << "        z        Vn \n";
+
+    double Z=0.001;
+    int n = 50;
+    for(int id=0; id<n; id++)
+    {
+        double tau = double(id)/double(n-1);
+        double d   = -Z + 2.0*tau*Z;
+        Vector3d C = pt+ p3.normal() * d;
+        //Vector3d C = L * (1.0-tau) + T * tau;
+
+        getVelocityVector(C, mu, sigma, Vel, 0.02, false, false);
+        Vel += VInf;
+        std::cout << std::format(" {:13g}  {:13g}", tau, Vel.dot(p3.normal()))<< EOLstr;
+    }
+
+    std::cout << "__________________\n" << std::endl;
+}
+
+
+void P3Analysis::testNeumann(double const *mu, double const *sigma, Vector3d const &V0, Vector3d const &Omega) const
+{
+    Vector3d Vinduced;
+    Vector3d VPanel;
+    Vector3d CoG =  m_pPolar3d->CoG();
+
+    for(int i4=0; i4<nPanels(); i4++)
+    {
+        Panel3 const &p3 = m_Panel3.at(i4);
+        Vector3d pt = p3.CoG();
+
+        getVelocityVector(pt, mu, sigma, Vinduced, Vortex::coreRadius(), false, true);
+        Vector3d CGM = (pt-CoG);
+        VPanel  =  V0 + CGM * Omega;
+        VPanel += Vinduced;
+        std::cout << std::format("Vn[{:3d}] = {:17.9e}\n", i4, VPanel.dot(p3.normal()));
+    }
+    std::cout << "__________________\n" << std::endl;
+}
 
 
