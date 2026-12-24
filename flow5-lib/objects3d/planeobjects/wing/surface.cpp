@@ -137,6 +137,7 @@ void Surface::copy(Surface const &aSurface)
     m_bIsRightSurf     = aSurface.m_bIsRightSurf;
     m_bIsCenterSurf    = aSurface.m_bIsCenterSurf;
     m_bJoinRight       = aSurface.m_bJoinRight;
+    m_rootMidTEClipped = aSurface.m_rootMidTEClipped;
     m_bIsInSymPlane    = aSurface.m_bIsInSymPlane;
     m_bClosedLeftSide  = aSurface.m_bClosedLeftSide;
     m_bClosedRightSide = aSurface.m_bClosedRightSide;
@@ -669,6 +670,7 @@ void Surface::setFlap()
  */
 void Surface::makeSideNodes(Fuse const*pTranslatedFuse)
 {
+    m_rootMidTEClipped = false;
     Vector3d V = m_Normal * m_NormalA;
     Vector3d U = (m_TA - m_LA).normalized();
     double sindA = -V.dot(U);
@@ -787,6 +789,7 @@ void Surface::makeSideNodeTask(int l, Fuse const *pTranslatedFuse, double xRelA,
             if(d0<d1)
             {
                 m_SideB[l] = I;
+                if(l==0) m_rootMidTEClipped = true;
                 m_bJoinRight = false;
             }
         }
@@ -819,6 +822,7 @@ void Surface::makeSideNodeTask(int l, Fuse const *pTranslatedFuse, double xRelA,
             if(I.distanceTo(m_SideB.at(l))<m_SideA.at(l).distanceTo(m_SideB.at(l)))
             {
                 m_SideA[l]=I;
+                if(l==0) m_rootMidTEClipped = true;
             }
         }
         if(pTranslatedFuse->intersectFuse(m_SideB_Bot.at(l), m_SideA_Bot.at(l), I, true))
@@ -1341,6 +1345,8 @@ void Surface::makeTriPanels(std::vector<Panel3> &panel3list, std::vector<Node> &
                 p3D.setIndex(ip3start++);
                 p3D.m_bIsInSymPlane  = m_bIsInSymPlane;
                 p3D.m_bIsLeftWingPanel  = m_bIsLeftSurf;
+                p3D.setRootWakeOrigin(side==xfl::MIDSURFACE && l==0 && m_rootMidTEClipped &&
+                                      (m_bIsLeftSurf ? k==m_NYPanels-1 : k==0));
                 if(p3D.isTrailing())
                 {
                     if     (side==xfl::BOTSURFACE)

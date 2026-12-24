@@ -256,11 +256,13 @@ void P3UniAnalysis::makeLocalVelocities(std::vector<double> const &uRHS, std::ve
         localvel[1].reset();
         localvel[2].reset();
 
-        if(p3.neighbourCount()<1)
+        int N=0;
+        for(int edge=0; edge<3; ++edge) if(gradientNeighbour(p3,edge)>=0) ++N;
+        if(N<1)
         {
             //            assert(false); // should never occur; each panel has at least one neighbour - except for messy STL meshes
         }
-        else if (p3.neighbourCount()<=1)  // one
+        else if (N==1)
         {
             // one neighbour
             // local velocities are later set equal to that of the neighbour panel
@@ -272,9 +274,8 @@ void P3UniAnalysis::makeLocalVelocities(std::vector<double> const &uRHS, std::ve
             // Calculate the plane best fitting these 3 or 4 doublet values
             // First value is the panel's doublet density at its CoG
 
-            int N = p3.neighbourCount();
             assert(N>=2 && N<=3);
-            int rows = 1 + p3.neighbourCount();
+            int rows = 1 + N;
             std::vector<double> A(rows*3);
             std::vector<double> Mu(rows*3);
 
@@ -290,7 +291,7 @@ void P3UniAnalysis::makeLocalVelocities(std::vector<double> const &uRHS, std::ve
             int m=1;
             for(int in=0; in<3; in++)
             {
-                int i3n = p3.neighbour(in);
+                int i3n = gradientNeighbour(p3,in);
                 if(i3n>=0)
                 {
                     // get a reference to the neighbour panel
@@ -325,7 +326,7 @@ void P3UniAnalysis::makeLocalVelocities(std::vector<double> const &uRHS, std::ve
                     m++;
                 }
             }
-            assert(m==p3.neighbourCount()+1);
+            assert(m==N+1);
 
             if(N==2)
             {
@@ -445,9 +446,9 @@ void P3UniAnalysis::makeLocalVelocities(std::vector<double> const &uRHS, std::ve
         for(int k=0; k<3; k++)
         {
             // the neighbour can be at any of the three edges - find it
-            if(p3.neighbour(k)>=0)
+            if(gradientNeighbour(p3,k)>=0)
             {
-                in = p3.neighbour(k);
+                in = gradientNeighbour(p3,k);
                 break;
             }
         }
