@@ -777,8 +777,6 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
     if(m_pPolar3d->isQuadMethod())
     {
         mup = m_cRHS.data();
-        computeOnBodyCp(u0, VInf, UVLocal, UCp);
-        forces(mup, Sigma.data()+6*N, UCp.data(), u0, alpha, beta, CoG, bFuseMi, VField.at(6), Force0, Moment0);
     }
     else if(m_pPolar3d->isTriangleMethod())
     {
@@ -792,9 +790,9 @@ void PanelAnalysis::computeTranslationDerivatives(double alphaeq, double u0, Vec
             mup = m_cRHS.data();
         }
 
-        computeOnBodyCp(u0, VInf, UVLocal, UCp);
-        forces(mup, Sigma.data()+6*N, UCp.data(), u0, alpha, beta, CoG, bFuseMi, VField.at(6), Force0, Moment0);
     }
+    computeOnBodyCp(u0, VInf, UVLocal, UCp);
+    forces(mup, Sigma.data()+6*N, UCp.data(), u0, alpha, beta, CoG, bFuseMi, VField.at(6), Force0, Moment0);
 
     //________________________________________________
     // 1st ORDER STABILITY DERIVATIVES
@@ -1059,10 +1057,12 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
         combineUnitRHS(VmRHS, V0, js*(-rotationrate));
         combineUnitRHS(WmRHS, V0, ks*(-rotationrate));
     }
-    /*    if(m_pPolar3d->isPanel4Method())
+
+/*    if(m_pPolar3d->isPanel4Method())
     {
         testNeumann(UpRHS.data(), Sigma.data()+0*N, V0, is*  rotationrate);
         testNeumann(UmRHS.data(), Sigma.data()+3*N, V0, is*(-rotationrate));
+        testNeumann(14, UpRHS.data(), Sigma.data()+0*N, V0, is*  rotationrate);
     }*/
 
     //________________________________________________
@@ -1126,9 +1126,6 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
         computeOnBodyCp(u0, VField.at(3), UmVLocal, UmCp);
         forces(mum, Sigma.data()+3*N, UmCp.data(), u0, alphaeq, beta, CoG, bFuseMi, VField.at(3), Forcem, Momentm);
     }
-
-//    std::cout << std::format("Mp = {:17.9g} {:17.9g} {:17.9g}", Momentp.x, Momentp.y, Momentp.z) << std::endl;
-//    std::cout << std::format("Mm = {:17.9g} {:17.9g} {:17.9g}", Momentm.x, Momentm.y, Momentm.z) << std::endl;
 
     if(bCentralDerivatives)
     {

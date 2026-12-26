@@ -565,7 +565,7 @@ void P4Analysis::getDoubletPotential(Vector3d const &C, bool bSelf, Panel4 const
 {
     if(p4.isMidPanel())
     {
-        VLMGetVortexInfluence(p4, C, &phi, nullptr, bIncludingBoundVortex, m_pPolar3d->TrefftzDistance());
+        VLMGetVortexInfluence(p4, C, &phi, nullptr, bIncludingBoundVortex, m_pPolar3d->TrefftzDistance(), coreradius);
 //        phi = 0.0;
     }
     else
@@ -592,7 +592,7 @@ void P4Analysis::getDoubletVelocity(Vector3d const &C, Panel4 const &p4, Vector3
 {
     if(m_pPolar3d->isVLM() && p4.isMidPanel())
     {
-        VLMGetVortexInfluence(p4, C, nullptr, &V, bIncludingBoundVortex, m_pPolar3d->TrefftzDistance());
+        VLMGetVortexInfluence(p4, C, nullptr, &V, bIncludingBoundVortex, m_pPolar3d->TrefftzDistance(), coreradius);
     }
     else
     {
@@ -610,7 +610,7 @@ void P4Analysis::getDoubletVelocity(Vector3d const &C, Panel4 const &p4, Vector3
 
         if(m_pPolar3d->isVLM() && p4.isMidPanel())
         {
-            VLMGetVortexInfluence(p4, CG, nullptr, &VG, bIncludingBoundVortex, m_pPolar3d->TrefftzDistance());
+            VLMGetVortexInfluence(p4, CG, nullptr, &VG, bIncludingBoundVortex, m_pPolar3d->TrefftzDistance(), coreradius);
         }
         else
         {
@@ -896,7 +896,7 @@ double P4Analysis::getPotential(Vector3d const &C, double const *mu, double cons
 * @param bIncludingBound true if the influence of the bound vector should be included. Not necessary in the case of a far-field evaluation.
 */
 void P4Analysis::VLMGetVortexInfluence(Panel4 const &p4, Vector3d const &C, double *phi, Vector3d *V,
-                                       bool bIncludingBoundVortex, double fardist) const
+                                       bool bIncludingBoundVortex, double fardist, double coreradius) const
 {
     if(!m_pPolar3d) return;
     Vector3d AA1, BB1, VT;
@@ -910,7 +910,7 @@ void P4Analysis::VLMGetVortexInfluence(Panel4 const &p4, Vector3d const &C, doub
     if(m_pPolar3d->isVLM1())
     {
         // get the horseshoe vortex's influence
-        if(V)   objects::VLMCmnVelocity(p4.m_VA, p4.m_VB, C, *V, bIncludingBoundVortex, fardist);
+        if(V)   objects::VLMCmnVelocity(p4.m_VA, p4.m_VB, C, *V, bIncludingBoundVortex, fardist, coreradius);
         if(phi)
         {
             // Create far field points
@@ -921,7 +921,7 @@ void P4Analysis::VLMGetVortexInfluence(Panel4 const &p4, Vector3d const &C, doub
             FarB.x = p4.m_VB.x +  fardist;
             FarB.y = p4.m_VB.y;
             FarB.z = p4.m_VB.z;// + (Far_x-B.x) * tan(m_Alpha*PI/180.0);
-            objects::VLMQmnPotential(p4.m_VA, p4.m_VB, FarA, FarB, C, *phi);
+            objects::VLMQmnPotential(p4.m_VA, p4.m_VB, FarA, FarB, C, *phi, coreradius);
         }
     }
     else
@@ -931,8 +931,8 @@ void P4Analysis::VLMGetVortexInfluence(Panel4 const &p4, Vector3d const &C, doub
         {
             if(bIncludingBoundVortex)
             {
-                if(V)   objects::VLMQmnVelocity( p4.m_VA, p4.m_VB, m_Panel4.at( p-1).m_VA, m_Panel4.at(p-1).m_VB, C, *V);
-                if(phi) objects::VLMQmnPotential(p4.m_VA, p4.m_VB, m_Panel4.at( p-1).m_VA, m_Panel4.at(p-1).m_VB, C, *phi);
+                if(V)   objects::VLMQmnVelocity( p4.m_VA, p4.m_VB, m_Panel4.at( p-1).m_VA, m_Panel4.at(p-1).m_VB, C, *V, coreradius);
+                if(phi) objects::VLMQmnPotential(p4.m_VA, p4.m_VB, m_Panel4.at( p-1).m_VA, m_Panel4.at(p-1).m_VB, C, *phi, coreradius);
             }
         }
         else // is trailing
@@ -954,8 +954,8 @@ void P4Analysis::VLMGetVortexInfluence(Panel4 const &p4, Vector3d const &C, doub
             // get the quad vortex's influence
             if (bIncludingBoundVortex)
             {
-                if(phi) objects::VLMQmnPotential(p4.m_VA, p4.m_VB, AA1, BB1, C, *phi);
-                if(V)   objects::VLMQmnVelocity( p4.m_VA, p4.m_VB, AA1, BB1, C, *V);
+                if(phi) objects::VLMQmnPotential(p4.m_VA, p4.m_VB, AA1, BB1, C, *phi, coreradius);
+                if(V)   objects::VLMQmnVelocity( p4.m_VA, p4.m_VB, AA1, BB1, C, *V, coreradius);
             }
 
             if(!m_pPolar3d->bVortonWake())
@@ -963,7 +963,7 @@ void P4Analysis::VLMGetVortexInfluence(Panel4 const &p4, Vector3d const &C, doub
                 // add a trailing horseshoe vortex's influence to simulate the wake
                 if(V)
                 {
-                    objects::VLMCmnVelocity(AA1,BB1,C,VT,bIncludingBoundVortex, fardist);
+                    objects::VLMCmnVelocity(AA1,BB1,C,VT,bIncludingBoundVortex, fardist, coreradius);
                     V->x += VT.x;
                     V->y += VT.y;
                     V->z += VT.z;
@@ -979,7 +979,7 @@ void P4Analysis::VLMGetVortexInfluence(Panel4 const &p4, Vector3d const &C, doub
                     FarB.y = BB1.y;
                     FarB.z = BB1.z;// + (Far_x-B.x) * tan(m_Alpha*PI/180.0);
                     double phiT = 0;
-                    objects::VLMQmnPotential(AA1, BB1, FarA, FarB, C, phiT);
+                    objects::VLMQmnPotential(AA1, BB1, FarA, FarB, C, phiT, coreradius);
                     *phi += phiT;
                 }
             }
@@ -1105,7 +1105,8 @@ void P4Analysis::forces(double const *Mu, double const *Sigma, double const *Cp,
     }
 
     //On-Body moment
-    Vector3d VLocal, ForcePt;
+    Vector3d ForcePt;
+    Vector3d V_induced;
     Moment.set(0.0,0.0,0.0);
 
     std::vector<Vector3d> VInduced(nPanels());
@@ -1142,13 +1143,13 @@ void P4Analysis::forces(double const *Mu, double const *Sigma, double const *Cp,
         }
         else
         {
-            Velocity += VInduced.at(i4);
+            // Option 1: use velocity at the control point
+            V_induced = VInduced.at(i4);
 
-            // use velocity at vortex position to match AVL's Cnp
-            //            Vector3d V_induced;
-            //            getVelocityVector(p4.vortexPosition(), Mu4, nullptr, V_induced, Vortex::coreRadius(), false);
-            //            getVelocityVector(p4.ctrlPt(true), Mu4, nullptr, V_induced, Vortex::coreRadius(), false);
-            //            Velocity += V_induced;
+            // Option 2: use velocity at bound vortex position to recover AVL's Cnp
+//            getVelocityVector(p4.vortexPosition(), Mu, nullptr, V_induced, Vortex::coreRadius(), false);
+
+            Velocity += V_induced;
 
             // sanity check: normal component should be 0 within single precision
             // std::cout << std::format("P4_{:3d}: Vn={:11g}  |V|={:11g}", p4.index(), Velocity.dot(p4.normal()), Velocity.norm()) << std::endl;
@@ -1556,6 +1557,7 @@ void P4Analysis::trefftzDrag(int nPanels, double QInf, double alpha, double beta
                 stripforce.set(0,0,0);
                 assert(p4.isMidPanel());
                 int pp = i4;
+                SpanResFF.m_Gamma[m] = 0.0;
 
                 getVelocityVector(C, Mu4, Sigma4, Wg, Vortex::coreRadius(), true, bMultiThreaded);
 
@@ -1613,6 +1615,7 @@ void P4Analysis::trefftzDrag(int nPanels, double QInf, double alpha, double beta
 
 
                 int pp = i4;
+                SpanResFF.m_Gamma[m] = 0.0;
                 do
                 {
                     // VLM1 horseshoe vortices: the spanwise bound vortices do not cancel each other.
@@ -2238,15 +2241,15 @@ void P4Analysis::testNeumann(int index, double const *mu, double const *sigma, V
     for(int id=0; id<n; id++)
     {
         double tau = double(id)/double(n-1);
-        // double d   = -Z + 2.0*tau*Z;
-        //        Vector3d C = p4.ctrlPt(true)+ p4.normal() * d;
-        //        Vector3d C = p4.CoG()+ p4.normal() * d;
-        //        Vector3d C = p4.vortexPosition()+ p4.normal() * d;
-        Vector3d C = L * (1.0-tau) + T * tau;
+        double d   = -Z + 2.0*tau*Z;
+//        Vector3d C = p4.ctrlPt(true)+ p4.normal() * d;
+        Vector3d C = p4.CoG()+ p4.normal() * d;
+//        Vector3d C = p4.vortexPosition()+ p4.normal() * d;
+//        Vector3d C = L * (1.0-tau) + T * tau;
 
         getVelocityVector(C, mu, sigma, Vel, 0.02, false, false);
         Vel += VInf;
-        std::cout << std::format(" {:13g}  {:13g}", tau, Vel.dot(p4.normal()))<< EOLstr;
+        std::cout << std::format(" {:13g}  {:13g}", d, Vel.dot(p4.normal()))<< EOLstr;
     }
 
     std::cout << "__________________\n" << std::endl;

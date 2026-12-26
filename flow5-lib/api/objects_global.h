@@ -60,9 +60,9 @@ namespace objects
     FL5LIB_EXPORT int AVLSpacing(xfl::enumDistribution distrib);
 
 
-    FL5LIB_EXPORT void VLMCmnVelocity(Vector3d const &A, Vector3d const &B, Vector3d const &C, Vector3d &V, bool bAll, double fardist);
-    FL5LIB_EXPORT void VLMQmnVelocity(Vector3d const &LA, Vector3d const &LB, Vector3d const &TA, Vector3d const &TB, Vector3d const &C, Vector3d &V);
-    FL5LIB_EXPORT void VLMQmnPotential(Vector3d const &LA, Vector3d const &LB, Vector3d const &TA, Vector3d const &TB, Vector3d const &C, double &phi);
+    FL5LIB_EXPORT void VLMCmnVelocity(Vector3d const &A, Vector3d const &B, Vector3d const &C, Vector3d &V, bool bAll, double fardist, double coreradius);
+    FL5LIB_EXPORT void VLMQmnVelocity(Vector3d const &LA, Vector3d const &LB, Vector3d const &TA, Vector3d const &TB, Vector3d const &C, Vector3d &V, double coreradius);
+    FL5LIB_EXPORT void VLMQmnPotential(Vector3d const &LA, Vector3d const &LB, Vector3d const &TA, Vector3d const &TB, Vector3d const &C, double &phi, double coreradius);
 }
 
 
