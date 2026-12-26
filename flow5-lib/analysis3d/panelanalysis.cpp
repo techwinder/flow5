@@ -111,9 +111,9 @@ bool PanelAnalysis::allocateMatrix(int N)
             m_Vij_x.resize(size2);
             m_Vij_y.resize(size2);
             m_Vij_z.resize(size2);
-            std::fill(m_Vij_x.begin(), m_Vij_x.end(), 0);
-            std::fill(m_Vij_y.begin(), m_Vij_y.end(), 0);
-            std::fill(m_Vij_z.begin(), m_Vij_z.end(), 0);
+            std::fill(m_Vij_x.begin(), m_Vij_x.end(), 0.0f);
+            std::fill(m_Vij_y.begin(), m_Vij_y.end(), 0.0f);
+            std::fill(m_Vij_z.begin(), m_Vij_z.end(), 0.0f);
 
             megabytes += double(3* size2 * sizeof(float))/1024.0/1024.0;
         }

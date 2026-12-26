@@ -414,7 +414,7 @@ bool PlaneTask::initializeTask()
     strange += std::format("Matrix size = {:d}\n\n",  m_pPA->matSize());
     traceStdLog(strange);
 
-    unsigned int memsize = 0;
+    size_t memsize = 0;
     memsize += m_pPA->m_aijd.size()  * sizeof(double);
     memsize += m_pPA->m_aijf.size()  * sizeof(float);
     memsize += m_pPA->m_ipiv.size()  * sizeof(int);
