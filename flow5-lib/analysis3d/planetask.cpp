@@ -459,7 +459,7 @@ void PlaneTask::allocatePlaneResultArrays()
         m_SpanDistFF[0].resizeResults(m_pPlane->nStations());
 
     }
- }
+}
 
 
  void PlaneTask::setObjects(Plane *pPlane, PlanePolar *pPlPolar)
@@ -2458,7 +2458,6 @@ void PlaneTask::computeControlDerivatives(double t7ctrl, double alphaeq, double 
         // make node vertex array
         // only needed for triuniform method to align with TriLinAnalysis
         std::vector<double> cRHSVertex;
-        std::vector<double> UCp;
 
         double *muc = nullptr;
         Vector3d CoG = m_pPlPolar->CoGCtrl(t7ctrl);

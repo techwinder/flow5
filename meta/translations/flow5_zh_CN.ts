@@ -164,208 +164,208 @@
 <context>
     <name>Analysis3dSettings</name>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="79"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="76"/>
         <source>3d analysis advanced settings</source>
         <translation>3D 分析高级设置</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="127"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="126"/>
         <source>Max. number of operating points/analysis=</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="129"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="128"/>
         <source>&lt;p&gt;Defines the maximum number of operating points to be calculated in a single run.Intended as a safety limit to prevent excessively lengthy analyses.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="133"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="132"/>
         <source>Keep analysis window opened on errors</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="135"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="134"/>
         <source>&lt;p&gt;Ignore wing surfaces with span width &amp;lt;&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="138"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="137"/>
         <source>&lt;p&gt;Wing surfaces with span width less than this value will be ignored in the mesh operation.&lt;br&gt;This is to allow the definition of duplicate sections at a given span positions.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="142"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="141"/>
         <source>Far field factor=</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="144"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="143"/>
         <source>&lt;p&gt;RFF is the far-field radius factor used in the evaluation of influence coefficients. If the evaluation point is at a distance greater than  RFF &amp;times; panel_size, then the panel is considered to be a point source or point doublet with strength = area &amp;times; density.&lt;br&gt;This reduces significantly the computation times at the expense of precision. Practically, the difference is in the order of 0.5% at RFF=7.&lt;br&gt;RFF=10 is the recommended value.&lt;br&gt;Cf. Report NASA 4023 for a more detailed explanation.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="170"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="201"/>
         <source>Number of spanwise stations=</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="171"/>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="283"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="202"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="314"/>
         <source>Relaxation factor=</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="172"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="203"/>
         <source>&lt;p&gt;&amp;alpha; precision=&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="173"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="204"/>
         <source>Maximum iterations=</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="202"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="233"/>
         <source>Vortex position=</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="203"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="234"/>
         <source>Control point position=</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="228"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="259"/>
         <source>Order of 2d Gaussian quadrature for triangle scalar products=</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="258"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="289"/>
         <source>Matrix float precision:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="259"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="290"/>
         <source>Single precision, 4 bytes/value</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="260"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="291"/>
         <source>Double precision, 8 bytes/value (recommended)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="261"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="292"/>
         <source>&lt;p&gt;This defines with what precision the influence matrix will be stored. Single precision will use half the memory required for double precision. Accuracy of the results may also be reduced by a few percent.&lt;br&gt;Use single precision only for large calculations where memory allocation may be an issue.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="284"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="315"/>
         <source>Virtual twist precision=</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="285"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="316"/>
         <source>Max. iterations=</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="290"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="321"/>
         <source>&lt;p&gt;The relaxation factor is a multiplier applied to the increase of virtual twist at each viscous iteration. At low Reynolds numbers, convergence may be improved by reducing this coefficient to a value less than 1.The coefficient should always be greater than zero and less than 1.&lt;br&gt;Recommendation: 0.3 &lt; relax &lt; 0.7&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="298"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="329"/>
         <source>&lt;p&gt;This parameter controls the maximum acceptable error for virtual twist. Convergence is achieved if the max. increase of virtual twist from one viscous iteration to the next is less than this value.&lt;br&gt;Recommendation: 0.01&amp;deg;&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="305"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="336"/>
         <source>&lt;p&gt;This parameter sets the maximum number of viscous iterations.&lt;br&gt;Recommendation: max. iter = 30&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="309"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="340"/>
         <source>Initialize the virtual twist at each new operating point calculation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="310"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="341"/>
         <source>&lt;p&gt;If activated the virtual twist will be set to 0 when starting the calculation of a new operating point. Otherwise the iterations will start with the virtual twist from the previous converged operating point.&lt;br&gt;Recommendation: do not activate&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="442"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="473"/>
         <source>Wind</source>
         <translation type="unfinished">风</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="468"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="499"/>
         <source>Display</source>
         <translation type="unfinished">显示</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="473"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="504"/>
         <source>&lt;p&gt;The frame in which the geometry is defined, and which is displayed by default in all 3d views. It is defined such that:&lt;ul&gt;  &lt;li&gt;the x-axis lies in a horizontal plane and points backwards&lt;/li&gt;  &lt;li&gt;the y-axis lies in a horizontal plane and points to the right&lt;/li&gt;&lt;/ul&gt;The geometric axes are a case of body axes i.e. they move with the body, as if painted on.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="481"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="512"/>
         <source>&lt;p&gt; The frame such that&lt;ul&gt;  &lt;li&gt;the x-axis is aligned with the wind direction&lt;/li&gt;  &lt;li&gt;the z-axis lies in the x-z plane  and points upwards&lt;/li&gt;&lt;/ul&gt;&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="488"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="519"/>
         <source>&lt;p&gt;The frame in which the stability derivatives are calculated.&lt;br&gt;It is defined such that:&lt;ul&gt;  &lt;li&gt;the x-axis is rotated from the geometry x-axis by an angle 180&amp;deg; - &amp;alpha; around the geometry y-axis; i.e. it points forward&lt;/li&gt;  &lt;li&gt;the y-axis lies in a horizontal plane and points to the right; it is identical to the geometric y-axis&lt;/li&gt;&lt;/ul&gt;The stability axes are a case of body axes i.e. they move with the body, as if painted on. This is an assumption required for the calculation of stability modes.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="499"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="530"/>
         <source>Geometry axes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="502"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="533"/>
         <source>Wind axes</source>
         <translation type="unfinished">风轴</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="505"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="536"/>
         <source>Stability axes</source>
         <translation type="unfinished">稳定轴</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="551"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="582"/>
         <source>Common</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="554"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="585"/>
         <source>3d linear panels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="555"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="586"/>
         <source>Solver</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="556"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="587"/>
         <source>Viscous loop</source>
         <translation type="unfinished">粘性循环</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="557"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="588"/>
         <source>Vortex</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="558"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="589"/>
         <source>Vorton wake</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="559"/>
+        <location filename="../../flow5-app/modules/xplane/analysis/analysis3dsettings.cpp" line="590"/>
         <source>Axes</source>
         <translation type="unfinished">轴</translation>
     </message>
@@ -378,62 +378,62 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="76"/>
+        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="81"/>
         <source>Start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="77"/>
+        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="82"/>
         <source>End</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="155"/>
+        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="160"/>
         <source>Copy</source>
         <translation type="unfinished">复制</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="158"/>
+        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="163"/>
         <source>Paste</source>
         <translation type="unfinished">粘贴</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="162"/>
+        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="167"/>
         <source>Activate/de-activate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="164"/>
+        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="169"/>
         <source>De-activate all</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="165"/>
+        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="170"/>
         <source>Move up</source>
         <translation type="unfinished">上移</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="166"/>
+        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="171"/>
         <source>Move down</source>
         <translation type="unfinished">下移</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="167"/>
+        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="172"/>
         <source>Duplicate</source>
         <translation type="unfinished">复制</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="168"/>
+        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="173"/>
         <source>Delete</source>
         <translation type="unfinished">删除</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="169"/>
+        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="174"/>
         <source>Insert before</source>
         <translation type="unfinished">在前插入</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="170"/>
+        <location filename="../../flow5-app/interfaces/controls/analysisrangetable.cpp" line="175"/>
         <source>Insert after</source>
         <translation type="unfinished">在后插入</translation>
     </message>
@@ -604,7 +604,7 @@ Select the analyses to duplicate</source>
     <message>
         <location filename="../../flow5-app/modules/xdirect/analysis/batchmeshdlg.cpp" line="140"/>
         <source>Mach</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">马赫数</translation>
     </message>
     <message>
         <location filename="../../flow5-app/modules/xdirect/analysis/batchmeshdlg.cpp" line="141"/>
@@ -967,148 +967,148 @@ Select the analyses to duplicate</source>
 <context>
     <name>BoatDlg</name>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="106"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="105"/>
         <source>Boat editor</source>
         <translation>船艇编辑器</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="144"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="143"/>
         <source>Enter the boat&apos;s name</source>
         <translation>输入船艇名称</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="146"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="145"/>
         <source>Use this field to enter a short text to describe the boat</source>
         <translation>在此输入描述船艇的简短文本</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="164"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="163"/>
         <source>Sail definition</source>
         <translation>帆定义</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="168"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="167"/>
         <source>Add sail</source>
         <translation>添加帆</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="170"/>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="233"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="169"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="232"/>
         <source>Actions...</source>
         <translation>操作...</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="172"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="171"/>
         <source>NURBS type sail</source>
         <translation>NURBS 类型帆</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="174"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="173"/>
         <source>BSpline</source>
         <translation>B 样条</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="176"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="175"/>
         <source>Bezier</source>
         <translation>贝塞尔</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="178"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="177"/>
         <source>points</source>
         <translation>点</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="180"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="179"/>
         <source>cubic</source>
         <translation>三次</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="182"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="181"/>
         <source>Thick wing type sail</source>
         <translation>厚翼型帆</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="184"/>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="241"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="183"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="240"/>
         <source>from other boat</source>
         <translation>从其他船艇</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="185"/>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="243"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="184"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="242"/>
         <source>from XML file</source>
         <translation>从 XML 文件</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="186"/>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="245"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="185"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="244"/>
         <source>from STL file</source>
         <translation>从 STL 文件</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="187"/>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="244"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="186"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="243"/>
         <source>from CAD file</source>
         <translation>从 CAD 文件</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="201"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="200"/>
         <source>Spline type sail</source>
         <translation>样条类型帆</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="227"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="226"/>
         <source>Hull definition</source>
         <translation>船体定义</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="232"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="231"/>
         <source>Add hull</source>
         <translation>添加船体</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="236"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="235"/>
         <source>flat quads type</source>
         <translation>平坦四边形类型</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="238"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="237"/>
         <source>NURBS type</source>
         <translation>NURBS 类型</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="242"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="241"/>
         <source>Select an existing hull from another boat</source>
         <translation>从另一艘船选择现有船体</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="261"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="260"/>
         <source>&lt;p&gt;WARNING:&lt;br&gt;Hulls should only be included if fully emerged as in the case of the AC75.&lt;br&gt;Hull/water and hull/sail intersections are IGNORED.&lt;/p&gt;</source>
         <translation>&lt;p&gt;警告：&lt;br&gt;只有在像AC75这样完全浮出水面的情况下才应包含船体。&lt;br&gt;船体/水面和船体/帆的交叉将被忽略。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="272"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="271"/>
         <source>Sails</source>
         <translation>帆</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="273"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="272"/>
         <source>Hulls</source>
         <translation>船体</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="575"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="574"/>
         <source>3d light options</source>
         <translation>3D 灯光选项</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="679"/>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="1228"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="678"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="1227"/>
         <source>Warning</source>
         <translation type="unfinished">警告</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="1594"/>
+        <location filename="../../flow5-app/interfaces/editors/boatedit/boatdlg.cpp" line="1593"/>
         <source>Question</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1398,17 +1398,17 @@ Select the analyses to duplicate</source>
 <context>
     <name>CPTableView</name>
     <message>
-        <location filename="../../flow5-app/interfaces/widgets/customwts/cptableview.cpp" line="269"/>
+        <location filename="../../flow5-app/interfaces/widgets/customwts/cptableview.cpp" line="265"/>
         <source>Copy</source>
         <translation>复制</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/widgets/customwts/cptableview.cpp" line="272"/>
+        <location filename="../../flow5-app/interfaces/widgets/customwts/cptableview.cpp" line="268"/>
         <source>Paste</source>
         <translation>粘贴</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/widgets/customwts/cptableview.cpp" line="280"/>
+        <location filename="../../flow5-app/interfaces/widgets/customwts/cptableview.cpp" line="276"/>
         <source>context menu</source>
         <translation>上下文菜单</translation>
     </message>
@@ -1785,12 +1785,7 @@ Select the analyses to duplicate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/poppctrls/flowctrls.cpp" line="249"/>
-        <source>Flow lines style:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../flow5-app/interfaces/controls/poppctrls/flowctrls.cpp" line="264"/>
+        <location filename="../../flow5-app/interfaces/controls/poppctrls/flowctrls.cpp" line="252"/>
         <source>FPS</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5356,144 +5351,144 @@ Ctrl+B 编辑第一机身</translation>
 <context>
     <name>PlaneSTLDlg</name>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="67"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="65"/>
         <source>STL plane editor</source>
         <translation>STL 飞机编辑器</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="88"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="86"/>
         <source>Ref. area:</source>
         <translation>参考面积：</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="89"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="87"/>
         <source>Ref. span:</source>
         <translation>参考翼展：</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="90"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="88"/>
         <source>Ref. chord:</source>
         <translation>参考弦长：</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="119"/>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="185"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="117"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="183"/>
         <source>&lt;p&gt;&amp;deg;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&amp;deg;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="125"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="123"/>
         <source>Translate X</source>
         <translation>平移 X</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="126"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="124"/>
         <source>Translate Y</source>
         <translation>平移 Y</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="127"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="125"/>
         <source>Translate Z</source>
         <translation>平移 Z</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="128"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="126"/>
         <source>Rotate X</source>
         <translation>旋转 X</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="129"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="127"/>
         <source>Rotate Y</source>
         <translation>旋转 Y</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="130"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="128"/>
         <source>Rotate Z</source>
         <translation>旋转 Z</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="131"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="129"/>
         <source>Scale</source>
         <translation>缩放</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="161"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="159"/>
         <source>Mesh actions</source>
         <translation>网格操作</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="163"/>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="268"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="161"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="266"/>
         <source>Mesh</source>
         <translation>网格</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="165"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="163"/>
         <source>Rebuild mesh from STL triangles</source>
         <translation>从 STL 三角形重建网格</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="182"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="180"/>
         <source>Max. T.E. angle for guesses:</source>
         <translation>猜测后缘的最大角度：</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="183"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="181"/>
         <source>Guess T.E.</source>
         <translation>猜测后缘</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="187"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="185"/>
         <source>Top panels</source>
         <translation>顶部面板</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="189"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="187"/>
         <source>Bottom panels</source>
         <translation>底部面板</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="191"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="189"/>
         <source>Guess opposite</source>
         <translation>猜测对面</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="194"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="192"/>
         <source>Check T.E.</source>
         <translation>检查后缘</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="201"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="199"/>
         <source>Automatic detection:</source>
         <translation>自动检测:</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="204"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="202"/>
         <source>Manual selection:</source>
         <translation>手动选择:</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="209"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="207"/>
         <source>Verification:</source>
         <translation>验证:</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="228"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="226"/>
         <source>Meta-data</source>
         <translation>元数据</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="229"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="227"/>
         <source>Transformations</source>
         <translation>变换</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="230"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="228"/>
         <source>Mesh and trailing edges</source>
         <translation>网格和后缘</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="264"/>
+        <location filename="../../flow5-app/interfaces/editors/planeedit/planestldlg.cpp" line="262"/>
         <source>context menu</source>
         <translation>上下文菜单</translation>
     </message>
@@ -6365,14 +6360,14 @@ Ctrl+B 编辑第一机身</translation>
     </message>
     <message>
         <location filename="../../flow5-app/options/prefsdlg.cpp" line="205"/>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="687"/>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="727"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="690"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="730"/>
         <source>Background</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../flow5-app/options/prefsdlg.cpp" line="213"/>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="683"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="686"/>
         <source>Fonts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6483,115 +6478,115 @@ use preferably a fix-spaced font&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="512"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="513"/>
         <source>Text colour</source>
         <translation>文本颜色</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="628"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="631"/>
         <source>Application</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="648"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="651"/>
         <source>Save, load, export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="652"/>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="713"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="655"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="716"/>
         <source>General</source>
         <translation type="unfinished">常规</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="656"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="659"/>
         <source>Directories</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="660"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="663"/>
         <source>Export options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="664"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="667"/>
         <source>Foil to SVG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="668"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="671"/>
         <source>Operating points</source>
         <translation type="unfinished">操作点</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="674"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="677"/>
         <source>Units</source>
         <translation type="unfinished">单位</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="679"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="682"/>
         <source>Graphs</source>
         <translation type="unfinished">图表</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="691"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="694"/>
         <source>Padding</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="699"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="702"/>
         <source>Curves</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="703"/>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="739"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="706"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="742"/>
         <source>Other</source>
         <translation type="unfinished">其他</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="709"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="712"/>
         <source>2d views</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="717"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="720"/>
         <source>Axes and grids</source>
         <translation type="unfinished">坐标轴和网格</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="723"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="726"/>
         <source>3d views</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="731"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="734"/>
         <source>Colours</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="735"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="738"/>
         <source>Tessellation</source>
         <translation type="unfinished">曲面细分</translation>
     </message>
     <message>
         <location filename="../../flow5-app/options/prefsdlg.cpp" line="327"/>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="745"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="748"/>
         <source>Multithreading</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="749"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="752"/>
         <source>Option</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="957"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="960"/>
         <source>Language</source>
         <translation>语言</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/options/prefsdlg.cpp" line="957"/>
+        <location filename="../../flow5-app/options/prefsdlg.cpp" line="960"/>
         <source>The change will take effect after restarting the application.</source>
         <translation>更改将在重启应用程序后生效。</translation>
     </message>
@@ -7983,32 +7978,32 @@ use preferably a fix-spaced font&lt;/p&gt;</source>
 <context>
     <name>StlReaderDlg</name>
     <message>
-        <location filename="../../flow5-app/core/stlreaderdlg.cpp" line="53"/>
+        <location filename="../../flow5-app/interfaces/exchange/stlreaderdlg.cpp" line="53"/>
         <source>External mesh reader</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/core/stlreaderdlg.cpp" line="62"/>
+        <location filename="../../flow5-app/interfaces/exchange/stlreaderdlg.cpp" line="62"/>
         <source>Length unit with which to read the file</source>
         <translation>读取文件时使用的长度单位</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/core/stlreaderdlg.cpp" line="70"/>
+        <location filename="../../flow5-app/interfaces/exchange/stlreaderdlg.cpp" line="70"/>
         <source>Select the length unit to read the STL file</source>
         <translation>选择读取STL文件的长度单位</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/core/stlreaderdlg.cpp" line="72"/>
+        <location filename="../../flow5-app/interfaces/exchange/stlreaderdlg.cpp" line="72"/>
         <source>Tolerance on node position:</source>
         <translation>节点位置容差:</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/core/stlreaderdlg.cpp" line="87"/>
+        <location filename="../../flow5-app/interfaces/exchange/stlreaderdlg.cpp" line="87"/>
         <source>Import mesh file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/core/stlreaderdlg.cpp" line="189"/>
+        <location filename="../../flow5-app/interfaces/exchange/stlreaderdlg.cpp" line="189"/>
         <source>Starting import process
 </source>
         <translation>开始导入过程
@@ -8038,62 +8033,57 @@ use preferably a fix-spaced font&lt;/p&gt;</source>
         <translation type="unfinished">总长度：</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="123"/>
-        <source>Style</source>
-        <translation type="unfinished">样式</translation>
-    </message>
-    <message>
-        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="125"/>
-        <source>Use wing or sail colour</source>
+        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="80"/>
+        <source>&lt;p&gt;Adjust the total number of segments, the initial segment length and the geometric progression factor to get the desired streamline length. Note that if necessary, the 1st segment&apos;s length will be adjusted so that the streamline&apos;s length does not exceed the polar&apos;s total wake length.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="133"/>
+        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="121"/>
         <source>Start streamlines at</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="144"/>
+        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="132"/>
         <source>T.E.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="145"/>
+        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="133"/>
         <source>Y-Line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="146"/>
+        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="134"/>
         <source>Z-Line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="159"/>
+        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="147"/>
         <source>&lt;p&gt;Defines the offset from the trailing edge of the streamline&apos;s starting point. Numerical issues occur if the offset is zero in both X and Z directions due to the singularity of the velocity field at the panel edges.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="207"/>
+        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="195"/>
         <source>Nbr. of streamlines:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="208"/>
+        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="196"/>
         <source>Increment:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="213"/>
+        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="199"/>
         <source>&lt;p&gt;Defines the number of strealines to be drawn along the Y or Z line&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="215"/>
+        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="201"/>
         <source>&lt;p&gt;Defines the distance between the starting points of two adjacent streamlines along the Y or Z directions&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="231"/>
+        <location filename="../../flow5-app/interfaces/controls/poppctrls/streamlinesctrls.cpp" line="217"/>
         <source>Apply</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8621,429 +8611,429 @@ use preferably a fix-spaced font&lt;/p&gt;</source>
         <translation>3d 样式</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="240"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="239"/>
         <source>Select an image from a file:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="328"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="327"/>
         <source>Default colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="332"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="331"/>
         <source>Background image</source>
         <translation type="unfinished">背景图像</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="403"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="402"/>
         <source>Colour settings</source>
         <translation>颜色设置</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="409"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="408"/>
         <source>Geometry</source>
         <translation>几何</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="410"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="409"/>
         <source>Mesh</source>
         <translation>网格</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="411"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="410"/>
         <source>Vortons</source>
         <translation>涡元</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="416"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="415"/>
         <source>Results</source>
         <translation>结果</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="417"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="416"/>
         <source>Selected</source>
         <translation>已选</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="418"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="417"/>
         <source>Highlighted</source>
         <translation>高亮</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="419"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="418"/>
         <source>Axes</source>
         <translation>轴</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="422"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="421"/>
         <source>Geometry outline</source>
         <translation>几何轮廓</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="423"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="422"/>
         <source>Transitions</source>
         <translation>转捩</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="426"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="425"/>
         <source>Moments</source>
         <translation>力矩</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="427"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="426"/>
         <source>Induced drag</source>
         <translation>诱导阻力</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="428"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="427"/>
         <source>Viscous drag</source>
         <translation>粘性阻力</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="429"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="428"/>
         <source>Velocity vectors</source>
         <translation>速度矢量</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="430"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="429"/>
         <source>Streamlines</source>
         <translation>流线</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="431"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="430"/>
         <source>Flow lines</source>
         <translation>流线</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="432"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="431"/>
         <source>Masses</source>
         <translation>质量</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="433"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="432"/>
         <source>Panel outline</source>
         <translation>面板轮廓</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="434"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="433"/>
         <source>Fuse panels:</source>
         <translation>机身面板:</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="435"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="434"/>
         <source>Wing panels:</source>
         <translation>机翼面板:</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="436"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="435"/>
         <source>Flap panels:</source>
         <translation>襟翼面板:</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="437"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="436"/>
         <source>Wake panels:</source>
         <translation>尾流面板:</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="457"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="456"/>
         <source>Use wing colour</source>
         <translation>使用机翼颜色</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="461"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="460"/>
         <source>Use background color for mesh panels</source>
         <translation>对网格面板使用背景颜色</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="438"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="437"/>
         <source>Colour:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="439"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="438"/>
         <source>Radius:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="440"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="439"/>
         <source>% viewport width</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="560"/>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="571"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="559"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="570"/>
         <source>Ground/Water</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="575"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="574"/>
         <source>x-length</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="576"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="575"/>
         <source>y-width</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="599"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="598"/>
         <source>&lt;p&gt;Note: This is only a visual help feature.&lt;br&gt;The actual ground surface used in the analysis extends to infinity.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="606"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="605"/>
         <source>Colour map</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="612"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="611"/>
         <source>Gradient colours:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="626"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="625"/>
         <source>Nbr. of isobars (trilinear only):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="644"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="643"/>
         <source>Tessellation</source>
         <translation type="unfinished">曲面细分</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="657"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="656"/>
         <source>&lt;p&gt;Increase the number of points to improve the tessellation of the surfaces.&lt;br&gt;This may increase the loading times and also slow down the display on low-end graphic cards.&lt;br&gt;Reload required to take effect.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="686"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="685"/>
         <source>&lt;p&gt;The defaults will apply to new parts only.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1391"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1390"/>
         <source>Open image file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1412"/>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1421"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1411"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1420"/>
         <source>Colour</source>
         <translation type="unfinished">颜色</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="653"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="652"/>
         <source>Ruled surfaces</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="320"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="319"/>
         <source>Background</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="329"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="328"/>
         <source>&lt;p&gt;Uses the background color defined for the application&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="330"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="329"/>
         <source>Gradient</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="331"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="330"/>
         <source>&lt;p&gt;Fills the background with a 2-colours gradient&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="333"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="332"/>
         <source>&lt;p&gt;Fills the background with an image loaded from a file;&lt;br&gt;the image is scaled to fill the background&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="351"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="350"/>
         <source>Start:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="352"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="351"/>
         <source>End:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="358"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="357"/>
         <source>Angle =</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="381"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="380"/>
         <source>Select file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="420"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="419"/>
         <source>Stability axes</source>
         <translation type="unfinished">稳定轴</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="421"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="420"/>
         <source>Wind axes</source>
         <translation type="unfinished">风轴</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="424"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="423"/>
         <source>Lift</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="425"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="424"/>
         <source>Forces</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="669"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="668"/>
         <source>Wing chordwise direction:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="670"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="669"/>
         <source>Body axial direction:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="671"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="670"/>
         <source>Body hoop direction:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="672"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="671"/>
         <source>Sail x-direction:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="673"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="672"/>
         <source>Sail z-direction:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="682"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="681"/>
         <source>Gmsh tessellation defaults for fuselages and sails</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="701"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="700"/>
         <source>Other</source>
         <translation type="unfinished">其他</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="707"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="706"/>
         <source>Enable mouse animations</source>
         <translation type="unfinished">启用鼠标动画</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="709"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="708"/>
         <source>&lt;p&gt;Defines the damping of the animation at each frame update.&lt;br&gt;Set to 0 for perpetual movement.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="716"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="715"/>
         <source>Animate view transitions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="718"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="717"/>
         <source>&lt;p&gt;Defines the duration of animations in ms&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="725"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="724"/>
         <source>Arcball radius:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="726"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="725"/>
         <source>% view width</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="728"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="727"/>
         <source>&lt;p&gt;The radius of the arcball as a percentage of the view&apos;s width&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="734"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="733"/>
         <source>Auto z-rotation incremental angle:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="742"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="741"/>
         <source>Auto adjust 3d scale</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="743"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="742"/>
         <source>&lt;p&gt;Automatically adjust the 3d scale to fit the plane in the display when switching between planes&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="744"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="743"/>
         <source>Enable clip plane</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="745"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="744"/>
         <source>Display reference length</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="746"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="745"/>
         <source>Save viewpoints when exiting 3d views</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="935"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="934"/>
         <source>Mass colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="947"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="946"/>
         <source>Force colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="959"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="958"/>
         <source>Moment colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="971"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="970"/>
         <source>Water colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1004"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1003"/>
         <source>Fuse colour</source>
         <translation type="unfinished">机身颜色</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1016"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1015"/>
         <source>Wing colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1028"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1027"/>
         <source>Flap colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1040"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1039"/>
         <source>Wake colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1052"/>
+        <location filename="../../flow5-app/interfaces/controls/w3dprefs.cpp" line="1051"/>
         <source>Vorton colour</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10181,48 +10171,48 @@ use preferably a fix-spaced font&lt;/p&gt;</source>
 <context>
     <name>XPlane</name>
     <message>
-        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="2359"/>
+        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="2357"/>
         <source>Are you sure you want to delete the plane :
 </source>
         <translation>您确定要删除飞机：
 </translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="2360"/>
-        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="2479"/>
-        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="2508"/>
-        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="3932"/>
+        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="2358"/>
+        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="2477"/>
+        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="2506"/>
+        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="3931"/>
         <source>Question</source>
         <translation>询问</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="2478"/>
+        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="2476"/>
         <source>Are you sure you want to delete the polars associated to :
 </source>
         <translation>您确定要删除关联的极曲线：
 </translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="2507"/>
+        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="2505"/>
         <source>Are you sure you want to delete the polar:
 </source>
         <translation>您确定要删除极曲线：
 </translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="2785"/>
+        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="2783"/>
         <source>&lt;p&gt;The modification will erase all results associated to this plane.&lt;br&gt;Continue?&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="3931"/>
+        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="3930"/>
         <source>Are you sure you want to reset the content of the polar :
 </source>
         <translation>您确定要重置极曲线的内容：
 </translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="5712"/>
+        <location filename="../../flow5-app/modules/xplane/xplane.cpp" line="5711"/>
         <source>Export plane definition to xml file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10953,68 +10943,68 @@ use preferably a fix-spaced font&lt;/p&gt;</source>
         <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="66"/>
         <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="105"/>
         <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="144"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="293"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="324"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="292"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="323"/>
         <source>Context Menu</source>
         <translation>上下文菜单</translation>
     </message>
     <message>
         <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="74"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="622"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="621"/>
         <source>Mesh</source>
         <translation>网格</translation>
     </message>
     <message>
         <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="111"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="567"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="566"/>
         <source>All polars</source>
         <translation>所有极曲线</translation>
     </message>
     <message>
         <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="117"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="267"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="302"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="332"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="266"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="301"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="331"/>
         <source>Graph</source>
         <translation>图表</translation>
     </message>
     <message>
         <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="123"/>
         <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="167"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="277"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="308"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="338"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="367"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="386"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="405"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="424"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="485"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="276"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="307"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="337"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="366"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="385"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="404"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="423"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="484"/>
         <source>Export</source>
         <translation>导出</translation>
     </message>
     <message>
         <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="146"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="465"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="464"/>
         <source>Active plane</source>
         <translation>当前飞机</translation>
     </message>
     <message>
         <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="176"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="494"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="493"/>
         <source>Analyses</source>
         <translation>分析</translation>
     </message>
     <message>
         <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="191"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="509"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="508"/>
         <source>Associated polars</source>
         <translation>关联极曲线</translation>
     </message>
     <message>
         <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="201"/>
         <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="224"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="518"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="547"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="517"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="546"/>
         <source>Associated operating points</source>
         <translation>关联操作点</translation>
     </message>
@@ -11026,76 +11016,76 @@ use preferably a fix-spaced font&lt;/p&gt;</source>
     </message>
     <message>
         <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="233"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="248"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="556"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="583"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="247"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="555"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="582"/>
         <source>Export data</source>
         <translation>导出数据</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="245"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="580"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="244"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="579"/>
         <source>Active operating point</source>
         <translation>当前操作点</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="258"/>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="591"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="257"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="590"/>
         <source>Operating points</source>
         <translation>操作点</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="359"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="358"/>
         <source>Wing</source>
         <translation>机翼</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="378"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="377"/>
         <source>Elevator</source>
         <translation>平尾</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="397"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="396"/>
         <source>Fin</source>
         <translation>垂尾</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="416"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="415"/>
         <source>Fuselage</source>
         <translation>机身</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="445"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="444"/>
         <source>&amp;View</source>
         <translation>视图(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="461"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="460"/>
         <source>&amp;Plane</source>
         <translation>飞机(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="526"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="525"/>
         <source>Import</source>
         <translation>导入</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="533"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="532"/>
         <source>&amp;Polars</source>
         <translation>极曲线(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="535"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="534"/>
         <source>Active polar</source>
         <translation>当前极曲线</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="578"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="577"/>
         <source>&amp;Operating point</source>
         <translation>操作点(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="604"/>
+        <location filename="../../flow5-app/modules/xplane/menus/xplanemenus.cpp" line="603"/>
         <source>&amp;Analysis</source>
         <translation>分析(&amp;A)</translation>
     </message>

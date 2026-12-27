@@ -235,20 +235,13 @@ macx {
     QMAKE_BUNDLE_DATA += flow5-io-lib
 
     #-------------OPENCASCADE -----------------
-    # INCLUDEPATH += /opt/homebrew/Cellar/opencascade/7.9.3_1/include/opencascade
-    # LIBS += -L/opt/homebrew/Cellar/opencascade/7.9.3_1/lib
-    INCLUDEPATH += /usr/local/include/opencascade
-    LIBS += -L/usr/local/lib
-
+    LIBS += -L/opt/homebrew/Cellar/opencascade/8.0.2/lib
+    INCLUDEPATH += /opt/homebrew/Cellar/opencascade/8.0.2/include/opencascade
 
     #_____________GMSH__________________
-    # INCLUDEPATH += /opt/homebrew/Cellar/gmsh/4.15.2/include
-    # LIBS += -L/opt/homebrew/Cellar/gmsh/4.15.2/lib
-    INCLUDEPATH += /usr/local/include/
+    LIBS += -L/opt/homebrew/Cellar/gmsh/5.0.0_1/lib
+    INCLUDEPATH += /opt/homebrew/Cellar/gmsh/5.0.0_1/include
     LIBS += -lgmsh
-
-
-
 
     #-------------vecLib -----------------
     DEFINES += ACCELERATE_NEW_LAPACK

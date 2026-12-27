@@ -23,11 +23,12 @@
                 <br>
                 <br>
                 <h3>
-                    flow5 v7.59, December, 2026
+                    flow5 v7.59, December 27, 2026
                 </h3>
                 <ul>
                     <li>General
                         <ul>
+                            <li>updated the macOS package with gmsh 5.0.0 and OpenCascade 8.0.2</li>
                         </ul>
                     </li>
                     <li>Modelling/Meshing
@@ -42,7 +43,8 @@
                         <ul>
                             <li>fixed <a href="https://github.com/techwinder/flow5/issues/126">issue #126</a> which caused to use and inconsistent coordinate frame in plane T6 calculations</li>
                             <li>fixed <a href="https://github.com/techwinder/flow5/issues/127">issue #127</a> which improves the accuracy of stability derivatives
-                            in the case of the VLM by including the contribution of the induced velocity to the calculation of vortex force</li>
+                            in the case of the VLM by including the contribution of the induced velocity to the calculation of vortex force;
+                            this has been an opportunity to update <a href="https://flow5.tech/docs/flow5_doc/Validation/Stability.html">the benchmarking against AVL</li>
                             <li>merged <a href="https://github.com/techwinder/flow5/pull/139">pull request #139</a>;
                                 this PR adds an option to compute stability derivatives using forward differences in addition to the existing central differences method</li>                        </ul>
                     </li>
