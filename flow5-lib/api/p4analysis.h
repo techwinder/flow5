@@ -32,7 +32,6 @@
 #include <panel4.h>
 #include <panelanalysis.h>
 #include <quadmesh.h>
-#include <quadmesh.h>
 #include <spandistribs.h>
 #include <trimesh.h>
 #include <vector3d.h>
@@ -91,7 +90,7 @@ class FL5LIB_EXPORT P4Analysis : public PanelAnalysis
         void getVelocityVector(Vector3d const &C,double const *Mu, double const *Sigma, Vector3d &VT, double coreradius,
                                bool bWakeOnly, bool bMultiThread=true) const override;
 
-        void VLMGetVortexInfluence(const Panel4 &pPanel, Vector3d const &C, double *phi, Vector3d *V, bool bIncludingBound, double fardist) const;
+        void VLMGetVortexInfluence(const Panel4 &pPanel, Vector3d const &C, double *phi, Vector3d *V, bool bIncludingBound, double fardist, double coreradius) const;
 
         void VLMinducedVelocity(double const *gamma, std::vector<Vector3d> &VInduced) const;
 

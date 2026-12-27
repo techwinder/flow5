@@ -252,7 +252,7 @@ int objects::AVLSpacing(xfl::enumDistribution distrib)
  * @param bAll true if the influence of the bound vortex should be evaluated; false for a distant point in the far field.
  */
 void objects::VLMCmnVelocity(Vector3d const &A, Vector3d const &B, Vector3d const &C,
-                            Vector3d &V, bool bAll, double fardist)
+                            Vector3d &V, bool bAll, double fardist, double coreradius)
 {
     Vector3d velseg, Far;
     V.x = 0.0;
@@ -261,7 +261,7 @@ void objects::VLMCmnVelocity(Vector3d const &A, Vector3d const &B, Vector3d cons
 
     if(bAll)
     {
-        velseg = vortexInducedVelocity(A, B, C, Vortex::coreRadius());
+        velseg = vortexInducedVelocity(A, B, C, coreradius);
         V += velseg;
     }
 
@@ -273,7 +273,7 @@ void objects::VLMCmnVelocity(Vector3d const &A, Vector3d const &B, Vector3d cons
     Far.x = A.x +  fardist;
     Far.y = A.y ;
     Far.z = A.z;// + (Far_x-A.x) * tan(m_Alpha*PI/180.0);
-    velseg = vortexInducedVelocity(Far, A, C, Vortex::coreRadius());
+    velseg = vortexInducedVelocity(Far, A, C, coreradius);
     V += velseg;
 
 
@@ -281,7 +281,7 @@ void objects::VLMCmnVelocity(Vector3d const &A, Vector3d const &B, Vector3d cons
     Far.x = B.x +  fardist;
     Far.y = B.y;
     Far.z = B.z;// + (Far_x-B.x) * tan(m_Alpha*PI/180.0);
-    velseg = vortexInducedVelocity(B, Far, C, Vortex::coreRadius());
+    velseg = vortexInducedVelocity(B, Far, C, coreradius);
     V += velseg;
 }
 
@@ -289,17 +289,17 @@ void objects::VLMCmnVelocity(Vector3d const &A, Vector3d const &B, Vector3d cons
 /** No explicit formulation of the potential for a vortex filament.
  * Use instead the equivalence of the vortex ring to a uniform doublet strength panel */
 void objects::VLMQmnPotential(Vector3d const &LA, Vector3d const &LB, Vector3d const &TA, Vector3d const &TB,
-                     Vector3d const &C, double &phi)
+                     Vector3d const &C, double &phi, double coreradius)
 {
     // make a false quad Panel
     Panel4 p4Ring(LA, LB, TA, TB);
 
     // get the induced potential
-    p4Ring.doubletN4023Potential(C, false, phi, Vortex::coreRadius(), true);
+    p4Ring.doubletN4023Potential(C, false, phi, coreradius, true);
 }
 
 
-void objects::VLMQmnVelocity(Vector3d const &LA, Vector3d const &LB, Vector3d const &TA, Vector3d const &TB, Vector3d const &C, Vector3d &V)
+void objects::VLMQmnVelocity(Vector3d const &LA, Vector3d const &LB, Vector3d const &TA, Vector3d const &TB, Vector3d const &C, Vector3d &V, double coreradius)
 {
     Vector3d const m_pR[] = {LB, TB, TA, LA, LB};
     Vector3d velseg;
@@ -309,7 +309,7 @@ void objects::VLMQmnVelocity(Vector3d const &LA, Vector3d const &LB, Vector3d co
 
     for (int i=0; i<4; i++)
     {
-        velseg = vortexInducedVelocity(m_pR[i], m_pR[i+1], C, Vortex::coreRadius());
+        velseg = vortexInducedVelocity(m_pR[i], m_pR[i+1], C, coreradius);
         V+= velseg;
     }
 }

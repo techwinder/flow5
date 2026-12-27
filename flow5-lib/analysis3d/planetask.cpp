@@ -414,7 +414,7 @@ bool PlaneTask::initializeTask()
     strange += std::format("Matrix size = {:d}\n\n",  m_pPA->matSize());
     traceStdLog(strange);
 
-    unsigned int memsize = 0;
+    size_t memsize = 0;
     memsize += m_pPA->m_aijd.size()  * sizeof(double);
     memsize += m_pPA->m_aijf.size()  * sizeof(float);
     memsize += m_pPA->m_ipiv.size()  * sizeof(int);
@@ -2464,15 +2464,15 @@ void PlaneTask::computeControlDerivatives(double t7ctrl, double alphaeq, double 
         Vector3d CoG = m_pPlPolar->CoGCtrl(t7ctrl);
         Vector3d VInf = objects::windDirection(alphaeq, 0.0) * u0;
 
+        std::vector<double> notanrhs(m_pPA->m_cRHS.size());
+        m_pPA->makeLocalVelocities(m_pPA->m_cRHS, notanrhs, notanrhs, m_pPA->m_uVLocal, m_pPA->m_vVLocal, m_pPA->m_wVLocal, objects::windDirection(alphaeq, 0.0));
+
         if(m_pPlPolar->isQuadMethod())
         {
             muc = m_pPA->m_cRHS.data();
-            m_pPA->forces(muc, sigma, UCp.data(), u0, alphaeq, 0.0, CoG, m_pPlPolar->bFuseMi(), VField, Force, Moment);
         }
         else if(m_pPlPolar->isTriangleMethod())
         {
-            std::vector<double> notanrhs(m_pPA->m_cRHS.size());
-            m_pPA->makeLocalVelocities(m_pPA->m_cRHS, notanrhs, notanrhs, m_pPA->m_uVLocal, m_pPA->m_vVLocal, m_pPA->m_wVLocal, objects::windDirection(alphaeq, 0.0));
             if(m_pPlPolar->isTriUniformMethod() && m_pP3A)
             {
                 cRHSVertex.resize(3*N);
@@ -2485,9 +2485,9 @@ void PlaneTask::computeControlDerivatives(double t7ctrl, double alphaeq, double 
             }
 
             std::fill(VField.begin(), VField.end(), VInf);
-            m_pPA->computeOnBodyCp(u0, VField, m_pPA->m_uVLocal, m_pPA->m_Cp);
-            m_pPA->forces(muc, sigma, UCp.data(), u0, alphaeq, 0.0, CoG, m_pPlPolar->bFuseMi(), VField, Force, Moment);
         }
+        m_pPA->computeOnBodyCp(u0, VField, m_pPA->m_uVLocal, m_pPA->m_Cp);
+        m_pPA->forces(muc, sigma, m_pPA->m_Cp.data(), u0, alphaeq, 0.0, CoG, m_pPlPolar->bFuseMi(), VField, Force, Moment);
 
         // make the forward difference with nominal results
         // which gives the stability derivative for a rotation equal to deltaCtrl x gain
