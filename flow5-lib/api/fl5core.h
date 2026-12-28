@@ -29,7 +29,7 @@
 #include <string>
 
 #define MAJOR_VERSION     7
-#define MINOR_VERSION    59
+#define MINOR_VERSION    60
 
 
 namespace fl5
