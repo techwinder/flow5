@@ -25,24 +25,22 @@
 #define _MATH_DEFINES_DEFINED
 
 
-#include <QApplication>
-#include <QScreen>
-#include <QMenuBar>
-#include <QClipboard>
-#include <QToolTip>
-#include <QProcess>
 
-#include <QMessageBox>
-#include <QKeyEvent>
-#include <QToolBar>
-#include <QDockWidget>
 #include <QAction>
-
-
-#include <QStatusBar>
 #include <QApplication>
+#include <QClipboard>
 #include <QDesktopServices>
+#include <QDockWidget>
 #include <QFileDialog>
+#include <QKeyEvent>
+#include <QMenuBar>
+#include <QMessageBox>
+#include <QSaveFile>
+#include <QScreen>
+#include <QStatusBar>
+#include <QToolBar>
+#include <QToolTip>
+
 
 #include <gmsh.h>
 
@@ -2389,13 +2387,7 @@ bool MainFrame::saveProject(const QString &filepath)
     QString PathName(filepath);
     if(PathName.endsWith(".xfl")) PathName = PathName.replace(".xfl", ".fl5");
 
-    QString tempdir = SaveOptions::tempDirName();
-    QFileInfo dirinfo(tempdir);
-    if (!dirinfo.exists() || !dirinfo.isWritable()) tempdir = QDir::tempPath();
-
-    QString backupFileName = tempdir + QDir::separator() + m_ProjectName + ".bak";
-
-    QFile fp(PathName);
+    QSaveFile fp(PathName);
     if (!fp.open(QIODevice::WriteOnly))
     {
         onShowLogWindow(true);
@@ -2404,65 +2396,18 @@ bool MainFrame::saveProject(const QString &filepath)
         onShowLogWindow(true);
         return false;
     }
-    fp.close(); // to authorize removal
-
-
-    // write first to a backup file in the temp directory
-    // if successful, request the OS to copy and overwrite in the destination folder.
-    QFile fpb(backupFileName);
-    if (!fpb.open(QIODevice::WriteOnly))
-    {
-        onShowLogWindow(true);
-        QString strange = "Could not open the temporary file: "+backupFileName+" for writing\n\n";
-        displayMessage(strange, true);
-        onShowLogWindow(true);
-        return false;
-    }
-
-    displayMessage(EOLch + "Saving project "+filepath + EOLch, false);
-
-    QDataStream ar(&fpb);
+    QDataStream ar(&fp);
     FileIO saver;
-    connect(&saver, SIGNAL(displayMessage(QString)), m_pLogMessageDlg, SLOT(onAppendPlainText(QString)));
 
-    bool bSaved = saver.serializeProjectFl5(ar, true);
-
-    if(!bSaved)
+    if (!saver.serializeProjectFl5(ar, true) || !fp.commit())
     {
-        QString strange = "Error saving the project file " + backupFileName;
+        QString strange = "Error saving the project file " + PathName + "\n\n";
         displayMessage(strange, true);
         onShowLogWindow(true);
         return false;
-    }
-    else
-    {
-        if(QFile::remove(PathName))
-        {
-            if(!fpb.copy(PathName))
-            {
-                QString strange = "Error copying the backup file\n" + backupFileName + " to\n"+PathName;
-                displayMessage(strange, true);
-                onShowLogWindow(true);
-                return false;
-            }
-            else
-            {
-                QFile::remove(backupFileName);
-            }
-        }
-        else
-        {
-            QString strange = "Error when saving the file\n" + PathName;
-            strange += "\nA back-up file has been generated in "+backupFileName;
-            displayMessage(strange,true);
-            onShowLogWindow(true);
-            return false;
-        }
     }
 
     m_FilePath = PathName;
-    fpb.close();
-
     saveSettings();
 
     setSavedState(true);
