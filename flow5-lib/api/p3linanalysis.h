@@ -38,7 +38,6 @@ class FL5LIB_EXPORT P3LinAnalysis : public P3Analysis
         bool isTriLinMethod() const override {return true;}
 
         void makeSourceInfluenceMatrix();
-        void sourceToRHS(const std::vector<double> &sigma, std::vector<double> &RHS);
 
     protected:
         void makeMatrixBlock(int iBlock) override;

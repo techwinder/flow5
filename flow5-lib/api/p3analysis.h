@@ -57,8 +57,6 @@ class FL5LIB_EXPORT P3Analysis : public PanelAnalysis
         bool isQuadMethod()     const {return false;}
         bool isTriangleMethod() const {return true;}
 
-//        virtual void makeUnitRHSBlock(int iBlock, double *rhs, Vector3d const &Vel, bool bRot) override = 0;
-
         void releasePanelArrays();
 
         bool hasWarning()  const {return m_bWarning;}
@@ -82,7 +80,7 @@ class FL5LIB_EXPORT P3Analysis : public PanelAnalysis
         bool computeTrimmedConditions(double mass, Vector3d const &CoG, double &alphaeq, double &u0, bool bFuseMi) override;
         int makeWakePanels(Vector3d const &WindDirection, bool bVortonWake) override;
         void scaleResultsToSpeed(double ratio) override;
-        void makeMu(int qrhs) override;
+
         virtual void getDoubletInfluence(Vector3d const &C, Panel3 const &p3, Vector3d *V, double *phi, double coreradius, bool bUseRFF) const;
 
         void combineLocalVelocities(double alpha, double beta, std::vector<Vector3d> &VLocal) const override;

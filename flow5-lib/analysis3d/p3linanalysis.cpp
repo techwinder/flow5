@@ -282,8 +282,8 @@ bool P3LinAnalysis::scalarProductWake(Panel3 const &panel0, int iWake, double *s
 {
     double sum_Left[]={0.0,0.0,0.0};
     double sum_Right[]={0.0,0.0,0.0};
-    double value_Left=0.0, value_Right=0.0;
-    double integrandL=0.0, integrandR=0.0;
+    double value_Left(0), value_Right(0);
+    double integrandL(0), integrandR(0);
     double phiW[]={0.0,0.0,0.0};
     double phiWG[]={0.0,0.0,0.0};
     Vector3d VW[3], VWG[3];
@@ -307,7 +307,7 @@ bool P3LinAnalysis::scalarProductWake(Panel3 const &panel0, int iWake, double *s
         do
         {
             Panel3 const &p3w = m_WakePanel3.at(iWakeinitial);
-//            m_WakePanel3.at(iWakeinitial);
+
             if(m_pPolar3d->bNeumann() || panel0.isMidPanel())
             {
                 p3w.doubletBasisVelocity(ptGlobal, VW, false);
@@ -495,28 +495,6 @@ void P3LinAnalysis::makeRHSBlock(int iBlock, double *RHS, std::vector<Vector3d> 
 
         if(isCancelled()) break;
     }
-}
-
-
-void P3LinAnalysis::sourceToRHS(std::vector<double> const &sigma, std::vector<double> &RHS)
-{
-    int ncols = int(m_Panel3.size());
-    int nrows = 3*int(m_Panel3.size());
-
-    // the source influence matrix is in signle precision to save space, so make the conversions from double to float and vice versa
-    std::vector<float> sig(ncols);
-    std::vector<float> rhs(nrows);
-
-    for(int i=0; i<ncols; i++) sig[i] = float(sigma.at(i));
-//    auto t0 = std::chrono::high_resolution_clock::now();
-//    matVecMult(m_bijf.data(), sig.constData(), rhs.data(), nrows, ncols);
-    matrix::matVecMultLapack(m_bijf.data(), sig.data(), rhs.data(), ncols, nrows, std::thread::hardware_concurrency());
-
-/*    auto t1 = std::chrono::high_resolution_clock::now();
-    auto duration = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
-    qDebug("P3LinAnalysis::sourceToRHS:matmult {:g} ms", double(duration)/1000.0);*/
-
-    for(int i=0; i<nrows; i++) RHS[i] = double(rhs.at(i));
 }
 
 
@@ -879,15 +857,12 @@ void P3LinAnalysis::makeUnitRHSBlock(int iBlock)
 
                 // corrected in v7.09
                 sigma = sourceStrength(p3k.normal(), leverarm_k3*Omx);
-//                for(int ib=0; ib<3; ib++)  m_pRHS[row] -= sigma * SP[ib];
                 for(int ib=0; ib<3; ib++)  m_pRHS[row+ib] -= sigma * SP[ib];
 
                 sigma = sourceStrength(p3k.normal(), leverarm_k3*Omy);
-//               for(int ib=0; ib<3; ib++)  m_qRHS[row] -= sigma * SP[ib];
                 for(int ib=0; ib<3; ib++)  m_qRHS[row+ib] -= sigma * SP[ib];
 
                 sigma = sourceStrength(p3k.normal(), leverarm_k3*Omz);
-//                for(int ib=0; ib<3; ib++)  m_rRHS[row] -= sigma * SP[ib];
                 for(int ib=0; ib<3; ib++)  m_rRHS[row+ib] -= sigma * SP[ib];
             }
         }
@@ -922,7 +897,6 @@ void P3LinAnalysis::makeSourceInfluenceMatrix()
 
         for(int iBlock=0; iBlock<m_nBlocks; iBlock++)
         {
-//            futureSync.addFuture(QtConcurrent::run(&P3LinAnalysis::makeSourceMatrixBlock, this, iBlock));
             threads.push_back(std::thread(&P3LinAnalysis::makeSourceMatrixBlock, this, iBlock));
         }
 
@@ -1105,7 +1079,7 @@ void P3LinAnalysis::testResults(double alpha, double beta, double QInf) const
 
     Vector3d VInf = objects::windDirection(alpha, beta)*QInf;
     Vector3d Vel;
-//    double phi=0;
+
 
     if(m_Panel3.size()<157) return;
 

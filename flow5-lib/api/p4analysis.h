@@ -96,8 +96,6 @@ class FL5LIB_EXPORT P4Analysis : public PanelAnalysis
 
         void forces(double const *Mu, double const *Sigma, double const *Cp, double u0, double alpha, double beta, Vector3d const&CoG, bool bFuseMi, const std::vector<Vector3d> &VInf, Vector3d &Force, Vector3d &Moment) const override;
 
-        void makeMu(int qrhs) override;
-
         int makeWakePanels(Vector3d const &WindDirection, bool bVortonWake) override;
 
         void makeVortons(double dl, double const *Mu4,
@@ -106,8 +104,6 @@ class FL5LIB_EXPORT P4Analysis : public PanelAnalysis
         void makeNegatingVortices(std::vector<Vortex> &negvortices) override;
 
         void rebuildPanelsFromNodes(std::vector<Vector3d> const &node);
-
-        void releasePanelArrays();
 
         void velocityVectorBlock(int iBlock, Vector3d const &C,
                                  Vector3d *VT, const VelBlockData &data) const;

@@ -462,7 +462,6 @@ void PanelAnalysis::makeUnitRHSVectors()
 
         for(int iBlock=0; iBlock<m_nBlocks; iBlock++)
         {
-//            futureSync.addFuture(QtConcurrent::run(&PanelAnalysis::makeUnitRHSBlock, this, iBlock));
             threads.push_back(std::thread(&PanelAnalysis::makeUnitRHSBlock, this, iBlock));
         }
 
@@ -470,7 +469,6 @@ void PanelAnalysis::makeUnitRHSVectors()
         {
             threads[iBlock].join();
         }
-//        std::cout << "PanelAnalysis::makeUnitRHSVectors joined all " << m_nBlocks << " threads" <<std::endl;
     }
     else
     {
@@ -493,7 +491,6 @@ void PanelAnalysis::makeRHS(const std::vector<Vector3d> &VField, std::vector<dou
 
         for(int iBlock=0; iBlock<m_nBlocks; iBlock++)
         {
-//            futureSync.addFuture(QtConcurrent::run(&PanelAnalysis::makeRHSBlock, this, iBlock, RHS.data(), VField, normals));
             threads.push_back(std::thread(&PanelAnalysis::makeRHSBlock, this, iBlock, RHS.data(), VField, normals));
         }
 
@@ -501,7 +498,6 @@ void PanelAnalysis::makeRHS(const std::vector<Vector3d> &VField, std::vector<dou
         {
             threads[iBlock].join();
         }
-//        std::cout << "PanelAnalysis::makeRHS joined all " << m_nBlocks << " threads" <<std::endl;
     }
     else
     {
@@ -519,7 +515,6 @@ void PanelAnalysis::makeRHS(const std::vector<Vector3d> &VField, std::vector<dou
  *     - follow the method described in NASA 4023 eq. (44)
  *    - add the wake's doublet contribution to the matrix
  *    - add the difference in potential at the trailing edge panels to the RHS
- * Only a flat wake is considered. Wake roll-up has been tested but did not prove robust enough for implementation.
  */
 void PanelAnalysis::addWakeContribution()
 {
@@ -544,7 +539,6 @@ void PanelAnalysis::makeWakeContribution()
 
         for(int iBlock=0; iBlock<m_nBlocks; iBlock++)
         {
-//            futureSync.addFuture(QtConcurrent::run(&PanelAnalysis::makeWakeMatrixBlock, this, iBlock));
             threads.push_back(std::thread(&PanelAnalysis::makeWakeMatrixBlock, this, iBlock));
 
         }
@@ -553,8 +547,6 @@ void PanelAnalysis::makeWakeContribution()
         {
             threads[iBlock].join();
         }
-//        std::cout << "PanelAnalysis::makeWakeContribution joined all " << m_nBlocks << " threads" <<std::endl;
-
     }
     else
     {
@@ -586,7 +578,6 @@ void PanelAnalysis::makeRHSVWVelocities(std::vector<Vector3d> &VPW, bool bVLM)
 
             if(iblock==nThreads-1) ilast=nPanels();
 
-//            futureSync.addFuture(QtConcurrent::run(&PanelAnalysis::makeRHSVWVelocitiesBlock, this, ifirst, ilast, bVLM, VPW.data()));
             threads.push_back(std::thread(&PanelAnalysis::makeRHSVWVelocitiesBlock, this, ifirst, ilast, bVLM, VPW.data()));
         }
 
@@ -594,7 +585,6 @@ void PanelAnalysis::makeRHSVWVelocities(std::vector<Vector3d> &VPW, bool bVLM)
         {
             threads[iBlock].join();
         }
-//        std::cout << "PanelAnalysis::makeRHSVWVelocities joined all " << m_nBlocks << " threads" <<std::endl;
 
     }
     else
@@ -1058,13 +1048,6 @@ void PanelAnalysis::computeAngularDerivatives(double alphaeq, double u0, Vector3
         combineUnitRHS(WmRHS, V0, ks*(-rotationrate));
     }
 
-/*    if(m_pPolar3d->isPanel4Method())
-    {
-        testNeumann(UpRHS.data(), Sigma.data()+0*N, V0, is*  rotationrate);
-        testNeumann(UmRHS.data(), Sigma.data()+3*N, V0, is*(-rotationrate));
-        testNeumann(14, UpRHS.data(), Sigma.data()+0*N, V0, is*  rotationrate);
-    }*/
-
     //________________________________________________
     // 1st ORDER STABILITY DERIVATIVES
     double const *mup = nullptr;
@@ -1263,7 +1246,6 @@ void PanelAnalysis::getVortonVelocity(Vector3d const &C, double vtncorelength, V
         std::vector<Vector3d> VRow(nVortonRows());
         for(int iRow=0; iRow<nVortonRows(); iRow++)
         {
-//            futureSync.addFuture(QtConcurrent::run(&PanelAnalysis::getVortonRowVelocity, this, iRow, C, vtncorelength, &VRow[iRow]));
             threads.push_back(std::thread(&PanelAnalysis::getVortonRowVelocity, this, iRow, C, vtncorelength, &VRow[iRow]));
         }
 
@@ -1271,7 +1253,6 @@ void PanelAnalysis::getVortonVelocity(Vector3d const &C, double vtncorelength, V
         {
             threads[iBlock].join();
         }
-        std::cout << "PanelAnalysis::getVortonVelocity joined all " << m_nBlocks << " threads" <<std::endl;
 
         for(unsigned int iRow=0; iRow<VRow.size(); iRow++)
             VelVtn += VRow.at(iRow);
@@ -1358,10 +1339,6 @@ void PanelAnalysis::getVortonVelocityGradient(Vector3d const &C, double *G) cons
             if(vtn.isActive())
             {
                 vtn.velocityGradient(C, vtncoresize, g);
-    //            if(bTrace)  qDebug("  {:13g}  {:13g}  {:13g}  {:13g}  {:13g}  {:13g}  {:13g}  {:13g}  {:13g}", -g[0], g[1], g[2], g[3], g[4], g[5], g[6], g[7], g[8]);
-
-                for(int i=0; i<9; i++) G[i] += g[i];
-    //            if(bTrace)   qDebug("  {:13g}  {:13g}  {:13g}  {:13g}  {:13g}  {:13g}  {:13g}  {:13g}  {:13g}", -G[0], G[1], G[2], G[3], G[4], G[5], G[6], G[7], G[8]);
             }
         }
     }
@@ -1382,12 +1359,10 @@ void PanelAnalysis::vortonDrag(double alpha, double beta, double QInf, int n0, i
     Vector3d winddir = objects::windDirection(alpha, beta);
 
     int iRow = nVortonRows() / 2;
-//    int iRow = nVortonRows() -1;
     Drag.reset();
 
     double vtncorelength = m_pPolar3d->vortonCoreSize()*m_pPolar3d->referenceChordLength();
 
-//    vtncorelength = Vortex::coreRadius();
 
     std::vector<Vorton> const &vorton = m_Vorton.at(iRow);
     int m=0;
@@ -1415,12 +1390,7 @@ void PanelAnalysis::vortonDrag(double alpha, double beta, double QInf, int n0, i
         getVortonVelocity(P, vtncorelength, Wg);
 
         if(iRow!=nVortonRows() -1)  Wg *= 1.0/2.0;
-#ifdef QT_DEBUG
-        s_DebugPts.push_back(P);
-        s_DebugVecs.push_back(Wg*1.0/QInf);
-#endif
-//        s_DebugPts.push_back(P0);
-//        s_DebugVecs.push_back(P1-P0);
+
 
         stripforce = Wg * vortex * SpanResFF.m_Gamma.at(m);   // N/rho
 
@@ -1434,17 +1404,6 @@ void PanelAnalysis::vortonDrag(double alpha, double beta, double QInf, int n0, i
         SpanResFF.m_Vd[m] = Wg;
         SpanResFF.m_Ai[m] = atan2(Wg.dot(vortexN), QInf)*180.0/PI;
 
-#ifdef QT_DEBUG
-//        qDebug("Vg[{:d}]  {:11g}  {:11g}", m, vortex.norm(), Wg.norm());
-
-/*        for(int k=0; k<5; k++)
-        {
-            s = double(k)/5.0;
-            P.set(P0 *(1.0-s) + P1*s);
-            getVortonVelocity(P, vtncorelength, Wg);
-            qDebug(" {:13g}  {:13g}  {:13g}", Wg.x, Wg.y, Wg.z);
-        }*/
-#endif
 
         m++;
 

@@ -63,7 +63,6 @@ bool P4Analysis::initializeAnalysis(Polar3d const *pPolar3d, int nRHS)
         memsize += allocateRHS4(nRHS);
     }
 
-//    memsize += allocateSailResultsArray(nRHS),
     if(memsize<0)
     {
         strange = "Could not allocate memory for panel arrays";
@@ -75,15 +74,6 @@ bool P4Analysis::initializeAnalysis(Polar3d const *pPolar3d, int nRHS)
     m_bMatrixError = false;
 
     return true;
-}
-
-
-void P4Analysis::makeMu(int qrhs)
-{
-    for(int i4=0; i4<nPanels(); i4++)
-    {
-        m_Mu[qrhs*nPanels() +i4] = m_uRHS[i4];
-    }
 }
 
 
@@ -133,7 +123,6 @@ int P4Analysis::allocateRHS4(int nRHS)
     if(size==0) return -1;
     try
     {
-//        m_RHS.resize(size);
         m_Sigma.resize(size);
         m_Mu.resize(size);
         m_Cp.resize(size);
@@ -270,11 +259,6 @@ void P4Analysis::makeMatrixBlock(int iBlock)
                 if(s_bDoublePrecision) m_aijd[i4*N+k4] = d;
                 else                   m_aijf[i4*N+k4] = float(d);
 
-/*                if(!p4i.isMidPanel())
-                {
-                    // thick body with Neumann BC - should always be a T6 polar and a single Opp, no linear combinations
-                    m_uRHS[i4] -=  d*freeStreamPotential(p4k.CoG(), alpha, beta, 1.0);
-                }*/
             }
             else if(m_pPolar3d->bDirichlet())
             {
@@ -297,7 +281,6 @@ void P4Analysis::makeMatrixBlock(int iBlock)
         }
         if(isCancelled()) break;
     }
-//    display_mat(m_aijf.data(), nPanels(), nPanels());
 }
 
 
@@ -522,7 +505,6 @@ void P4Analysis::makeWakeMatrixBlock(int iBlock)
         for(int k4=0; k4<nPanels(); k4++) //for each matrix column
         {
             Panel4 const &p4k = m_Panel4.at(k4);
-//            if(pMatWakeContrib) pMatWakeContrib[i4*Size+pp] = 0.0;
 
             // Is the panel pp shedding a wake?
             if(p4k.isTrailing())
@@ -566,7 +548,6 @@ void P4Analysis::getDoubletPotential(Vector3d const &C, bool bSelf, Panel4 const
     if(p4.isMidPanel())
     {
         VLMGetVortexInfluence(p4, C, &phi, nullptr, bIncludingBoundVortex, m_pPolar3d->TrefftzDistance(), coreradius);
-//        phi = 0.0;
     }
     else
     {
@@ -769,7 +750,7 @@ void P4Analysis::velocityVectorBlock(int iBlock, Vector3d const &C, Vector3d *VT
                 //If so, add the contribution of the wake column shedded by this panel
                 if(p4.isBotPanel()) sign=-1.0; else sign=1.0;
                 int iw4 = p4.iWake();
-//                int irow=0;
+
                 while(iw4>=0 /* && iw4<wakepanel4.size() */)
                 {
                     assert(iw4<nWakePanels());
@@ -782,31 +763,12 @@ void P4Analysis::velocityVectorBlock(int iBlock, Vector3d const &C, Vector3d *VT
                     VT->z += V.z * data.Mu[i4]*sign;
 
                     iw4 = p4w.m_iPD;
-//                    irow++;
                 }
             }
         }
     }
 }
 
-
-/**
- * Make the velocity field induced by the Vorton wake
- * Includes the influence of the cancelling vortices at the wake panels trailing edges
- */
-/*void P4Analysis::makeRHSVWVelocities(std::vector<Vector3d>& VPW, bool bVLM)
-{
-    Vector3d C;
-    for(int p=0; p<nPanels(); p++)
-    {
-        Panel4 const &p4 = m_Panel4.at(p);
-        C.set(p4.ctrlPt(bVLM));
-
-        VPW[p].set(0,0,0);
-
-        getVortonVelocity(C, VPW[p]);
-    }
-}*/
 
 
 /**
@@ -838,8 +800,6 @@ void P4Analysis::getFarFieldVelocity(const Vector3d &C, const std::vector<Panel4
             VR = vortexInducedVelocity(p4.TB(), B, C, coreradius);
             // circulations of each seg are oppposite
             VT +=  VR*(-Mu[i4]);
-
-//if(bTrace) qDebug("  {:3d}  {:13g} ---  {:13g}   {:13g}   {:13g}  ---  {:13g}   {:13g}   {:13g}", i4,  Mu[i4], VL.x, VL.y, VL.z, VR.x, VR.y, VR.z);
         }
     }
     VT *=  4.0*PI;
@@ -872,7 +832,6 @@ double P4Analysis::getPotential(Vector3d const &C, double const *mu, double cons
             //If so, we need to add the contribution of the wake column shedded by this panel
             if(p4.isBotPanel()) sign=-1.0; else sign=1.0;
             int iw4 = p4.iWake();
-//            int irow=0;
             while(iw4>=0)
             {
                 // do not use RFF approximation for wake panels
@@ -880,7 +839,6 @@ double P4Analysis::getPotential(Vector3d const &C, double const *mu, double cons
                 phiT += phi * mu[i4]*sign;
 
                 iw4 = m_WakePanel4.at(iw4).m_iPD;
-//                irow++;
             }
         }
     }
@@ -947,7 +905,7 @@ void P4Analysis::VLMGetVortexInfluence(Panel4 const &p4, Vector3d const &C, doub
 //            double BB1x = p4.m_Node[2].x + (p4.m_Node[2].x-p4.VA.x)/3.0;
 //            BB1.x = p4.m_Node[2].x + (p4.m_Node[2].x-p4.VA.x)/3.0;
              BB1.x = p4.TB().x + (p4.TB().x-p4.m_VB.x)/3.0;
-//             qDebug("  {:13g}  {:13g}", BB1x, BB1.x);
+
             BB1.y = p4.TB().y;
             BB1.z = p4.TB().z;
 
@@ -1081,8 +1039,6 @@ void P4Analysis::forces(double const *Mu, double const *Sigma, double const *Cp,
                 // So divide by 2 to account for this.
                 Wg *= 1.0/2.0;
 
-                //                Wg += VInf.at(i4);
-
                 //induced drag
                 Vector3d dF = Wg * vortex;
                 dF *= Mu[i4];           // N/rho
@@ -1179,8 +1135,8 @@ void P4Analysis::forces(double const *Mu, double const *Sigma, double const *Cp,
 
 void P4Analysis::getDoubletDerivative(int p, double const *Mu, double &Cp, Vector3d &VLocal, Vector3d const &VInf, double VFreeStream) const
 {
-    double DELQ=0, DELP=0;
-    double mu0=0, mu1=0, mu2=0, x0=0, x1=0, x2=0;
+    double DELQ(0), DELP(0);
+    double mu0(0), mu1(0), mu2(0), x0(0), x1(0), x2(0);
 
     Vector3d VTot;//total local panel speed
     Vector3d S2, Sl2;
@@ -1339,7 +1295,6 @@ void P4Analysis::getDoubletDerivative(int p, double const *Mu, double &Cp, Vecto
     if(p4.isTopPanel()) DELP = -DELP; // changed the connection order in v7
 
     //find middle of side 2
-//    S2 = (m_Node[p4.m_iTA] + m_Node[p4.m_iTB])/2.0 - p4.CollPt;
     S2 = (p4.m_Node[1]+p4.m_Node[2])/2.0 - p4.m_CollPt;
 
     //convert to local coordinates
@@ -1466,10 +1421,6 @@ void P4Analysis::inducedForce(int nPanels, double QInf, double alpha, double bet
 void P4Analysis::trefftzDrag(int nPanels, double QInf, double alpha, double beta, int pos,
                                Vector3d &FFForce, SpanDistribs &SpanResFF) const
 {
-//    auto t0 = std::chrono::high_resolution_clock::now();
-
-    // multithreading overhead slows down the calculation > x3
-//    bool bMultiThreaded = s_bMultiThread;
     bool bMultiThreaded = false;
 
 
@@ -1501,16 +1452,13 @@ void P4Analysis::trefftzDrag(int nPanels, double QInf, double alpha, double beta
                 if((p4.isBotPanel()||p4.isMidPanel()))
                 {
                     Panel4 const *p4w = m_WakePanel4.data() + p4.iWake();
-                    // modified in 7.01 beta 09 to use vortex lines rather than wake panels
-    //                C = (p4.TA() + p4.TB())/2.0;
-    //                C += winddir*m_pPolar3d->TrefftzDistance()/2.0;
+
                     // modified in 7.01 beta 12 to use the mid wake point
                     C = midWakePoint(p4w);
 
                     getVelocityVector(C, Mu4, Sigma4, Wg, Vortex::coreRadius(), true, bMultiThreaded);
-    //                getFarFieldVelocity(C, m_Panel4, Mu4, Wg, Vortex::coreRadius());
+
                     Wg *= 1.0/2.0;
-    //                Wg += winddir;
 
                     SpanResFF.m_Vd[m] = Wg;
                     inducedAngle = atan2(Wg.dot(surfacenormal), QInf);
@@ -1539,7 +1487,6 @@ void P4Analysis::trefftzDrag(int nPanels, double QInf, double alpha, double beta
 
                     //____________________________
                     // Project on wind axes
-    //                SpanResFF.m_Cl[m]  = stripforce.dot(surfacenormal) /SpanResFF.stripArea(m);
                     SpanResFF.m_ICd[m] = stripforce.dot(winddir) /SpanResFF.stripArea(m);
                     SpanResFF.m_F[m]  += stripforce * qDyn;                        // N, body axes
                     ForceBodyAxes     += stripforce;                            // N/q
@@ -1557,7 +1504,6 @@ void P4Analysis::trefftzDrag(int nPanels, double QInf, double alpha, double beta
                 stripforce.set(0,0,0);
                 assert(p4.isMidPanel());
                 int pp = i4;
-//                SpanResFF.m_Gamma[m] = 0.0;
 
                 getVelocityVector(C, Mu4, Sigma4, Wg, Vortex::coreRadius(), true, bMultiThreaded);
 
@@ -1565,8 +1511,6 @@ void P4Analysis::trefftzDrag(int nPanels, double QInf, double alpha, double beta
                 // Hence it sees twice the downwash.
                 // So divide by 2 to account for this.
                 Wg *= 1.0/2.0;
-                //                        Wg += winddir;
-
 
                 SpanResFF.m_Vd[m] = Wg;
                 inducedAngle = atan2(Wg.dot(surfacenormal), QInf);
@@ -1615,7 +1559,7 @@ void P4Analysis::trefftzDrag(int nPanels, double QInf, double alpha, double beta
 
 
                 int pp = i4;
-//                SpanResFF.m_Gamma[m] = 0.0;
+
                 do
                 {
                     // VLM1 horseshoe vortices: the spanwise bound vortices do not cancel each other.
@@ -1637,7 +1581,6 @@ void P4Analysis::trefftzDrag(int nPanels, double QInf, double alpha, double beta
                 stripforce *= 2./QInf/QInf; //N/q
                 //____________________________
                 // Project on wind axes
-//                SpanResFF.m_Cl[m]  = stripforce.dot(surfacenormal) /SpanResFF.stripArea(m);
                 SpanResFF.m_ICd[m] = stripforce.dot(winddir) /SpanResFF.stripArea(m);
                 SpanResFF.m_F[m]  += stripforce * qDyn;                        // N, body axes
                 ForceBodyAxes     += stripforce;                           // N/q
@@ -1646,10 +1589,6 @@ void P4Analysis::trefftzDrag(int nPanels, double QInf, double alpha, double beta
         }
     }
     FFForce.set(ForceBodyAxes);    // N/q, body axes
-
-/*    auto t1 = std::chrono::high_resolution_clock::now();
-    auto duration = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
-    qDebug("P4Analysis::trefftzDrag {:g} ms", double(duration)/1000.0);*/
 }
 
 
@@ -1789,26 +1728,6 @@ void P4Analysis::setQuadMesh(QuadMesh const &quadmesh)
     m_pRefQuadMesh = &quadmesh;
     m_Panel4 = quadmesh.panels();
     m_WakePanel4 = quadmesh.wakePanels(); // used by gl velocity makers
-}
-
-
-/**
- * Releases the memory allocated to the Panel and node arrays.
- * Sets the pointers to NULL and the matrixsize to 0.
- */
-void P4Analysis::releasePanelArrays()
-{
-    PanelAnalysis::releasePanelArrays();
-
-    m_Sigma.clear();
-    m_Mu.clear();
-    m_Cp.clear();
-    m_Panel4.clear();
-//    m_WakePanel4.clear();
-    m_RefWakePanel4.clear();
-    m_WakeNode.clear();
-    m_RefWakeNode.clear();
-
 }
 
 
@@ -2181,8 +2100,6 @@ double P4Analysis::computeCm(Vector3d const &CoG, double Alpha, bool bFuseMi)
                     Force      *= 2.0 * Gammap1;       //Newtons/q/QInf
                     PanelForce -= Force;
                 }
-//                else Gammap1=0.0;
-//                m_Cp4[p] = PanelForce.dot(p4.m_Normal)/p4.m_Area;
             }
             PanelLeverArm.x = ForcePt.x - CoG.x;
             PanelLeverArm.y = ForcePt.y - CoG.y;

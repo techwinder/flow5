@@ -83,7 +83,6 @@ class FL5LIB_EXPORT PanelAnalysis
         virtual void makeUnitDoubletStrengths(double alpha, double beta) = 0;
         virtual void makeWakeMatrixBlock(int iBlock) = 0;
 
-        virtual void makeMu(int qrhs) = 0;
         virtual void makeLocalVelocities(std::vector<double> const &uRHS, std::vector<double> const &vRHS, std::vector<double> const &wRHS,
                                          std::vector<Vector3d> &uVLocal, std::vector<Vector3d> &vVLocal, std::vector<Vector3d> &wVLocal,
                                          Vector3d const &WindDirection) const = 0;

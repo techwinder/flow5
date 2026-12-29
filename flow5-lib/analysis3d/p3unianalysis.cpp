@@ -153,7 +153,7 @@ void P3UniAnalysis::makeWakeMatrixBlock(int iBlock)
 
     Vector3d Vb[3];
     Vector3d vel;
-//    double phiNasa=0.0;
+
     double phiB[]{0,0,0};
 
     for(int i3=iStart; i3<iMax; i3++)
@@ -175,14 +175,12 @@ void P3UniAnalysis::makeWakeMatrixBlock(int iBlock)
                 {
                     if(m_pPolar3d->bNeumann() || p3i.isMidPanel())
                     {
-//                        m_WakePanel3.at(jWake).doubletN4023Velocity(p3i.CoG(), false, vel, 0.0, false);
                         getDoubletInfluence(p3i.CoG(), m_WakePanel3.at(jWake), Vb, nullptr,  0.0, false);
                         vel = Vb[0]+Vb[1]+Vb[2];
                         MatWakeContrib += vel.dot(p3i.normal());
                     }
                     else if(m_pPolar3d->bDirichlet())
                     {
-//                        m_WakePanel3.at(jWake).doubletN4023Potential(p3i.CoG(), false, phiNasa, 0.0, false);
                         getDoubletInfluence(p3i.CoG(), m_WakePanel3.at(jWake), nullptr, phiB,  0.0, false);
                         MatWakeContrib += phiB[0]+phiB[1]+phiB[2];
                     }
@@ -258,7 +256,7 @@ void P3UniAnalysis::makeLocalVelocities(std::vector<double> const &uRHS, std::ve
 
         if(p3.neighbourCount()<1)
         {
-            //            assert(false); // should never occur; each panel has at least one neighbour - except for messy STL meshes
+//            assert(false); // should never occur; each panel has at least one neighbour - except for messy STL meshes
         }
         else if (p3.neighbourCount()<=1)  // one
         {
@@ -650,10 +648,6 @@ void P3UniAnalysis::makeRHSBlock(int iBlock, double *RHS, std::vector<Vector3d> 
  */
 void P3UniAnalysis::makeVertexDoubletDensities(std::vector<double> const &muPanel, std::vector<double> &muNode) const
 {
-/*    for(int iNode=0; iNode<m_pRefTriMesh->nNodes(); iNode++)
-    {
-        makeNodeAverage(iNode, muPanel, muNode); // something wrong in the method?
-    }*/
     int N = nPanels();
 
     for(int i3=0; i3<N; i3++)
@@ -830,8 +824,9 @@ void P3UniAnalysis::testResults(double alpha, double beta, double QInf) const
     if(nPanels()<25) return;
 
     Panel3 const & p3 = m_Panel3.at(12);
-s_DebugPts.clear();
-s_DebugVecs.clear();
+    s_DebugPts.clear();
+    s_DebugVecs.clear();
+
     double Z = 0.05;
     double n = 10.0;
     for(int id=0; id<int(n); id++)

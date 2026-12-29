@@ -246,7 +246,6 @@ void P3Analysis::getVelocityVector(Vector3d const &C,
         {
             threads[iBlock].join();
         }
-//        std::cout << "P3Analysis::getVelocityVector joined all " << m_nBlocks << " threads" <<std::endl;
     }
     else
     {
@@ -307,7 +306,6 @@ void P3Analysis::velocityVectorBlock(int iBlock, Vector3d const &C, Vector3d *VT
             if(p3.iWake()<0) continue; // requesting the velocity before the wake has been set - usually the consequence of a repaint signal for streamlines
 
             //in the case of wake roll-up, only the panels upstream of row nWakeRow
-//            int iRow=0;
             Panel3 const *p3w = &m_WakePanel3[p3.iWake()];
 
             // whether p3 is on the left or right wing, node 1 is its left trailing node and node 2 is its right trailing node
@@ -337,8 +335,6 @@ void P3Analysis::velocityVectorBlock(int iBlock, Vector3d const &C, Vector3d *VT
                 // is there another wake panel downstream?
                 if(p3w->iDownstream()>=0) p3w = m_WakePanel3.data() + p3w->iDownstream();
                 else                      p3w = nullptr;
-
-//                iRow++;
             }
         }
         if(isCancelled()) return;
@@ -402,7 +398,6 @@ double P3Analysis::getPotential(Vector3d const &C, double const *mu, double cons
         phiT += phiSource * sigma[i3];
 
         getDoubletInfluence(C, p3, nullptr, phiBasis, 0.0, true);
-//        strange += std::format("   {:9g}", phiBasis[0]+phiBasis[1]+phiBasis[2]);
         phiT += phiBasis[0]*mu[3*i3] + phiBasis[1]*mu[3*i3+1] + phiBasis[2]*mu[3*i3+2];
 
         // Is the panel shedding a wake?
@@ -410,10 +405,8 @@ double P3Analysis::getPotential(Vector3d const &C, double const *mu, double cons
         {
             //If so, we need to add the contribution of the wake column shedded by this panel
             if(p3.isBotPanel()) sign=-1.0; else sign=1.0;
-//            assert(m_Panel3.at(i3).m_iWake>=0);
 
             //in the case of wake roll-up, only the panels upstream of row nWakeRow
-//            int iRow=0;
             Panel3 const *p3w = &m_WakePanel3[p3.iWake()];
             while(p3w )
             {
@@ -431,8 +424,6 @@ double P3Analysis::getPotential(Vector3d const &C, double const *mu, double cons
                 //is there another wake panel downstream?
                 if(p3w->iDownstream()>=0) p3w = m_WakePanel3.data() + p3w->iDownstream();
                 else                      p3w = nullptr;
-
- //               iRow++;
             }
         }
     }
@@ -555,18 +546,6 @@ void P3Analysis::makePanelDoubletSurfaceVelocity(int p, double const *Mu, Vector
 int P3Analysis::nextTopTrailingPanelIndex(Panel3 const &p3) const
 {
     if(!p3.isBotPanel()) return -1;
-
-/*    int index = p3.index();
-    do
-    {
-        Panel3 const &p3k = m_Panel3.at(index);
-        if(p3k.m_iPU>=0) index = p3k.m_iPU;
-        else             return index;
-    }
-    while (index>=0); //  = while(true)
-
-    return -1;*/
-
     return p3.oppositeIndex();
 }
 
@@ -784,8 +763,6 @@ void P3Analysis::trefftzDrag(int nPanel3, double QInf, double alpha, double beta
     double const *mu3    = m_Mu.data();
     double const *sigma3 = m_Sigma.data();
 
-//    clearDebugPts();
-
     // Note: parallelization fails, incompatibility with std::vectors of SpanDistribs
     int m=0;
     for(int i3=0; i3<nPanel3; i3++)
@@ -809,9 +786,6 @@ void P3Analysis::trefftzDrag(int nPanel3, double QInf, double alpha, double beta
             getVelocityVector(midwakept, mu3, sigma3, Wg_m, 0.0001, true);
 
             Wg_m *= 0.5;
-
-//s_DebugPts.push_back(mid);
-//s_DebugVecs.push_back(Wg_m);
 
             if(p3.isMidPanel())
             {
@@ -958,18 +932,6 @@ void P3Analysis::forces(double const *Mu, double const *Sigma, double const *Cp,
         Moment += viscousMoment;
     }
 
-    // add fuse drag and extra drag
-    /*    double frictiondrag = m_pPolar3d->extraDragTotal();
-    if(m_pPlane->fuse(0) && pWPolar->isFuseDragIncluded())
-    {
-        Re = m_pPlane->fuse(0)->length() * m_QInfMin / m_pPolar3d->viscosity();
-        double fusedrag = pWPolar->fuseDragCoef(Re) * m_pPlane->fuse(0)->wettedArea() * m_pPlane->fuse(0)->formFactor();
-        frictiondrag += fusedrag;
-    }
-    frictiondrag *= 1./2.*m_pPolar3d->density()*Vinc.norm()*Vinc.norm();   // N
-
-    Force += WindDirection*frictiondrag;
-*/
     Moment *= m_pPolar3d->density();                          // N.m
 }
 
@@ -1059,7 +1021,6 @@ double P3Analysis::computeCm(Vector3d const &CoG, double Alpha, bool bFuseMi)
     combineLocalVelocities(Alpha, beta, VLocal);
     computeOnBodyCp(1.0, VInf, VLocal, m_Cp);
 
-    bool bTrace = false;
     double Cm = 0.0;
     for(int i3=0; i3<nPanels(); i3++)
     {
@@ -1067,20 +1028,11 @@ double P3Analysis::computeCm(Vector3d const &CoG, double Alpha, bool bFuseMi)
 
         if(!p3.isFusePanel() || bFuseMi)
         {
-
-    /*        //first calculate Cp for this angle
-            p3.globalToLocal(VInf, VLocal);
-            VLocal += m_uVlNode.at(3*i3)*cosa + m_wVlNode.at(3*i3)*sina;
-            Speed2 = VLocal.x*VLocal.x + VLocal.y*VLocal.y;// + VLocal.z*VLocal.z;
-            Cp  = 1.0-Speed2; // QInf=unit, /1.0/1.0;
-    */
             Cp = (m_Cp.at(3*i3)+m_Cp.at(3*i3+1)+m_Cp.at(3*i3+2))/3.0;
 
             //next calculate the force acting on the panel
             ForcePt = p3.CoG();
             PanelForce = p3.normal() * (-Cp) * p3.area();      // Newtons/q
-if(bTrace) std::cout << std::format("  {:3d}  {:13g}  {:13g}  {:13g}  {:13g}  {:13g}  {:13g}",
-                  i3, ForcePt.x, ForcePt.y, ForcePt.z, PanelForce.x, PanelForce.y, PanelForce.z)<<std::endl;
 
             PanelLeverArm.x = ForcePt.x - CoG.x;
             PanelLeverArm.y = ForcePt.y - CoG.y;
@@ -1110,14 +1062,6 @@ void P3Analysis::sumPanelForces(double *Cp, Vector3d &F)
 }
 
 
-void P3Analysis::makeMu(int )
-{
-/*    for(int i3=0; i3<nPanels(); i3++)
-    {
-        m_Mu[qrhs*nPanels() +i3] = m_uRHS[i3];
-    }*/
-}
-
 #define CM_ITER_MAX 50
 /**
 * Finds the zero-pitching-moment aoa such that Cm=0.
@@ -1146,7 +1090,7 @@ bool P3Analysis::getZeroMomentAngle(Vector3d const &CoG, double &alphaeq, bool b
         a1 *=0.9;
         Cm0 = computeCm(CoG, a0*180.0/PI, bFuseMi);
         Cm1 = computeCm(CoG, a1*180.0/PI, bFuseMi);
-//        qDebug(" iter={:3d},  {:11g}   {:11g},  {:11g}   {:11g}", iter, a0*180.0/PI, a1*180.0/PI, Cm0, Cm1);
+
         iter++;
         if(isCancelled()) break;
     }
@@ -1228,10 +1172,6 @@ bool P3Analysis::computeTrimmedConditions(double mass, Vector3d const &CoG, doub
 
     u0 = 1.0;
 
-    //extra drag is unused when calculating lifting velocity
-//displayArray(m_Mu);
-
-
     Vector3d Force, Moment;
     std::vector<Vector3d> VField(nPanels(), VInf);
     std::vector<double> UCp(nPanels());
@@ -1239,7 +1179,7 @@ bool P3Analysis::computeTrimmedConditions(double mass, Vector3d const &CoG, doub
     forces(m_Mu.data(), m_Sigma.data(), UCp.data(), u0, alphaeq, 0.0, CoG, bFuseMi, VField, Force, Moment);
 
     double Lift   = Force.dot(WindNormal);        //N/rho ; bank effect not included
-//    VerticalCl = Lift*2.0/m_pWPolar->referenceArea() * cos(phi)/m_pWPolar->density();
+
     if(Lift<=PRECISION)
     {
         u0 = -100.0;
@@ -1281,7 +1221,6 @@ void P3Analysis::makeInfluenceMatrix()
         {
             threads[iBlock].join();
         }
-//        std::cout << "P3Analysis::makeInfluenceMatrix joined all " << m_nBlocks << " threads" <<std::endl;
 
     }
     else
@@ -1310,8 +1249,6 @@ void P3Analysis::makeInfluenceMatrix()
  */
 void P3Analysis::makeNegatingVortices(std::vector<Vortex> &negvortices)
 {
-/*    s_DebugPts.clear();
-    s_DebugVecs.clear();*/
     Vector3d left, right;
     negvortices.clear();
     for(int iw=0; iw<nWakePanels(); iw++)
@@ -1322,8 +1259,6 @@ void P3Analysis::makeNegatingVortices(std::vector<Vortex> &negvortices)
             // start of the wake column
             trailingWakePoint(&p3w, left, right);
             negvortices.push_back({left, right});
-/*            s_DebugPts.push_back(left);
-            s_DebugVecs.push_back(negvortices.back().segment());*/
         }
     }
 }
@@ -1396,8 +1331,6 @@ void P3Analysis::combineLocalVelocities(double alpha, double beta, std::vector<V
         VLocal[i].y = cosa*cosb* m_uVLocal.at(i).y + sinb*m_vVLocal.at(i).y + sina*cosb* m_wVLocal.at(i).y;
         VLocal[i].z = cosa*cosb* m_uVLocal.at(i).z + sinb*m_vVLocal.at(i).z + sina*cosb* m_wVLocal.at(i).z;
     }
-
-//    for(int i=0; i<VLocal.size(); i++)        qDebug("  {:11g}  {:11g}  {:11g}", VLocal.at(i).x, VLocal.at(i).y, VLocal.at(i).z);
 }
 
 
