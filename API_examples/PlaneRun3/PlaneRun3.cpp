@@ -223,7 +223,7 @@ int main()
         // Unlike in the foil case, the order of calculation is unimportant,
         // so there is no needed for ranges; an unordered list is what is needed
 
-        pPlaneTask->setOppList({3.1416});
+        pPlaneTask->setOppList({3.1416}); // Just one operating point to keep it fast
 
 
         // we are running the task in this thread, so there's
@@ -275,7 +275,7 @@ int main()
     globals::deleteObjects();
 
 
-    std::cout << "_________done_____________" << std::endl  << std::endl ;
+    std::cout << "_________done_____________" << std::endl  << std::endl;
 
     return 0;
 

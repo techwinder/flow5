@@ -37,10 +37,10 @@
  */
 int main()
 {
-    #ifdef WIN32
+#ifdef WIN32
     // enable UTF8 characters
     SetConsoleOutputCP(65001);
-    #endif
+#endif
 
     std::cout << std::endl << std::endl;
 
@@ -49,7 +49,7 @@ int main()
     // Configure LAPACK
     std::string strange;
 
-    #ifdef OPENBLAS
+#ifdef OPENBLAS
 
     strange.clear();
     switch(openblas_get_parallel())
@@ -63,7 +63,7 @@ int main()
     }
     std::cout << strange << std::endl << std::endl;
 
-    #elif defined INTEL_MKL
+#elif defined INTEL_MKL
 
     strange.clear();
     int nt = mkl_get_max_threads();
@@ -83,7 +83,7 @@ int main()
 
     std::cout << strange << std::endl << std::endl;
 
-    #endif
+#endif
 
 
     // initialize Gmsh AFTER MKL - crash otherwise due to threading conflicts?
@@ -97,13 +97,14 @@ int main()
      *    std::cout << list.c_str() << std::endl; */
 
 
-    // Preload a project file containing the airfoils and their polar meshes
+    // Preload a project file
     /*    std::string logload;
      *    std::string loadfilepath = "/path/to/Preload.fl5";
      *    if(!io::loadProject(loadfilepath, logload))
      *    {
      *        std::cerr << logload << std::endl;
-    }*/
+     *    }
+    */
 
     // make the foils
     std::cout << "Making the NACA foils" << std::endl;
@@ -125,6 +126,7 @@ int main()
             // this should not happen
             std::cerr << "Error making foil NACA 0009" << std::endl;
             delete pFoilN0009;
+            globals::deleteObjects();
             return 0;
         }
         pFoilN0009->setName("NACA 0009");
@@ -155,8 +157,8 @@ int main()
     PlaneXfl* pPlaneXfl = io::importPlaneFromXML(xmlplanefilepath, logmsg);
     if(!pPlaneXfl)
     {
-        std::cout << logmsg <<std::endl << std::endl;
-        std::cout << "Aborting.\n";
+        std::cout << logmsg <<std::endl;
+        std::cout << "Aborting.\n" << std::endl;
         globals::deleteObjects();
         return 0;
     }
@@ -221,8 +223,8 @@ int main()
     PlanePolar *pPlPolar = io::importAnalysisFromXML(xmlpolarfilepath, logmsg);
     if(!pPlPolar)
     {
-        std::cout << logmsg <<std::endl << std::endl;
-        std::cout << "Aborting.\n";
+        std::cout << logmsg <<std::endl;
+        std::cout << "Aborting.\n" << std::endl;
         globals::deleteObjects();
         return 0;
     }
@@ -262,7 +264,7 @@ int main()
         // in the planeOpp array, so no action needed
 
         // print the results
-        std::cout << std::format("Created %d plane operating points", int(pPlaneTask->planeOppList().size())) << std::endl << std::endl;
+        std::cout << std::format("Created {:d} plane operating points", int(pPlaneTask->planeOppList().size())) << std::endl << std::endl;
 
         std::string separator = ", ";
         std::string exportstr = pPlPolar->exportToString(separator);

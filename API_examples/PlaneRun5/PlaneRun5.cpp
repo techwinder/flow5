@@ -144,37 +144,45 @@ int main()
             {
                 // Get a reference to the wing section for ease of access
                 WingSection &sec = pWing->section(isec);
-                sec.setLeftFoilName(pFoilN2413->name());
-                sec.setRightFoilName(pFoilN2413->name());
-                // the number of chordwise panels - must be the same for all sections
-                sec.setNX(13);
-                // set a moderate panel concentration at LE and TE
-                sec.setXDistType(xfl::TANH);
+                {
+                    sec.setLeftFoilName(pFoilN2413->name());
+                    sec.setRightFoilName(pFoilN2413->name());
+                    // the number of chordwise panels - must be the same for all sections
+                    sec.setNX(13);
+                    // set a moderate panel concentration at LE and TE
+                    sec.setXDistType(xfl::TANH);
+                }
             }
 
             //root section
             WingSection &sec0 = pWing->rootSection(); // or pWing->section(0);
-            sec0.setDihedral(3.5);
-            sec0.setChord(0.29);
-            sec0.setNY(13);
-            sec0.setYDistType(xfl::UNIFORM);
+            {
+                sec0.setDihedral(3.5);
+                sec0.setChord(0.29);
+                sec0.setNY(13);
+                sec0.setYDistType(xfl::UNIFORM);
+            }
 
             // mid section
             WingSection &sec1 = pWing->section(1);
-            sec1.setXOffset(0.03); // the offset in the X direction
-            sec1.setDihedral(7.5);
-            sec1.setYPosition(0.95);
-            sec1.setChord(0.21);
-            sec1.setTwist(-2.5); // degrees
-            sec1.setNY(19);
-            sec1.setYDistType(xfl::INV_EXP); // moderate panel concentration at wing tip
+            {
+                sec1.setXOffset(0.03); // the offset in the X direction
+                sec1.setDihedral(7.5);
+                sec1.setYPosition(0.95);
+                sec1.setChord(0.21);
+                sec1.setTwist(-2.5); // degrees
+                sec1.setNY(19);
+                sec1.setYDistType(xfl::INV_EXP); // moderate panel concentration at wing tip
+            }
 
             // tip section
             WingSection &sec2 = pWing->tipSection(); // or pWing->section(2);
-            sec2.setYPosition(1.9);
-            sec2.setXOffset(0.065); // the offset in the X direction
-            sec2.setChord(0.12);
-            sec2.setTwist(-3.5); // degrees
+            {
+                sec2.setYPosition(1.9);
+                sec2.setXOffset(0.065); // the offset in the X direction
+                sec2.setChord(0.12);
+                sec2.setTwist(-3.5); // degrees
+            }
 
             //change the Aspect Ratio - why not?
             // first compute-update the geometry
@@ -202,12 +210,14 @@ int main()
             {
                 // Get a reference to the wing section for ease of access
                 WingSection &sec = pElev->section(isec);
-                sec.setLeftFoilName(pFoilN0009->name());
-                sec.setRightFoilName(pFoilN0009->name());
-                // the number of chordwise panels - must be the same for all sections
-                sec.setNX(7); // prime numbers are perfect by nature
-                // set a moderate panel concentration at LE and TE
-                sec.setXDistType(xfl::TANH);
+                {
+                    sec.setLeftFoilName(pFoilN0009->name());
+                    sec.setRightFoilName(pFoilN0009->name());
+                    // the number of chordwise panels - must be the same for all sections
+                    sec.setNX(7); // prime numbers are perfect by nature
+                    // set a moderate panel concentration at LE and TE
+                    sec.setXDistType(xfl::TANH);
+                }
             }
             pElev->rootSection().setChord(0.15);
 
@@ -233,18 +243,24 @@ int main()
             for(int isec=0; isec<pFin->nSections(); isec++)
             {
                 WingSection &sec = pFin->section(isec);
-                sec.setLeftFoilName(pFoilN0009->name());
-                sec.setRightFoilName(pFoilN0009->name());
-                sec.setNX(7); // prime numbers are perfect by nature
-                sec.setXDistType(xfl::TANH);
+                {
+                    sec.setLeftFoilName(pFoilN0009->name());
+                    sec.setRightFoilName(pFoilN0009->name());
+                    sec.setNX(7); // prime numbers are perfect by nature
+                    sec.setXDistType(xfl::TANH);
+                }
             }
 
             WingSection &rootsection = pFin->rootSection();
-            rootsection.setChord(0.19);
+            {
+                rootsection.setChord(0.19);
+            }
 
             WingSection &tipsection = pFin->tipSection();
-            tipsection.setYPosition(0.23);
-            tipsection.setChord(0.09);
+            {
+                tipsection.setYPosition(0.23);
+                tipsection.setChord(0.09);
+            }
         }
 
         // Assemble the plane and build the triangular mesh for a thin surface calculation

@@ -174,11 +174,13 @@ int main()
 
             // Get a ref to the wing's inertia properties
             Inertia &inertia = pWing->inertia();
-            inertia.setStructuralMass(0.900);
-            inertia.appendPointMass({0.03, {0.13,  0.15, 0.03}, "Right flap servo" });
-            inertia.appendPointMass({0.03, {0.13, -0.15, 0.03}, "Left flap servo" });
-            inertia.appendPointMass({0.03, {0.13,  0.95, 0.08}, "Right aileron servo" });
-            inertia.appendPointMass({0.03, {0.13, -0.95, 0.08}, "Left aileron servo" });
+            {
+                inertia.setStructuralMass(0.900);
+                inertia.appendPointMass({0.03, {0.13,  0.15, 0.03}, "Right flap servo" });
+                inertia.appendPointMass({0.03, {0.13, -0.15, 0.03}, "Left flap servo" });
+                inertia.appendPointMass({0.03, {0.13,  0.95, 0.08}, "Right aileron servo" });
+                inertia.appendPointMass({0.03, {0.13, -0.95, 0.08}, "Left aileron servo" });
+            }
 
 
             //insert a section between root and tip, i.e. between indexes 0 and 1
@@ -198,44 +200,52 @@ int main()
 
             // root section
             WingSection &sec0 = pWing->rootSection(); // or pWing->section(0);
-            // the goal is to leave the inner surface un-flapped
-            sec0.setFoilNames(pFoilN2413->name(), pFoilN2413->name()); // left and right
-            sec0.setDihedral(3.5);
-            sec0.setChord(0.25);
-            sec0.setNY(2);
-            sec0.setYDistType(xfl::UNIFORM);
+            {
+                // the goal is to leave the inner surface un-flapped
+                sec0.setFoilNames(pFoilN2413->name(), pFoilN2413->name()); // left and right
+                sec0.setDihedral(3.5);
+                sec0.setChord(0.25);
+                sec0.setNY(2);
+                sec0.setYDistType(xfl::UNIFORM);
+            }
 
             // second section is positioned just outside the fuselage to keep the fuselage's conforming to the wing
             // irrespective of the flap deflection
             WingSection &sec1 = pWing->section(1);
-            sec1.setFoilNames(pFoilN2413_flapped->name(), pFoilN2413_flapped->name()); // left and right
-            sec1.setXOffset(0.005); // the offset in the X direction
-            sec1.setDihedral(3.5);
-            sec1.setYPosition(0.08); // just outside the fuselage
-            sec1.setChord(0.240);
-            sec1.setTwist(0.0); // degrees
-            sec1.setNY(13);
-            sec1.setYDistType(xfl::EXP); // make a dense mesh at the inner flap edge
+            {
+                sec1.setFoilNames(pFoilN2413_flapped->name(), pFoilN2413_flapped->name()); // left and right
+                sec1.setXOffset(0.005); // the offset in the X direction
+                sec1.setDihedral(3.5);
+                sec1.setYPosition(0.08); // just outside the fuselage
+                sec1.setChord(0.240);
+                sec1.setTwist(0.0); // degrees
+                sec1.setNY(13);
+                sec1.setYDistType(xfl::EXP); // make a dense mesh at the inner flap edge
+            }
 
 
             // mid section
             WingSection &secmid = pWing->section(2);
-            secmid.setFoilNames(pFoilN2413_flapped->name(), pFoilN2413_flapped->name()); // left and right
-            secmid.setXOffset(0.03); // the offset in the X direction
-            secmid.setDihedral(7.5);
-            secmid.setYPosition(0.75);
-            secmid.setChord(0.200);
-            secmid.setTwist(-2.5); // degrees
-            secmid.setNY(13);
-            secmid.setYDistType(xfl::INV_EXP);
+            {
+                secmid.setFoilNames(pFoilN2413_flapped->name(), pFoilN2413_flapped->name()); // left and right
+                secmid.setXOffset(0.03); // the offset in the X direction
+                secmid.setDihedral(7.5);
+                secmid.setYPosition(0.75);
+                secmid.setChord(0.200);
+                secmid.setTwist(-2.5); // degrees
+                secmid.setNY(13);
+                secmid.setYDistType(xfl::INV_EXP);
+            }
 
             // tip section
             WingSection &sectip = pWing->tipSection(); // or pWing->section(2);
-            sectip.setFoilNames(pFoilN2413_flapped->name(), pFoilN2413_flapped->name()); // left and right
-            sectip.setYPosition(1.47);
-            sectip.setXOffset(0.065); // the offset in the X direction
-            sectip.setChord(0.13);
-            sectip.setTwist(-3.5); // degrees
+            {
+                sectip.setFoilNames(pFoilN2413_flapped->name(), pFoilN2413_flapped->name()); // left and right
+                sectip.setYPosition(1.47);
+                sectip.setXOffset(0.065); // the offset in the X direction
+                sectip.setChord(0.13);
+                sectip.setTwist(-3.5); // degrees
+            }
 
             //change the Aspect Ratio - just to demonstrate
             // first compute-update the geometry
@@ -259,19 +269,23 @@ int main()
 
             // define the inertia
             Inertia &inertia = pElev->inertia();
-            inertia.setStructuralMass(0.120);
+            {
+                inertia.setStructuralMass(0.120);
+            }
 
             // define the geometry
             for(int isec=0; isec<pElev->nSections(); isec++)
             {
                 // Get a reference to the wing section for ease of access
                 WingSection &sec = pElev->section(isec);
-                sec.setLeftFoilName(pFoilN0009->name());
-                sec.setRightFoilName(pFoilN0009->name());
-                // the number of chordwise panels - must be the same for all sections
-                sec.setNX(7);
-                // set a moderate panel concentration at LE and TE
-                sec.setXDistType(xfl::TANH);
+                {
+                    sec.setLeftFoilName(pFoilN0009->name());
+                    sec.setRightFoilName(pFoilN0009->name());
+                    // the number of chordwise panels - must be the same for all sections
+                    sec.setNX(7);
+                    // set a moderate panel concentration at LE and TE
+                    sec.setXDistType(xfl::TANH);
+                }
             }
             pElev->rootSection().setChord(0.13);
             pElev->tipSection().setXOffset(0.01);
@@ -301,18 +315,24 @@ int main()
             for(int isec=0; isec<pFin->nSections(); isec++)
             {
                 WingSection &sec = pFin->section(isec);
-                sec.setLeftFoilName(pFoilN0009->name());
-                sec.setRightFoilName(pFoilN0009->name());
-                sec.setNX(7); // prime numbers are perfect by nature
-                sec.setXDistType(xfl::TANH);
+                {
+                    sec.setLeftFoilName(pFoilN0009->name());
+                    sec.setRightFoilName(pFoilN0009->name());
+                    sec.setNX(7); // prime numbers are perfect by nature
+                    sec.setXDistType(xfl::TANH);
+                }
             }
 
             WingSection &rootsection = pFin->rootSection();
-            rootsection.setChord(0.19);
+            {
+                rootsection.setChord(0.19);
+            }
 
             WingSection &tipsection = pFin->tipSection();
-            tipsection.setYPosition(0.23);
-            tipsection.setChord(0.09);
+            {
+                tipsection.setYPosition(0.23);
+                tipsection.setChord(0.09);
+            }
         }
 
         // add a fuselage
@@ -364,10 +384,12 @@ int main()
         std::cout << "    Defining the inertia" << std::endl;
         {
             Inertia &inertia = pPlaneXfl->inertia();
-            // could also add these point masses to the fuselage instead
-            inertia.appendPointMass(0.30, {-0.35,0,0},  "Nose lead");
-            inertia.appendPointMass(0.20, {-0.25,0,0},  "Battery and receiver");
-            inertia.appendPointMass(0.10, {-0.05,0,0},  "Two servos");
+            {
+                // could also add these point masses to the fuselage instead
+                inertia.appendPointMass(0.30, {-0.35,0,0},  "Nose lead");
+                inertia.appendPointMass(0.20, {-0.25,0,0},  "Battery and receiver");
+                inertia.appendPointMass(0.10, {-0.05,0,0},  "Two servos");
+            }
         }
 
         // Assemble the plane and build the triangular mesh for a thin surface calculation
