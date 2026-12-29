@@ -6,7 +6,6 @@ It is version 7 of the legacy project xflr5.
 
 # Remaining developments 
 - Fix bugs and implement minor improvements depending on user requests
-- ~~Consider adding force location to extra-drag input~~
 - Continue to clean the code and to improve the API 
 - Clean the documentation
 
