@@ -1174,7 +1174,7 @@ bool P3Analysis::computeTrimmedConditions(double mass, Vector3d const &CoG, doub
 
     Vector3d Force, Moment;
     std::vector<Vector3d> VField(nPanels(), VInf);
-    std::vector<double> UCp(nPanels());
+    std::vector<double> UCp(nPanels()*3);
 
     forces(m_Mu.data(), m_Sigma.data(), UCp.data(), u0, alphaeq, 0.0, CoG, bFuseMi, VField, Force, Moment);
 
