@@ -288,12 +288,7 @@ void Analysis3dCtrls::onSetControls()
         return;
     }
 
-    if(pCurPlPolar->isType7())
-    {
-        // no range needed
-        m_ppbAnalyze->setEnabled(true);
-    }
-    else if(pCurPlPolar->isType8())
+    if(pCurPlPolar->isType8())
     {
         m_ppbAnalyze->setEnabled(m_pXRangeTable->hasActiveAnalysis());
     }
