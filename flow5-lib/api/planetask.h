@@ -27,6 +27,7 @@
 #include <vector>
 
 #include <task3d.h>
+#include <memory>
 #include <t8opp.h>
 #include <aeroforces.h>
 #include <spandistribs.h>
@@ -131,6 +132,7 @@ class FL5LIB_EXPORT PlaneTask : public Task3d
 
     private:
 
+        std::unique_ptr<PlaneXfl> m_FittedPlane;
         Plane *m_pPlane;
         PlanePolar *m_pPlPolar;
         std::vector<PlaneOpp*> m_PlaneOppList;

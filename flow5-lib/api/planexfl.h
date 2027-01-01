@@ -202,6 +202,7 @@ class FL5LIB_EXPORT PlaneXfl : public Plane
         std::string planeData(bool bOtherWings=false) const override;
 
         void makeTriMesh(bool bThickSurfaces=false) override;
+        int analysisPanelCount(Part const &part) const;
         bool connectTriMesh(bool bRefTriMesh, bool bConnectTE, bool bMultiThreaded=true) override;
         void makeQuadMesh(bool bThickSurfaces, bool bIgnoreFusePanels);
         void restoreMesh() override;

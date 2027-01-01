@@ -1281,10 +1281,8 @@ bool gl3dXPlaneView::glMakeStreamLines(const std::vector<Panel3> &panel3list, st
 
     if(s_pXPlane->curPlPolar()->isTriUniformMethod())
     {
-        m_pP3UniAnalysis->initializeAnalysis(s_pXPlane->curPlPolar(),0);
-        m_pP3UniAnalysis->setTriMesh(s_pXPlane->curPlane()->triMesh());
-        m_pP3UniAnalysis->setVortons(pPOpp->m_Vorton);
-        m_pP3UniAnalysis->makeWakePanels(Vector3d(1.0, 0.0, 0.0), s_pXPlane->curPlPolar()->bVortonWake());
+        if(!m_pP3UniAnalysis->setOppWake(s_pXPlane->curPlane()->triMesh(),*s_pXPlane->curPlPolar(),*pPOpp))
+            return false;
     }
     else if(s_pXPlane->curPlPolar()->isTriLinearMethod())
     {
@@ -1622,11 +1620,8 @@ void gl3dXPlaneView::computeP3VelocityVectors(Opp3d const *pPOpp, QVector<Vector
 
     if(s_pXPlane->curPlPolar()->isTriUniformMethod())
     {
-        m_pP3UniAnalysis->setTriMesh(pPlane->triMesh());
-        m_pP3UniAnalysis->initializeAnalysis(s_pXPlane->curPlPolar(), 0);
-        m_pP3UniAnalysis->setVortons(pPOpp->m_Vorton);
-        m_pP3UniAnalysis->makeWakePanels(Vector3d(1.0,0,0), pWPolar->bVortonWake());
-//        m_pP3UniAnalysis->makeWakePanels(pPOpp->aeroForces().CFWind().Idir(), pWPolar->bVortonWake());
+        auto opp=dynamic_cast<PlaneOpp const *>(pPOpp);
+        if(!opp || !m_pP3UniAnalysis->setOppWake(pPlane->triMesh(),*pWPolar,*opp)) return;
     }
     else if(s_pXPlane->curPlPolar()->isTriLinearMethod())
     {
@@ -2338,8 +2333,13 @@ void gl3dXPlaneView::glMake3dObjects()
             {
                 if(pPlPolar->isTriUniformMethod())
                 {
-                    gl::makeTriPanels(m_pP3UniAnalysis->wakePanels(), Vector3d(), m_pglXPlaneBuffers->m_vboWakePanels);
-                    gl::makeTriEdges( m_pP3UniAnalysis->wakePanels(), Vector3d(), m_pglXPlaneBuffers->m_vboWakeEdges);
+                    if(pPOpp && !m_pP3UniAnalysis->setOppWake(pPlane->triMesh(),*pPlPolar,*pPOpp)) return;
+                    auto wake=pPOpp ? m_pP3UniAnalysis->wakePanels() : pPlane->triMesh().wakePanels();
+                    if(pPOpp)
+                        for(auto const &patch : m_pP3UniAnalysis->carryOverPanels())
+                            wake.insert(wake.end(),patch.begin(),patch.end());
+                    gl::makeTriPanels(wake, Vector3d(), m_pglXPlaneBuffers->m_vboWakePanels);
+                    gl::makeTriEdges(wake, Vector3d(), m_pglXPlaneBuffers->m_vboWakeEdges);
                 }
                 else if(pPlPolar->isTriLinearMethod())
                 {
@@ -3397,11 +3397,7 @@ void gl3dXPlaneView::makeFlowBuffers()
 
     if(m_bResetFlowPanels)
     {
-        m_pP3UniAnalysis->initializeAnalysis(s_pXPlane->curPlPolar(),0);
-        m_pP3UniAnalysis->setTriMesh(s_pXPlane->curPlane()->triMesh());
-        m_pP3UniAnalysis->setVortons(pPOpp->m_Vorton);
-        m_pP3UniAnalysis->makeWakePanels(Vector3d(1.0,0,0), pPlPolar->bVortonWake());
-//        m_pP3UniAnalysis->makeWakePanels(pPOpp->aeroForces().CFWind().Idir(), pPlPolar->bVortonWake());
+        if(!m_pP3UniAnalysis->setOppWake(pPlane->triMesh(),*pPlPolar,*pPOpp)) return;
 
         // Create a VBO and an SSBO for the vortices
         // VBO is used for display and SSBO is used in the compute shader
@@ -3409,18 +3405,18 @@ void gl3dXPlaneView::makeFlowBuffers()
         int NWakePanels = m_pP3UniAnalysis->nWakePanels();
         // create the minimal SSBO
         //need to use 4 components for positions due to std140/430 padding constraints for vec3
+        auto const &extensions=m_pP3UniAnalysis->carryOverPanels();
         int buffersize = (NPanels+NWakePanels)*(8*4);
+        for(auto const &patch : extensions) buffersize+=int(patch.size())*32;
 
         QVector<float>BufferArray(buffersize);
         int iv=0;
-        for(int i=0; i<NPanels; i++)
+        auto appendPanel = [&](Panel3 const &p3, float sigma, float gamma)
         {
-            Panel3 const &p3 = m_pP3UniAnalysis->panel3At(i);
-
             BufferArray[iv++] = p3.area();
             BufferArray[iv++] = p3.minSize();
-            BufferArray[iv++] = pPOpp->sigma(i);
-            BufferArray[iv++] = pPOpp->gamma(3*i);
+            BufferArray[iv++] = sigma;
+            BufferArray[iv++] = gamma;
 
             for(int j=0; j<3; j++)
             {
@@ -3449,7 +3445,9 @@ void gl3dXPlaneView::makeFlowBuffers()
             BufferArray[iv++] = p3.normal().yf();
             BufferArray[iv++] = p3.normal().zf();
             BufferArray[iv++] = 0.0f;
-        }
+        };
+        for(int i=0; i<NPanels; i++)
+            appendPanel(m_pP3UniAnalysis->panel3At(i),pPOpp->sigma(i),pPOpp->gamma(3*i));
 
         // append the wake panels
         // make the wake doublet densities
@@ -3482,40 +3480,9 @@ void gl3dXPlaneView::makeFlowBuffers()
 
         for(int iw=0; iw<NWakePanels; iw++)
         {
-            Panel3 const &p3 = m_pP3UniAnalysis->wakePanelAt(iw);
-
-            BufferArray[iv++] = p3.area();
-            BufferArray[iv++] = p3.minSize();
-            BufferArray[iv++] = 0.0;
-            BufferArray[iv++] = gammw.at(iw);
-
-            for(int j=0; j<3; j++)
-            {
-                BufferArray[iv++] = p3.vertexAt(j).xf();
-                BufferArray[iv++] = p3.vertexAt(j).yf();
-                BufferArray[iv++] = p3.vertexAt(j).zf();
-                BufferArray[iv++] = 0.0f;
-            }
-
-            BufferArray[iv++] = p3.CoG().xf();
-            BufferArray[iv++] = p3.CoG().yf();
-            BufferArray[iv++] = p3.CoG().zf();
-            BufferArray[iv++] = 0.0f;
-
-            BufferArray[iv++] = p3.m_l.xf();
-            BufferArray[iv++] = p3.m_l.yf();
-            BufferArray[iv++] = p3.m_l.zf();
-            BufferArray[iv++] = 0.0f;
-
-            BufferArray[iv++] = p3.m_m.xf();
-            BufferArray[iv++] = p3.m_m.yf();
-            BufferArray[iv++] = p3.m_m.zf();
-            BufferArray[iv++] = 0.0f;
-
-            BufferArray[iv++] = p3.normal().xf();
-            BufferArray[iv++] = p3.normal().yf();
-            BufferArray[iv++] = p3.normal().zf();
-            BufferArray[iv++] = 0.0f;
+            appendPanel(m_pP3UniAnalysis->wakePanelAt(iw),0.0f,gammw.at(iw));
+            if(!extensions.empty())
+                for(auto const &p : extensions.at(iw)) appendPanel(p,0.0f,gammw.at(iw));
         }
         Q_ASSERT(iv==buffersize);
 
@@ -3702,6 +3669,7 @@ void gl3dXPlaneView::moveBoids()
 
     int NPanels = m_pP3UniAnalysis->nPanels();
     int NWakePanels = m_pP3UniAnalysis->nWakePanels();
+    for(auto const &patch : m_pP3UniAnalysis->carryOverPanels()) NWakePanels+=int(patch.size());
 
 /*    Vector3d wind = pPOpp->aeroForces().CFWind().Idir() * pPOpp->QInf();
     Vector3d const &Iw = pPOpp->aeroForces().CFWind().Idir();

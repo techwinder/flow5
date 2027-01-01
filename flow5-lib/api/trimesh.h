@@ -83,6 +83,7 @@ class FL5LIB_EXPORT TriMesh : public XflMesh
 
         void checkElementSize(double minsize, std::vector<int> &elements, std::vector<double> &size);
 
+        bool splitAfterbody(Vector3d const &root, TriMesh &result) const;
         void makeMeshFromTriangles(const std::vector<Triangle3d> &triangulation, int firstindex, xfl::enumSurfacePosition pos, std::string &logmsg, const std::string &prefix);
         void makeMeshTriangleBlock();
 

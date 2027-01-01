@@ -137,6 +137,11 @@ class FL5LIB_EXPORT PlaneOpp : public Opp3d
 
     public:
 
+        // Zero for legacy points. The layout identifies the mesh used by the panel arrays.
+        enum DW2Mode { NoDW2, Conforming, AutoFit };
+        DW2Mode m_DW2 = NoDW2;
+        unsigned int m_DW2Layout = 0;
+
         double m_Span;             /**< the parent's Wing span */
         double m_MAChord;          /**< the parent's Wing mean aerodynamic chord*/
 

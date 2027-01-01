@@ -1414,7 +1414,7 @@ void PlaneOpp::exportPanel3DataToString(Plane const *pPlane, PlanePolar const *p
             Fuse const *pFuse = pPlaneXfl->fuseAt(ifuse);
             out << pFuse->name() + " - Cp Coefficients"+"\n";
 
-            for(int p=0; p<pFuse->nPanel3(); p++)
+            for(int p=0; p<pPlaneXfl->analysisPanelCount(*pFuse); p++)
             {
                 Panel3 const &p3 = pPlaneXfl->panel3At(pFuse->firstPanel3Index() + p);
 

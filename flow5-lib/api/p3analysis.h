@@ -26,6 +26,7 @@
 
 
 
+#include <memory>
 #include <panel3.h>
 #include <panelanalysis.h>
 #include <trimesh.h>
@@ -33,6 +34,9 @@
 
 
 class StabDerivatives;
+class PlaneXfl;
+class PlanePolar;
+class PlaneOpp;
 
 
 class FL5LIB_EXPORT P3Analysis : public PanelAnalysis
@@ -53,6 +57,12 @@ class FL5LIB_EXPORT P3Analysis : public PanelAnalysis
         bool initializeAnalysis(const Polar3d *pPolar3d, int nRHS) override;
 
         void setTriMesh(TriMesh const &trimesh);
+        static bool dw2Enabled(Polar3d const &polar);
+        static std::unique_ptr<PlaneXfl> fitAfterbody(PlaneXfl const &plane, PlanePolar const &polar, std::string &log);
+        static unsigned int panelLayout(TriMesh const &mesh);
+        static bool restoreOppMesh(PlaneXfl &plane, PlanePolar const &polar, PlaneOpp const &opp);
+        bool setOppWake(TriMesh const &mesh, PlanePolar const &polar, PlaneOpp const &opp);
+        auto const &carryOverPanels() const {return m_carryOver;}
 
         bool isQuadMethod()     const {return false;}
         bool isTriangleMethod() const {return true;}
@@ -129,6 +139,13 @@ class FL5LIB_EXPORT P3Analysis : public PanelAnalysis
         std::vector<Panel3> m_Panel3;               /**< the panel array for the currently loaded plane */
         std::vector<Panel3> m_refPanel3;
         std::vector<Panel3> m_WakePanel3;           /**< the wake panel array for the currently loaded plane */
+        // Each group inherits the uniform strength of its parent wake triangle.
+        std::vector<std::vector<Panel3>> m_carryOver;
+        std::vector<Vector3d> m_carryOverRoots;
+        std::vector<std::vector<Panel3>> m_refCarryOver;
+        std::vector<Vector3d> m_refCarryOverRoots;
+        int gradientNeighbour(const Panel3 &panel, int edge) const;
+        void makeCarryOverWake();
         std::vector<Panel3> m_refWakePanel3;
 
         std::vector<double> m_uRHSVertex, m_vRHSVertex, m_wRHSVertex; /** The unit doublet densities at the triangle's nodes. */

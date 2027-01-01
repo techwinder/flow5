@@ -26,6 +26,7 @@
 #include <string>
 #include <iostream>
 #include <format>
+#include <map>
 #include <thread>
 
 
@@ -1413,6 +1414,83 @@ void TriMesh::rebuildPanels()
         Panel3 &p3 = m_Panel3[i3];
         p3.setFrame(m_Node[p3.nodeIndex(0)], m_Node[p3.nodeIndex(1)], m_Node[p3.nodeIndex(2)]);
     }
+}
+
+
+// Cut only the part of the fuselage crossed by the root wake. Use a single
+// intersection per mesh edge, including the neighbour at the start of the cut.
+bool TriMesh::splitAfterbody(Vector3d const &root, TriMesh &result) const
+{
+    const double tol = nodeMergeDistance();
+    const double z = root.z;
+    std::vector<Node> nodes = m_Node;
+    for(Node &v : nodes)
+        if(v.x>=root.x-tol && fabs(v.z-z)<tol) v.z=z;
+
+    using Edge = std::pair<int,int>;
+    std::map<Edge,Vector3d> cuts;
+    for(auto const &p : m_Panel3)
+    {
+        bool downstream = false;
+        std::vector<std::pair<Edge,Vector3d>> hits;
+        for(int i=0; i<3; ++i)
+        {
+            int a=p.nodeIndex(i), b=p.nodeIndex((i+1)%3);
+            if(a>b) std::swap(a,b);
+            if(a<0 || b>=nNodes() || a==b) return false;
+            auto const &u=nodes[a], &v=nodes[b];
+            if(u.z==z && u.x>=root.x) downstream = true;
+            if((u.z-z)*(v.z-z)>=0) continue;
+            Vector3d pt = u+(v-u)*((z-u.z)/(v.z-u.z));
+            hits.emplace_back(Edge{a,b},pt);
+            if(pt.x>=root.x) downstream = true;
+        }
+        if(downstream) cuts.insert(hits.begin(),hits.end());
+    }
+    if(cuts.empty()) return false;
+
+    std::vector<Triangle3d> triangles;
+    triangles.reserve(nPanels()+2*cuts.size());
+    for(auto const &p : m_Panel3)
+    {
+        Vector3d v[3];
+        Vector3d const *hit[3]{};
+        int count=0, edge=0;
+        for(int i=0; i<3; ++i)
+        {
+            int a=p.nodeIndex(i), b=p.nodeIndex((i+1)%3);
+            v[i]=nodes.at(a);
+            auto it=cuts.find(std::minmax(a,b));
+            if(it==cuts.end()) continue;
+            hit[i]=&it->second;
+            ++count;
+            edge=i;
+        }
+        if(!count) triangles.emplace_back(v);
+        else if(count==1)
+        {
+            // The opposite vertex can lie on the seam or upstream of it.
+            auto const &mid=*hit[edge], &opp=v[(edge+2)%3];
+            triangles.emplace_back(v[edge],mid,opp);
+            triangles.emplace_back(mid,v[(edge+1)%3],opp);
+        }
+        else for(int side : {-1,1})
+        {
+            Vector3d poly[4];
+            int n=0;
+            for(int i=0; i<3; ++i)
+            {
+                if(side*(v[i].z-z)>=0) poly[n++]=v[i];
+                if(hit[i]) poly[n++]=*hit[i];
+            }
+            for(int i=1; i+1<n; ++i) triangles.emplace_back(poly[0],poly[i],poly[i+1]);
+        }
+    }
+
+    std::string log;
+    result.makeMeshFromTriangles(triangles,0,xfl::FUSESURFACE,log,"");
+    // Reject slivers silently discarded or coalesced by the mesh builder.
+    return result.panels().size()==triangles.size() && result.nodes().size()==m_Node.size()+cuts.size();
 }
 
 

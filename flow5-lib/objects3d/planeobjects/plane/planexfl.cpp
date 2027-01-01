@@ -1035,6 +1035,15 @@ void PlaneXfl::makeQuadMesh(bool bThickSurfaces, bool bIgnoreFusePanels)
 }
 
 
+// Automatic DW2 fitting changes the last (single fuselage) panel range only.
+int PlaneXfl::analysisPanelCount(Part const &part) const
+{
+    if(part.isFuse() && fuseCount()==1 && nPanel3()>m_RefTriMesh.nPanels())
+        return nPanel3()-part.firstPanel3Index();
+    return part.nPanel3();
+}
+
+
 void PlaneXfl::makeTriMesh(bool bThickSurfaces)
 {
     m_RefTriMesh.clearMesh();
