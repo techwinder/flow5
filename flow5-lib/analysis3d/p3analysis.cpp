@@ -1185,8 +1185,8 @@ bool P3Analysis::computeTrimmedConditions(double mass, Vector3d const &CoG, doub
         u0 = -100.0;
         std::string strong;
         strong = "        Found a negative lift for " + ALPHAstr;
-        strong = std::format("={:.5f}", alphaeq) + DEGstr;
-        strong = ".... skipping the angle...\n";
+        strong += std::format("={:.5f}", alphaeq) + DEGstr;
+        strong += "   .... skipping the angle...\n";
         m_bWarning = true;
         traceStdLog("\n"+strong);
         return false;
